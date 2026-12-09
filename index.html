@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mutqin AI | متقن AI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link href="[https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap](https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap)" rel="stylesheet" />
   <style>
     :root {
       --bg: #070d1a;
@@ -94,13 +94,6 @@
     .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
     .media-preview { margin-top: 8px; font-size: 0.82rem; color: #93c5fd; }
     .media-preview img { max-width: 100%; max-height: 130px; border-radius: 8px; margin-top: 6px; display: block; }
-
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .chip {
-      background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
-      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; cursor: pointer;
-    }
-    .chip:hover { color: #fff; border-color: var(--primary); }
 
     .result-header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -199,7 +192,6 @@
     </div>
 
     <main id="mainApp">
-      <!-- الأوضاع الثلاثة -->
       <div class="modes">
         <div class="mode-card active" data-mode="exam" onclick="selectMode('exam')">
           <h3 id="mExamTitle">📝 صانع الامتحانات الذكي</h3>
@@ -207,7 +199,7 @@
         </div>
         <div class="mode-card" data-mode="tutor" onclick="selectMode('tutor')">
           <h3 id="mTutorTitle">🎓 المعلّم الخصوصي الشامل</h3>
-          <p id="mTutorDesc">شرح موسّع (10 أسطر مجاني / 20 سطراً PRO) يتجدد كل مرة.</p>
+          <p id="mTutorDesc">شرح موسّع (10 نقاط مجاني / 20 نقطة PRO) يتجدد كل مرة.</p>
         </div>
         <div class="mode-card" data-mode="error_hunt" onclick="selectMode('error_hunt')">
           <h3 id="mErrorTitle">🔍 تحدي اكتشاف موضع الخطأ</h3>
@@ -216,25 +208,17 @@
       </div>
 
       <div class="panel">
-        <div class="chips">
-          <span class="chip" onclick="setTopic('رياضيات توجيهي الأردن تفاضل وتكامل')">رياضيات توجيهي الأردن</span>
-          <span class="chip" onclick="setTopic('فيزياء الصف العاشر قوانين الحركة')">فيزياء الصف العاشر</span>
-          <span class="chip" onclick="setTopic('قواعد اللغة الإنجليزية التوجيهي Used to & Tenses')">إنجليزي توجيهي</span>
-          <span class="chip" onclick="setTopic('قواعد اللغة العربية النحو والإعراب')">قواعد اللغة العربية</span>
-        </div>
-
         <div class="grid-2">
           <div>
             <label id="lblTopic">الموضوع الدراسي أو السؤال</label>
-            <input type="text" id="topicInput" placeholder="مثال: رياضيات توجيهي الأردن معادلات..." />
+            <input type="text" id="topicInput" />
           </div>
           <div>
             <label id="lblUrl">رابط درس يوتيوب أو منصة تعليمية (اختياري)</label>
-            <input type="url" id="urlInput" placeholder="https://www.youtube.com/watch?v=..." />
+            <input type="url" id="urlInput" />
           </div>
         </div>
 
-        <!-- عودة خيارات الصور و PDF والتسجيل الصوتي -->
         <div class="media-box">
           <label id="lblMedia" style="margin-bottom:10px;color:#93c5fd;">📎 إرفاق صورة، ملف PDF، أو تسجيل صوتي</label>
           <div class="media-grid">
@@ -259,7 +243,6 @@
           </div>
         </div>
 
-        <!-- خيارات ديناميكية تتغير حسب الوضع المختار -->
         <div class="grid-3">
           <div>
             <label id="lblDiff">مستوى الصعوبة</label>
@@ -270,7 +253,6 @@
             </select>
           </div>
 
-          <!-- خاص بالامتحان واكتشاف الخطأ -->
           <div id="fieldCount">
             <label id="lblCount">عدد الأسئلة / العبارات</label>
             <select id="countInput">
@@ -291,7 +273,6 @@
             </select>
           </div>
 
-          <!-- خاص بالمعلّم الخصوصي فقط -->
           <div id="fieldTutorStyle" style="display:none;">
             <label id="lblTutorStyle">أسلوب شرح المعلّم</label>
             <select id="tutorStyleInput">
@@ -301,7 +282,6 @@
             </select>
           </div>
 
-          <!-- خيار إضافي متعدد لجميع الأوضاع -->
           <div id="fieldFocus">
             <label id="lblFocus">زاوية التركيز</label>
             <select id="focusInput">
@@ -351,10 +331,10 @@
         <button class="btn" onclick="closeModal('vipModal')">✕</button>
       </div>
       <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px;">
-        20 lines tutor explanation, unlimited generations, and extra questions.
+        20 explanation points in tutor mode, unlimited generations, and extra questions.
       </p>
-      <label>VIP Code</label>
-      <input type="text" id="promoCodeInput" placeholder="e.g. 86MWHK" style="margin-bottom:12px;" />
+      <label id="lblVipCode">Activation Code</label>
+      <input type="text" id="promoCodeInput" placeholder="" style="margin-bottom:12px;" />
       <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="redeemCode()">Activate / تفعيل</button>
     </div>
   </div>
@@ -384,9 +364,9 @@
 
       <div id="adminLoginBox">
         <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">
-          Enter admin secret code (attempts are rate-limited):
+          Enter admin secret passcode:
         </p>
-        <input type="password" id="adminSecretInput" placeholder="Admin secret code..." style="margin-bottom:12px;" />
+        <input type="password" id="adminSecretInput" placeholder="" style="margin-bottom:12px;" />
         <button class="btn btn-primary" onclick="unlockAdmin()">Unlock Admin Panel</button>
       </div>
 
@@ -399,15 +379,15 @@
         </div>
 
         <div class="panel" style="padding:14px;">
-          <h4 style="margin-bottom:10px;color:#93c5fd;">⚙️ System & Security</h4>
+          <h4 style="margin-bottom:10px;color:#93c5fd;">⚙️ System, Passcode & Security</h4>
           <div class="grid-2">
             <div>
               <label>Daily Free Limit</label>
               <input type="number" id="adminFreeLimit" min="1" max="100" value="5" />
             </div>
             <div>
-              <label>New Admin Passcode</label>
-              <input type="text" id="adminNewPass" placeholder="Min 6 chars" />
+              <label>Change Admin Passcode (Min 6 chars)</label>
+              <input type="text" id="adminNewPass" placeholder="Enter new admin passcode..." />
             </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
@@ -419,11 +399,11 @@
         <div class="panel" style="padding:14px;">
           <h4 style="margin-bottom:10px;color:#fcd34d;">🎟️ Hard VIP Codes Generator</h4>
           <div class="grid-2">
-            <input type="text" id="newCodeName" placeholder="Or click generate random code" />
+            <input type="text" id="newCodeName" placeholder="Complex code..." />
             <input type="number" id="newCodeDays" value="30" min="1" max="365" />
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn" onclick="fillRandomHardCode()">🎲 Generate Hard Code (e.g. 86MWHK)</button>
+            <button class="btn" onclick="fillRandomHardCode()">🎲 Generate Complex Code</button>
             <button class="btn btn-gold" onclick="createPromoCode()">+ Add Code</button>
           </div>
           <div id="codesTableWrap"></div>
@@ -443,7 +423,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'mutqin_platform_v4';
+    const STORAGE_KEY = 'mutqin_platform_v5';
     const I18N = {
       ar: {
         brand: 'متقن',
@@ -453,11 +433,13 @@
         mExamTitle: '📝 صانع الامتحانات الذكي',
         mExamDesc: 'أسئلة تدريبية ووزارية دقيقة مع قفل الإجابة وشرح كل سؤال.',
         mTutorTitle: '🎓 المعلّم الخصوصي الشامل',
-        mTutorDesc: 'شرح موسّع (10 أسطر مجاني / 20 سطراً PRO) يتجدد كل مرة.',
+        mTutorDesc: 'شرح موسّع (10 نقاط مجاني / 20 نقطة PRO) يتجدد كل مرة.',
         mErrorTitle: '🔍 تحدي اكتشاف موضع الخطأ',
         mErrorDesc: 'حدد الكلمة أو الرقم أو الإشارة الخاطئة داخل العبارة نفسها.',
         lblTopic: 'الموضوع الدراسي أو السؤال',
+        phTopic: 'اكتب الموضوع أو القاعدة أو السؤال هنا...',
         lblUrl: 'رابط درس يوتيوب أو منصة تعليمية (اختياري)',
+        phUrl: 'https://...',
         lblMedia: '📎 إرفاق صورة، ملف PDF، أو تسجيل صوتي',
         lblImg: '🖼️ صورة سؤال أو صفحة كتاب',
         lblPdf: '📄 ملف PDF دراسي',
@@ -495,11 +477,13 @@
         mExamTitle: '📝 Smart Exam Builder',
         mExamDesc: 'Accurate practice & exam questions with locked first-attempt answers.',
         mTutorTitle: '🎓 Comprehensive AI Tutor',
-        mTutorDesc: 'Expanded explanation (10 lines Free / 20 lines PRO) refreshed every time.',
+        mTutorDesc: 'Expanded explanation (10 points Free / 20 points PRO) refreshed every time.',
         mErrorTitle: '🔍 Spot the Error Challenge',
         mErrorDesc: 'Pinpoint the exact wrong word, number, or sign inside the statement.',
         lblTopic: 'Study Topic or Question',
+        phTopic: 'Enter your topic, rule, or question here...',
         lblUrl: 'YouTube or Educational Link (Optional)',
+        phUrl: 'https://...',
         lblMedia: '📎 Attach Image, PDF File, or Voice Recording',
         lblImg: '🖼️ Question Image or Book Page',
         lblPdf: '📄 Study PDF Document',
@@ -648,6 +632,9 @@
         if (el) el.textContent = val;
       });
 
+      document.getElementById('topicInput').placeholder = t.phTopic;
+      document.getElementById('urlInput').placeholder = t.phUrl;
+
       const planBadge = document.getElementById('planBadge');
       if (state.currentUser.isPro) {
         planBadge.className = 'pill pro';
@@ -664,7 +651,6 @@
         c.classList.toggle('active', c.dataset.mode === state.mode);
       });
 
-      // إظهار وإخفاء الحقول حسب الوضع المختار
       const isTutor = state.mode === 'tutor';
       document.getElementById('fieldCount').style.display = isTutor ? 'none' : 'block';
       document.getElementById('fieldTimer').style.display = isTutor ? 'none' : 'block';
@@ -679,16 +665,11 @@
       saveState();
     }
 
-    function setTopic(text) {
-      document.getElementById('topicInput').value = text;
-    }
-
     function toggleLang() {
       state.lang = state.lang === 'ar' ? 'en' : 'ar';
       saveState();
     }
 
-    /* ==================== معالجة الصور و PDF والتسجيل الصوتي ==================== */
     function handleFileRead(event, kind) {
       const file = event.target.files?.[0];
       if (!file) return;
@@ -696,7 +677,6 @@
         alert('File size limit is 6MB / الحد الأقصى لحجم الملف 6MB.');
         return;
       }
-
       const reader = new FileReader();
       reader.onload = () => {
         const resultStr = String(reader.result || '');
@@ -720,14 +700,11 @@
         recBtn.textContent = I18N[state.lang].recStart;
         return;
       }
-
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         audioChunks = [];
         mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = (e) => {
-          if (e.data.size > 0) audioChunks.push(e.data);
-        };
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
         mediaRecorder.onstop = () => {
           stream.getTracks().forEach(tr => tr.stop());
           const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
@@ -735,7 +712,7 @@
           reader.onload = () => {
             const str = String(reader.result || '');
             audioData = { mimeType: blob.type || 'audio/webm', base64: str.split(',')[1] || '' };
-            document.getElementById('audioPreview').textContent = `✅ Audio recorded (${Math.round(blob.size / 1024)} KB)`;
+            document.getElementById('audioPreview').textContent = `✅ Audio (${Math.round(blob.size / 1024)} KB)`;
           };
           reader.readAsDataURL(blob);
         };
@@ -757,7 +734,6 @@
       document.getElementById('audioPreview').textContent = '';
     }
 
-    /* ==================== التوليد ==================== */
     async function generateContent() {
       if (state.currentUser.banned) {
         alert('Account restricted by admin.');
@@ -823,7 +799,7 @@
           user: state.currentUser.name,
           mode: state.mode,
           topic: currentData.cleanTitle || topic || 'Media Study',
-          model: payload.modelUsed || 'Smart-Fallback'
+          model: payload.modelUsed || 'Smart-Engine'
         });
         if (state.logs.length > 35) state.logs.pop();
         saveState();
@@ -1004,7 +980,10 @@
       alert(state.lang === 'en' ? 'Copied!' : 'تم النسخ!');
     }
 
-    function openVipModal() { document.getElementById('vipModal').classList.add('open'); }
+    function openVipModal() {
+      document.getElementById('promoCodeInput').value = '';
+      document.getElementById('vipModal').classList.add('open');
+    }
     function openAccountModal() {
       document.getElementById('studentNameInput').value = state.currentUser.name || '';
       document.getElementById('studentEmailInput').value = state.currentUser.email || '';
@@ -1030,7 +1009,10 @@
       alert(`PRO activated for ${found.days} days.`);
     }
 
-    function openAdminModal() { document.getElementById('adminModal').classList.add('open'); }
+    function openAdminModal() {
+      document.getElementById('adminSecretInput').value = '';
+      document.getElementById('adminModal').classList.add('open');
+    }
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
         e.preventDefault();
@@ -1063,11 +1045,11 @@
       if (!isValid) {
         state.adminFailedAttempts = (state.adminFailedAttempts || 0) + 1;
         if (state.adminFailedAttempts >= 4) {
-          state.adminLockUntil = Date.now() + 120000; // قفل دقيقتين ضد التخمين والـ Bots
+          state.adminLockUntil = Date.now() + 120000;
           state.adminFailedAttempts = 0;
         }
         saveState();
-        return alert('Invalid admin code.');
+        return alert('Invalid admin passcode.');
       }
 
       state.adminFailedAttempts = 0;
@@ -1150,7 +1132,11 @@
       const limit = Number(document.getElementById('adminFreeLimit').value);
       const newPass = document.getElementById('adminNewPass').value.trim();
       if (limit >= 1) state.dailyFreeLimit = limit;
-      if (newPass.length >= 6) state.adminCode = newPass;
+      if (newPass) {
+        if (newPass.length < 6) return alert('Admin passcode must be at least 6 characters.');
+        state.adminCode = newPass;
+        document.getElementById('adminNewPass').value = '';
+      }
       saveState();
       renderAdminDashboard();
       alert('Saved.');
