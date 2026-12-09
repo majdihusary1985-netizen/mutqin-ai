@@ -199,11 +199,11 @@
         </div>
         <div class="mode-card" data-mode="tutor" onclick="selectMode('tutor')">
           <h3 id="mTutorTitle">🎓 المعلّم الخصوصي الشامل</h3>
-          <p id="mTutorDesc">شرح موسّع (10 نقاط مجاني / 20 نقطة PRO) يتجدد كل مرة.</p>
+          <p id="mTutorDesc">شرح موسّع (10 نقاط مجاني / 20 نقطة PRO) مرتبط بموضوعك.</p>
         </div>
         <div class="mode-card" data-mode="error_hunt" onclick="selectMode('error_hunt')">
           <h3 id="mErrorTitle">🔍 تحدي اكتشاف موضع الخطأ</h3>
-          <p id="mErrorDesc">حدد الكلمة أو الرقم أو الإشارة الخاطئة داخل العبارة نفسها.</p>
+          <p id="mErrorDesc">حدد موضع الخطأ بدقة داخل العبارة نفسها.</p>
         </div>
       </div>
 
@@ -286,8 +286,8 @@
             <label id="lblFocus">زاوية التركيز</label>
             <select id="focusInput">
               <option value="balanced" selected id="optFocusBal">شامل ومتوازن</option>
-              <option value="rules_signs" id="optFocusRules">القواعد والإشارات والرموز</option>
-              <option value="applications" id="optFocusApp">التطبيقات والمسائل العملية</option>
+              <option value="rules_signs" id="optFocusRules">القواعد والتطبيقات الدقيقة</option>
+              <option value="applications" id="optFocusApp">التدريبات والاختبارات</option>
             </select>
           </div>
         </div>
@@ -387,7 +387,7 @@
             </div>
             <div>
               <label>Change Admin Passcode (Min 6 chars)</label>
-              <input type="text" id="adminNewPass" placeholder="Enter new admin passcode..." />
+              <input type="text" id="adminNewPass" placeholder="New admin passcode..." />
             </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
@@ -399,11 +399,11 @@
         <div class="panel" style="padding:14px;">
           <h4 style="margin-bottom:10px;color:#fcd34d;">🎟️ Hard VIP Codes Generator</h4>
           <div class="grid-2">
-            <input type="text" id="newCodeName" placeholder="Complex code..." />
+            <input type="text" id="newCodeName" placeholder="" />
             <input type="number" id="newCodeDays" value="30" min="1" max="365" />
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn" onclick="fillRandomHardCode()">🎲 Generate Complex Code</button>
+            <button class="btn" onclick="fillRandomHardCode()">🎲 Generate Hard Code</button>
             <button class="btn btn-gold" onclick="createPromoCode()">+ Add Code</button>
           </div>
           <div id="codesTableWrap"></div>
@@ -423,7 +423,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'mutqin_platform_v5';
+    const STORAGE_KEY = 'mutqin_platform_final';
     const I18N = {
       ar: {
         brand: 'متقن',
@@ -431,11 +431,11 @@
         vipBtn: '👑 تفعيل PRO / VIP',
         accountBtn: '👤 حسابي',
         mExamTitle: '📝 صانع الامتحانات الذكي',
-        mExamDesc: 'أسئلة تدريبية ووزارية دقيقة مع قفل الإجابة وشرح كل سؤال.',
+        mExamDesc: 'أسئلة تدريبية ووزارية مرتبطة بموضوعك مع قفل الإجابة.',
         mTutorTitle: '🎓 المعلّم الخصوصي الشامل',
-        mTutorDesc: 'شرح موسّع (10 نقاط مجاني / 20 نقطة PRO) يتجدد كل مرة.',
+        mTutorDesc: 'شرح موسّع (10 نقاط مجاني / 20 نقطة PRO) مرتبط بموضوعك.',
         mErrorTitle: '🔍 تحدي اكتشاف موضع الخطأ',
-        mErrorDesc: 'حدد الكلمة أو الرقم أو الإشارة الخاطئة داخل العبارة نفسها.',
+        mErrorDesc: 'حدد موضع الخطأ بدقة داخل العبارة نفسها.',
         lblTopic: 'الموضوع الدراسي أو السؤال',
         phTopic: 'اكتب الموضوع أو القاعدة أو السؤال هنا...',
         lblUrl: 'رابط درس يوتيوب أو منصة تعليمية (اختياري)',
@@ -460,8 +460,8 @@
         optStyleExam: 'ملخص وزاري واختباري',
         lblFocus: 'زاوية التركيز',
         optFocusBal: 'شامل ومتوازن',
-        optFocusRules: 'القواعد والإشارات والرموز',
-        optFocusApp: 'التطبيقات والمسائل العملية',
+        optFocusRules: 'القواعد والتطبيقات الدقيقة',
+        optFocusApp: 'التدريبات والاختبارات',
         genBtn: '⚡ ابدأ التوليد الآن بالذكاء الاصطناعي',
         loader: '⏳ جاري تحليل المدخلات وتوليد المحتوى التعليمي...',
         filterWrong: '🎯 مراجعة أخطائي فقط',
@@ -475,11 +475,11 @@
         vipBtn: '👑 Activate PRO / VIP',
         accountBtn: '👤 My Account',
         mExamTitle: '📝 Smart Exam Builder',
-        mExamDesc: 'Accurate practice & exam questions with locked first-attempt answers.',
+        mExamDesc: 'Practice & exam questions centered on your topic with locked answers.',
         mTutorTitle: '🎓 Comprehensive AI Tutor',
-        mTutorDesc: 'Expanded explanation (10 points Free / 20 points PRO) refreshed every time.',
+        mTutorDesc: 'Detailed explanation (10 points Free / 20 points PRO) on your topic.',
         mErrorTitle: '🔍 Spot the Error Challenge',
-        mErrorDesc: 'Pinpoint the exact wrong word, number, or sign inside the statement.',
+        mErrorDesc: 'Pinpoint the exact error location inside the statement.',
         lblTopic: 'Study Topic or Question',
         phTopic: 'Enter your topic, rule, or question here...',
         lblUrl: 'YouTube or Educational Link (Optional)',
@@ -504,8 +504,8 @@
         optStyleExam: 'Exam & Key Rules Summary',
         lblFocus: 'Focus Angle',
         optFocusBal: 'Balanced & Complete',
-        optFocusRules: 'Rules, Signs & Notation',
-        optFocusApp: 'Practical Applications & Problems',
+        optFocusRules: 'Core Rules & Accuracy',
+        optFocusApp: 'Practice & Exercises',
         genBtn: '⚡ Generate Now with AI',
         loader: '⏳ Analyzing your inputs and generating study content...',
         filterWrong: '🎯 Review Mistakes Only',
