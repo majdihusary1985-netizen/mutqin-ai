@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متقن AI | منصتك الذكية للتفوق الدراسي والتوجيهي</title>
+  <title>Mutqin AI | متقن AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
@@ -11,119 +11,107 @@
       --bg: #070d1a;
       --card: #0f172a;
       --card-2: #162038;
-      --border: #243352;
+      --border: #253554;
       --primary: #3b82f6;
-      --primary-hover: #2563eb;
       --gold: #f59e0b;
       --success: #10b981;
       --danger: #ef4444;
       --text: #f1f5f9;
       --muted: #94a3b8;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body {
-      background: radial-gradient(circle at top right, #111f3d, var(--bg) 60%);
+      background: radial-gradient(circle at top right, #122142, var(--bg) 62%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.7;
     }
+    .container { max-width: 1240px; margin: 0 auto; padding: 20px; }
 
-    .container { max-width: 1050px; margin: 0 auto; padding: 18px; }
-
-    /* Navbar */
     header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 14px 20px; background: rgba(15, 23, 42, 0.9);
+      gap: 12px; padding: 14px 22px; background: rgba(15, 23, 42, 0.92);
       border: 1px solid var(--border); border-radius: 16px; margin-bottom: 22px;
-      backdrop-filter: blur(10px);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 900; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: 900; }
     .brand-badge {
       background: linear-gradient(135deg, var(--primary), #6366f1);
       padding: 4px 10px; border-radius: 10px; font-size: 0.9rem; color: #fff;
     }
     .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-
     .pill {
-      padding: 6px 13px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
       border: 1px solid var(--border); background: var(--card-2); color: var(--text);
     }
-    .pill.pro {
-      border-color: var(--gold); background: rgba(245, 158, 11, 0.14); color: #fcd34d;
-    }
+    .pill.pro { border-color: var(--gold); background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
+
     .btn {
-      cursor: pointer; border: none; border-radius: 10px; padding: 8px 14px;
-      font-weight: 700; font-size: 0.9rem; transition: 0.2s; display: inline-flex;
-      align-items: center; gap: 6px; color: #fff; background: var(--card-2);
-      border: 1px solid var(--border);
+      cursor: pointer; border-radius: 10px; padding: 8px 14px; font-weight: 700;
+      font-size: 0.9rem; transition: 0.2s; display: inline-flex; align-items: center;
+      gap: 6px; color: #fff; background: var(--card-2); border: 1px solid var(--border);
     }
     .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), #4f46e5);
       border: none; width: 100%; justify-content: center; padding: 14px; font-size: 1.05rem;
     }
-    .btn-primary:hover { filter: brightness(1.08); }
     .btn-gold { background: linear-gradient(135deg, #d97706, #f59e0b); color: #0b0f19; border: none; }
     .btn-danger { background: rgba(239, 68, 68, 0.18); border-color: var(--danger); color: #fca5a5; }
     .btn-success { background: rgba(16, 185, 129, 0.18); border-color: var(--success); color: #6ee7b7; }
 
-    /* Maintenance Banner */
-    .maintenance-box {
-      background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger);
-      padding: 24px; border-radius: 16px; text-align: center; margin: 30px 0;
-    }
-
-    /* Mode Tabs */
     .modes {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px; margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px; margin-bottom: 20px;
     }
     .mode-card {
-      background: var(--card); border: 2px solid var(--border); border-radius: 14px;
-      padding: 14px; cursor: pointer; transition: 0.2s; text-align: right;
+      background: var(--card); border: 2px solid var(--border); border-radius: 16px;
+      padding: 16px; cursor: pointer; transition: 0.2s;
     }
     .mode-card.active {
-      border-color: var(--primary); background: rgba(59, 130, 246, 0.12);
-      box-shadow: 0 0 20px rgba(59, 130, 246, 0.18);
+      border-color: var(--primary); background: rgba(59, 130, 246, 0.13);
+      box-shadow: 0 0 22px rgba(59, 130, 246, 0.18);
     }
-    .mode-card h3 { font-size: 1rem; margin-bottom: 4px; }
-    .mode-card p { font-size: 0.82rem; color: var(--muted); }
+    .mode-card h3 { font-size: 1.05rem; margin-bottom: 5px; }
+    .mode-card p { font-size: 0.85rem; color: var(--muted); }
 
-    /* Input Panel */
     .panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 20px; margin-bottom: 22px;
+      padding: 22px; margin-bottom: 22px;
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
     input, select, textarea {
       width: 100%; background: var(--card-2); border: 1px solid var(--border);
-      color: var(--text); padding: 11px 14px; border-radius: 10px; font-size: 0.95rem;
-      outline: none;
+      color: var(--text); padding: 11px 14px; border-radius: 10px; font-size: 0.95rem; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
 
-    /* Quick Subject Chips */
+    .media-box {
+      background: var(--card-2); border: 1px dashed var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 16px;
+    }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .media-preview { margin-top: 8px; font-size: 0.82rem; color: #93c5fd; }
+    .media-preview img { max-width: 100%; max-height: 130px; border-radius: 8px; margin-top: 6px; display: block; }
+
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip {
       background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
-      padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; cursor: pointer;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; cursor: pointer;
     }
     .chip:hover { color: #fff; border-color: var(--primary); }
 
-    /* Output Area */
     .result-header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
-    .result-title { font-size: 1.25rem; font-weight: 800; color: #93c5fd; }
+    .result-title { font-size: 1.3rem; font-weight: 800; color: #93c5fd; }
     .warning-banner {
       background: rgba(245, 158, 11, 0.12); border: 1px solid var(--gold);
-      color: #fde68a; padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; margin-bottom: 14px;
+      color: #fde68a; padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 14px;
     }
 
-    /* Score & Timer Bar */
     .score-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; background: linear-gradient(90deg, #172554, #1e293b);
@@ -132,21 +120,18 @@
     .progress-track { width: 100%; height: 7px; background: #0f172a; border-radius: 99px; overflow: hidden; margin-top: 8px; }
     .progress-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.3s; }
 
-    /* Question Cards */
     .q-card {
       background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
       padding: 18px; margin-bottom: 14px;
     }
-    .q-card.locked { border-color: #334155; }
     .error-statement {
-      background: #0b1222; border-right: 4px solid var(--gold); padding: 12px 15px;
-      border-radius: 8px; font-size: 1.05rem; font-weight: 700; margin-bottom: 12px;
-      direction: auto; color: #fef08a;
+      background: #0b1222; border-inline-start: 4px solid var(--gold); padding: 12px 15px;
+      border-radius: 8px; font-size: 1.05rem; font-weight: 700; margin-bottom: 12px; color: #fef08a;
     }
     .q-text { font-weight: 800; font-size: 1rem; margin-bottom: 12px; }
     .options-list { display: grid; gap: 9px; }
     .opt-btn {
-      width: 100%; text-align: right; padding: 11px 15px; border-radius: 10px;
+      width: 100%; text-align: start; padding: 11px 15px; border-radius: 10px;
       background: var(--card); border: 1px solid var(--border); color: var(--text);
       font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: 0.15s;
       display: flex; align-items: center; justify-content: space-between;
@@ -155,22 +140,18 @@
     .opt-btn:disabled { cursor: not-allowed; opacity: 0.92; }
     .opt-btn.correct { background: rgba(16, 185, 129, 0.2) !important; border-color: var(--success) !important; color: #a7f3d0 !important; }
     .opt-btn.wrong { background: rgba(239, 68, 68, 0.2) !important; border-color: var(--danger) !important; color: #fecaca !important; }
-
     .explain-box {
       margin-top: 12px; padding: 12px; border-radius: 10px;
       background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; font-size: 0.9rem;
     }
 
-    /* Tutor Cards */
     .tutor-section {
       background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
       padding: 18px; margin-bottom: 14px;
     }
     .tutor-section h4 { color: #60a5fa; margin-bottom: 10px; font-size: 1.05rem; }
-    .tutor-list { padding-right: 20px; display: grid; gap: 8px; }
-    .tutor-list li { color: #e2e8f0; font-size: 0.95rem; }
+    .tutor-list { padding-inline-start: 20px; display: grid; gap: 8px; }
 
-    /* Modal (VIP & Admin Panel) */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
@@ -178,74 +159,62 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      width: 100%; max-width: 820px; max-height: 90vh; overflow-y: auto; padding: 22px;
+      width: 100%; max-width: 840px; max-height: 90vh; overflow-y: auto; padding: 22px;
     }
     .modal-header {
       display: flex; justify-content: space-between; align-items: center;
       padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
     }
-    .stat-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px; margin-bottom: 16px;
-    }
-    .stat-box {
-      background: var(--card-2); border: 1px solid var(--border); padding: 12px;
-      border-radius: 12px; text-align: center;
-    }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); padding: 12px; border-radius: 12px; text-align: center; }
     .stat-box .num { font-size: 1.4rem; font-weight: 900; color: #60a5fa; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
-    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: right; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: start; }
     th { background: var(--card-2); color: #93c5fd; }
-
-    .loader {
-      display: none; text-align: center; padding: 26px; color: #93c5fd; font-weight: 700;
-    }
+    .loader { display: none; text-align: center; padding: 26px; color: #93c5fd; font-weight: 700; }
     .loader.show { display: block; }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- الشريط العلوي -->
     <header>
       <div class="brand">
-        <span>متقن</span>
+        <span id="brandName">متقن</span>
         <span class="brand-badge">AI</span>
-        <button class="btn" onclick="openAdminModal()" title="لوحة تحكم الإدارة (Ctrl+Shift+A)" style="padding:4px 8px;font-size:0.8rem;">⚙️</button>
+        <button class="btn" onclick="openAdminModal()" title="Admin Panel (Ctrl+Shift+A)" style="padding:4px 8px;font-size:0.8rem;">⚙️</button>
       </div>
 
       <div class="nav-actions">
         <span id="userBadge" class="pill">طالب زائر</span>
-        <span id="planBadge" class="pill">المتبقي اليوم: 5 محاولات</span>
-        <button class="btn btn-gold" onclick="openVipModal()">👑 تفعيل PRO / VIP</button>
-        <button class="btn" onclick="openAccountModal()">👤 حسابي</button>
+        <span id="planBadge" class="pill">المتبقي اليوم: 5</span>
+        <button class="btn btn-gold" id="vipBtn" onclick="openVipModal()">👑 تفعيل PRO / VIP</button>
+        <button class="btn" id="accountBtn" onclick="openAccountModal()">👤 حسابي</button>
         <button class="btn" id="langBtn" onclick="toggleLang()">EN / عربي</button>
       </div>
     </header>
 
-    <!-- رسالة الصيانة إذا فعّلها الأدمن -->
-    <div id="maintenanceBanner" class="maintenance-box" style="display:none;">
-      <h2>🛠️ المنصة في وضع التحديث والصيانة المؤقتة</h2>
-      <p style="margin-top:8px;color:#fecaca;">نعمل حالياً على تحسين جودة الأسئلة والشروحات، سنعود خلال دقائق.</p>
+    <div id="maintenanceBanner" class="panel" style="display:none;text-align:center;border-color:var(--danger);">
+      <h2 id="maintTitle">🛠️ المنصة في وضع الصيانة المؤقتة</h2>
+      <p id="maintDesc" style="margin-top:8px;color:#fecaca;">نعمل حالياً على تحسين جودة المحتوى، سنعود قريباً.</p>
     </div>
 
     <main id="mainApp">
-      <!-- اختيار الوضع التعليمي -->
+      <!-- الأوضاع الثلاثة -->
       <div class="modes">
         <div class="mode-card active" data-mode="exam" onclick="selectMode('exam')">
-          <h3>📝 صانع الامتحانات الذكي</h3>
-          <p>أسئلة وزارية وتدريبية دقيقة مع قفل الإجابة وشرح كل سؤال.</p>
+          <h3 id="mExamTitle">📝 صانع الامتحانات الذكي</h3>
+          <p id="mExamDesc">أسئلة تدريبية ووزارية دقيقة مع قفل الإجابة وشرح كل سؤال.</p>
         </div>
         <div class="mode-card" data-mode="tutor" onclick="selectMode('tutor')">
-          <h3>🎓 المعلّم الخصوصي الشامل</h3>
-          <p>شرح موسّع (10 أسطر للمجاني / 20 سطراً للـ PRO) يتجدد كل مرة.</p>
+          <h3 id="mTutorTitle">🎓 المعلّم الخصوصي الشامل</h3>
+          <p id="mTutorDesc">شرح موسّع (10 أسطر مجاني / 20 سطراً PRO) يتجدد كل مرة.</p>
         </div>
         <div class="mode-card" data-mode="error_hunt" onclick="selectMode('error_hunt')">
-          <h3>🔍 تحدي اكتشاف موضع الخطأ</h3>
-          <p>حدد الكلمة أو الرقم أو الإشارة الخاطئة داخل العبارة نفسها.</p>
+          <h3 id="mErrorTitle">🔍 تحدي اكتشاف موضع الخطأ</h3>
+          <p id="mErrorDesc">حدد الكلمة أو الرقم أو الإشارة الخاطئة داخل العبارة نفسها.</p>
         </div>
       </div>
 
-      <!-- لوحة الإدخال -->
       <div class="panel">
         <div class="chips">
           <span class="chip" onclick="setTopic('رياضيات توجيهي الأردن تفاضل وتكامل')">رياضيات توجيهي الأردن</span>
@@ -256,67 +225,113 @@
 
         <div class="grid-2">
           <div>
-            <label>الموضوع الدراسي أو السؤال (يُلخّص العنوان تلقائياً)</label>
-            <input type="text" id="topicInput" placeholder="مثال: رياضيات توجيهي الأردن معادلات، أو فيزياء الصف العاشر..." />
+            <label id="lblTopic">الموضوع الدراسي أو السؤال</label>
+            <input type="text" id="topicInput" placeholder="مثال: رياضيات توجيهي الأردن معادلات..." />
           </div>
           <div>
-            <label>رابط درس يوتيوب أو منصة تعليمية (اختياري)</label>
+            <label id="lblUrl">رابط درس يوتيوب أو منصة تعليمية (اختياري)</label>
             <input type="url" id="urlInput" placeholder="https://www.youtube.com/watch?v=..." />
           </div>
         </div>
 
-        <div class="grid-2">
+        <!-- عودة خيارات الصور و PDF والتسجيل الصوتي -->
+        <div class="media-box">
+          <label id="lblMedia" style="margin-bottom:10px;color:#93c5fd;">📎 إرفاق صورة، ملف PDF، أو تسجيل صوتي</label>
+          <div class="media-grid">
+            <div>
+              <label id="lblImg">🖼️ صورة سؤال أو صفحة كتاب</label>
+              <input type="file" id="imgInput" accept="image/*" onchange="handleFileRead(event, 'image')" />
+              <div id="imgPreview" class="media-preview"></div>
+            </div>
+            <div>
+              <label id="lblPdf">📄 ملف PDF دراسي</label>
+              <input type="file" id="pdfInput" accept="application/pdf" onchange="handleFileRead(event, 'pdf')" />
+              <div id="pdfPreview" class="media-preview"></div>
+            </div>
+            <div>
+              <label id="lblAudio">🎙️ تسجيل صوتي للموضوع أو السؤال</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-success" id="recBtn" onclick="toggleRecording()">🎙️ بدء التسجيل</button>
+                <button type="button" class="btn btn-danger" id="clearMediaBtn" onclick="clearAttachments()">🗑️ مسح المرفقات</button>
+              </div>
+              <div id="audioPreview" class="media-preview"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- خيارات ديناميكية تتغير حسب الوضع المختار -->
+        <div class="grid-3">
           <div>
-            <label>مستوى الصعوبة</label>
+            <label id="lblDiff">مستوى الصعوبة</label>
             <select id="difficultyInput">
-              <option value="easy">أساسي / تمهيدي</option>
-              <option value="medium" selected>متوسط / نمط مدرسي ووزاري</option>
-              <option value="hard">متقدم / قدرات عليا</option>
+              <option value="easy" id="optEasy">أساسي / تمهيدي</option>
+              <option value="medium" id="optMed" selected>متوسط / نمط مدرسي ووزاري</option>
+              <option value="hard" id="optHard">متقدم / قدرات عليا</option>
             </select>
           </div>
-          <div>
-            <label>عدد الأسئلة (في الامتحان واكتشاف الخطأ)</label>
+
+          <!-- خاص بالامتحان واكتشاف الخطأ -->
+          <div id="fieldCount">
+            <label id="lblCount">عدد الأسئلة / العبارات</label>
             <select id="countInput">
-              <option value="4">4 أسئلة</option>
-              <option value="5" selected>5 أسئلة</option>
-              <option value="8">8 أسئلة (PRO)</option>
-              <option value="10">10 أسئلة (PRO)</option>
+              <option value="4">4</option>
+              <option value="5" selected>5</option>
+              <option value="8">8 (PRO)</option>
+              <option value="10">10 (PRO)</option>
             </select>
           </div>
-          <div>
-            <label>مؤقت الاختبار (للتدريب على سرعة الامتحان)</label>
+
+          <div id="fieldTimer">
+            <label id="lblTimer">مؤقت الاختبار</label>
             <select id="timerSelect">
-              <option value="0" selected>بدون مؤقت</option>
-              <option value="180">3 دقائق</option>
-              <option value="300">5 دقائق</option>
-              <option value="600">10 دقائق</option>
+              <option value="0" selected id="optNoTimer">بدون مؤقت</option>
+              <option value="180">3 min</option>
+              <option value="300">5 min</option>
+              <option value="600">10 min</option>
+            </select>
+          </div>
+
+          <!-- خاص بالمعلّم الخصوصي فقط -->
+          <div id="fieldTutorStyle" style="display:none;">
+            <label id="lblTutorStyle">أسلوب شرح المعلّم</label>
+            <select id="tutorStyleInput">
+              <option value="detailed" selected id="optStyleDet">شرح تفصيلي موسّع</option>
+              <option value="step_by_step" id="optStyleStep">خطوة بخطوة مع أمثلة</option>
+              <option value="exam_focused" id="optStyleExam">ملخص وزاري واختباري</option>
+            </select>
+          </div>
+
+          <!-- خيار إضافي متعدد لجميع الأوضاع -->
+          <div id="fieldFocus">
+            <label id="lblFocus">زاوية التركيز</label>
+            <select id="focusInput">
+              <option value="balanced" selected id="optFocusBal">شامل ومتوازن</option>
+              <option value="rules_signs" id="optFocusRules">القواعد والإشارات والرموز</option>
+              <option value="applications" id="optFocusApp">التطبيقات والمسائل العملية</option>
             </select>
           </div>
         </div>
 
-        <button class="btn btn-primary" onclick="generateContent()">⚡ ابدأ التوليد الآن بالذكاء الاصطناعي</button>
+        <button class="btn btn-primary" id="genBtn" onclick="generateContent()">⚡ ابدأ التوليد الآن بالذكاء الاصطناعي</button>
       </div>
 
-      <!-- مؤشر التحميل -->
-      <div id="loader" class="loader">⏳ جاري تحليل الموضوع وتوليد محتوى دراسي دقيق ومخصص لك...</div>
+      <div id="loader" class="loader">⏳ جاري تحليل المدخلات وتوليد المحتوى التعليمي...</div>
 
-      <!-- منطقة النتائج -->
       <div id="resultPanel" class="panel" style="display:none;">
         <div class="result-header">
-          <div class="result-title" id="resultTitle">عنوان الدرس</div>
+          <div class="result-title" id="resultTitle">Title</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn" id="filterWrongBtn" style="display:none;" onclick="toggleWrongOnly()">🎯 مراجعة أخطائي فقط</button>
-            <button class="btn" onclick="copyResultText()">📋 نسخ النتيجة</button>
-            <button class="btn btn-primary" style="width:auto;padding:8px 14px;font-size:0.88rem;" onclick="generateContent()">🔄 توليد جديد</button>
+            <button class="btn" id="copyBtn" onclick="copyResultText()">📋 نسخ النتيجة</button>
+            <button class="btn btn-primary" id="regenBtn" style="width:auto;padding:8px 14px;font-size:0.88rem;" onclick="generateContent()">🔄 توليد جديد</button>
           </div>
         </div>
 
         <div id="warningBanner" class="warning-banner" style="display:none;"></div>
 
-        <!-- شريط النتيجة والتقدم للأسئلة -->
         <div id="scoreBar" class="score-bar" style="display:none;">
           <div>
-            <strong>النتيجة المؤكدة (مقفلة من المحاولة الأولى): </strong>
+            <strong id="scoreLabel">النتيجة المؤكدة: </strong>
             <span id="scoreText" style="color:#6ee7b7;font-size:1.1rem;font-weight:900;">0 / 0</span>
           </div>
           <div id="timerDisplay" style="font-weight:800;color:#fcd34d;"></div>
@@ -328,98 +343,99 @@
     </main>
   </div>
 
-  <!-- نافذة تفعيل PRO / VIP -->
+  <!-- VIP Modal -->
   <div id="vipModal" class="modal-backdrop">
     <div class="modal" style="max-width:460px;">
       <div class="modal-header">
-        <h3>👑 تفعيل عضوية PRO / VIP</h3>
+        <h3>👑 PRO / VIP</h3>
         <button class="btn" onclick="closeModal('vipModal')">✕</button>
       </div>
       <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px;">
-        تمنحك عضوية PRO شرحاً يصل إلى <strong>20 سطراً تفصيلياً</strong>، وتوليداً غير محدود، وعدد أسئلة أكبر في كل اختبار.
+        20 lines tutor explanation, unlimited generations, and extra questions.
       </p>
-      <label>أدخل كود التفعيل</label>
-      <input type="text" id="promoCodeInput" placeholder="أدخل كود الاشتراك هنا..." style="margin-bottom:12px;" />
-      <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="redeemCode()">تفعيل العضوية الآن</button>
+      <label>VIP Code</label>
+      <input type="text" id="promoCodeInput" placeholder="e.g. 86MWHK" style="margin-bottom:12px;" />
+      <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="redeemCode()">Activate / تفعيل</button>
     </div>
   </div>
 
-  <!-- نافذة حساب الطالب -->
+  <!-- Account Modal -->
   <div id="accountModal" class="modal-backdrop">
     <div class="modal" style="max-width:460px;">
       <div class="modal-header">
-        <h3>👤 بيانات الطالب</h3>
+        <h3>👤 Account / حسابي</h3>
         <button class="btn" onclick="closeModal('accountModal')">✕</button>
       </div>
-      <label>الاسم الكامل</label>
-      <input type="text" id="studentNameInput" placeholder="مثال: عبد الرحمن الحصري" style="margin-bottom:10px;" />
-      <label>البريد الإلكتروني أو رقم الهاتف</label>
-      <input type="text" id="studentEmailInput" placeholder="student@example.com" style="margin-bottom:12px;" />
-      <button class="btn btn-primary" onclick="saveStudentProfile()">حفظ بيانات الحساب</button>
+      <label>Name / الاسم</label>
+      <input type="text" id="studentNameInput" style="margin-bottom:10px;" />
+      <label>Email or Phone / البريد أو الهاتف</label>
+      <input type="text" id="studentEmailInput" style="margin-bottom:12px;" />
+      <button class="btn btn-primary" onclick="saveStudentProfile()">Save / حفظ</button>
     </div>
   </div>
 
-  <!-- لوحة تحكم الأدمن ADMIN PANEL -->
+  <!-- Admin Modal -->
   <div id="adminModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3>🛡️ لوحة تحكم الإدارة (Mutqin Admin Panel)</h3>
+        <h3>🛡️ Mutqin Admin Panel</h3>
         <button class="btn" onclick="closeModal('adminModal')">✕</button>
       </div>
 
-      <!-- شاشة قفل الأدمن -->
       <div id="adminLoginBox">
         <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">
-          أدخل كود الإدارة السري للوصول إلى إحصائيات الموقع وإدارة المستخدمين والصلاحيات:
+          Enter admin secret code (attempts are rate-limited):
         </p>
-        <input type="password" id="adminSecretInput" placeholder="كود الإدارة السري..." style="margin-bottom:12px;" />
-        <button class="btn btn-primary" onclick="unlockAdmin()">دخول لوحة التحكم</button>
+        <input type="password" id="adminSecretInput" placeholder="Admin secret code..." style="margin-bottom:12px;" />
+        <button class="btn btn-primary" onclick="unlockAdmin()">Unlock Admin Panel</button>
       </div>
 
-      <!-- محتوى لوحة التحكم بعد الفتح -->
       <div id="adminDashboard" style="display:none;">
         <div class="stat-grid">
-          <div class="stat-box"><div class="num" id="statRequests">0</div><div>إجمالي عمليات التوليد</div></div>
-          <div class="stat-box"><div class="num" id="statUsers">1</div><div>المستخدمون المسجلون</div></div>
-          <div class="stat-box"><div class="num" id="statProCount">0</div><div>حسابات PRO المفعلة</div></div>
-          <div class="stat-box"><div class="num" id="statCodes">0</div><div>الأكواد النشطة</div></div>
+          <div class="stat-box"><div class="num" id="statRequests">0</div><div>Total Requests</div></div>
+          <div class="stat-box"><div class="num" id="statUsers">1</div><div>Users</div></div>
+          <div class="stat-box"><div class="num" id="statProCount">0</div><div>PRO Users</div></div>
+          <div class="stat-box"><div class="num" id="statCodes">0</div><div>Active VIP Codes</div></div>
         </div>
 
         <div class="panel" style="padding:14px;">
-          <h4 style="margin-bottom:10px;color:#93c5fd;">⚙️ إعدادات النظام والصلاحيات العامة</h4>
+          <h4 style="margin-bottom:10px;color:#93c5fd;">⚙️ System & Security</h4>
           <div class="grid-2">
             <div>
-              <label>الحد المجاني اليومي للزوار</label>
+              <label>Daily Free Limit</label>
               <input type="number" id="adminFreeLimit" min="1" max="100" value="5" />
             </div>
             <div>
-              <label>تغيير كود دخول الأدمن</label>
-              <input type="text" id="adminNewPass" placeholder="اتركه فارغاً للإبقاء على الحالي" />
+              <label>New Admin Passcode</label>
+              <input type="text" id="adminNewPass" placeholder="Min 6 chars" />
             </div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
-            <button class="btn btn-success" onclick="saveAdminSettings()">💾 حفظ إعدادات النظام</button>
-            <button class="btn btn-danger" id="toggleMaintBtn" onclick="toggleMaintenance()">🛠️ تفعيل/إيقاف وضع الصيانة</button>
+            <button class="btn btn-success" onclick="saveAdminSettings()">Save Settings</button>
+            <button class="btn btn-danger" onclick="toggleMaintenance()">Toggle Maintenance</button>
           </div>
         </div>
 
         <div class="panel" style="padding:14px;">
-          <h4 style="margin-bottom:10px;color:#fcd34d;">🎟️ إنشاء أكواد تفعيل VIP / PRO</h4>
+          <h4 style="margin-bottom:10px;color:#fcd34d;">🎟️ Hard VIP Codes Generator</h4>
           <div class="grid-2">
-            <input type="text" id="newCodeName" placeholder="اسم الكود (مثال: TAWJIHI2026)" />
-            <input type="number" id="newCodeDays" value="30" min="1" max="365" placeholder="عدد الأيام" />
+            <input type="text" id="newCodeName" placeholder="Or click generate random code" />
+            <input type="number" id="newCodeDays" value="30" min="1" max="365" />
           </div>
-          <button class="btn btn-gold" onclick="createPromoCode()">+ إنشاء كود تفعيل جديد</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" onclick="fillRandomHardCode()">🎲 Generate Hard Code (e.g. 86MWHK)</button>
+            <button class="btn btn-gold" onclick="createPromoCode()">+ Add Code</button>
+          </div>
           <div id="codesTableWrap"></div>
         </div>
 
         <div class="panel" style="padding:14px;">
-          <h4 style="margin-bottom:10px;color:#6ee7b7;">👥 إدارة المستخدمين والصلاحيات</h4>
+          <h4 style="margin-bottom:10px;color:#6ee7b7;">👥 Users & Permissions</h4>
           <div id="usersTableWrap"></div>
         </div>
 
         <div class="panel" style="padding:14px;">
-          <h4 style="margin-bottom:10px;color:#cbd5e1;">📜 سجل نشاط التوليد الأخير</h4>
+          <h4 style="margin-bottom:10px;color:#cbd5e1;">📜 Recent Logs</h4>
           <div id="logsTableWrap" style="max-height:180px;overflow-y:auto;"></div>
         </div>
       </div>
@@ -427,8 +443,94 @@
   </div>
 
   <script>
-    /* ==================== إدارة الحالة والتخزين ==================== */
-    const STORAGE_KEY = 'mutqin_platform_v3';
+    const STORAGE_KEY = 'mutqin_platform_v4';
+    const I18N = {
+      ar: {
+        brand: 'متقن',
+        visitor: 'طالب زائر',
+        vipBtn: '👑 تفعيل PRO / VIP',
+        accountBtn: '👤 حسابي',
+        mExamTitle: '📝 صانع الامتحانات الذكي',
+        mExamDesc: 'أسئلة تدريبية ووزارية دقيقة مع قفل الإجابة وشرح كل سؤال.',
+        mTutorTitle: '🎓 المعلّم الخصوصي الشامل',
+        mTutorDesc: 'شرح موسّع (10 أسطر مجاني / 20 سطراً PRO) يتجدد كل مرة.',
+        mErrorTitle: '🔍 تحدي اكتشاف موضع الخطأ',
+        mErrorDesc: 'حدد الكلمة أو الرقم أو الإشارة الخاطئة داخل العبارة نفسها.',
+        lblTopic: 'الموضوع الدراسي أو السؤال',
+        lblUrl: 'رابط درس يوتيوب أو منصة تعليمية (اختياري)',
+        lblMedia: '📎 إرفاق صورة، ملف PDF، أو تسجيل صوتي',
+        lblImg: '🖼️ صورة سؤال أو صفحة كتاب',
+        lblPdf: '📄 ملف PDF دراسي',
+        lblAudio: '🎙️ تسجيل صوتي للموضوع أو السؤال',
+        recStart: '🎙️ بدء التسجيل',
+        recStop: '⏹️ إيقاف التسجيل',
+        clearMedia: '🗑️ مسح المرفقات',
+        lblDiff: 'مستوى الصعوبة',
+        optEasy: 'أساسي / تمهيدي',
+        optMed: 'متوسط / نمط مدرسي ووزاري',
+        optHard: 'متقدم / قدرات عليا',
+        lblCount: 'عدد الأسئلة / العبارات',
+        lblTimer: 'مؤقت الاختبار',
+        optNoTimer: 'بدون مؤقت',
+        lblTutorStyle: 'أسلوب شرح المعلّم',
+        optStyleDet: 'شرح تفصيلي موسّع',
+        optStyleStep: 'خطوة بخطوة مع أمثلة',
+        optStyleExam: 'ملخص وزاري واختباري',
+        lblFocus: 'زاوية التركيز',
+        optFocusBal: 'شامل ومتوازن',
+        optFocusRules: 'القواعد والإشارات والرموز',
+        optFocusApp: 'التطبيقات والمسائل العملية',
+        genBtn: '⚡ ابدأ التوليد الآن بالذكاء الاصطناعي',
+        loader: '⏳ جاري تحليل المدخلات وتوليد المحتوى التعليمي...',
+        filterWrong: '🎯 مراجعة أخطائي فقط',
+        copyBtn: '📋 نسخ النتيجة',
+        regenBtn: '🔄 توليد جديد',
+        scoreLabel: 'النتيجة المؤكدة (مقفلة من أول محاولة): '
+      },
+      en: {
+        brand: 'Mutqin',
+        visitor: 'Student Guest',
+        vipBtn: '👑 Activate PRO / VIP',
+        accountBtn: '👤 My Account',
+        mExamTitle: '📝 Smart Exam Builder',
+        mExamDesc: 'Accurate practice & exam questions with locked first-attempt answers.',
+        mTutorTitle: '🎓 Comprehensive AI Tutor',
+        mTutorDesc: 'Expanded explanation (10 lines Free / 20 lines PRO) refreshed every time.',
+        mErrorTitle: '🔍 Spot the Error Challenge',
+        mErrorDesc: 'Pinpoint the exact wrong word, number, or sign inside the statement.',
+        lblTopic: 'Study Topic or Question',
+        lblUrl: 'YouTube or Educational Link (Optional)',
+        lblMedia: '📎 Attach Image, PDF File, or Voice Recording',
+        lblImg: '🖼️ Question Image or Book Page',
+        lblPdf: '📄 Study PDF Document',
+        lblAudio: '🎙️ Voice Recording for Topic / Question',
+        recStart: '🎙️ Start Recording',
+        recStop: '⏹️ Stop Recording',
+        clearMedia: '🗑️ Clear Media',
+        lblDiff: 'Difficulty Level',
+        optEasy: 'Foundation / Easy',
+        optMed: 'Intermediate / Exam Style',
+        optHard: 'Advanced / Higher Order',
+        lblCount: 'Number of Questions / Items',
+        lblTimer: 'Exam Timer',
+        optNoTimer: 'No Timer',
+        lblTutorStyle: 'Tutor Explanation Style',
+        optStyleDet: 'Detailed Expanded Guide',
+        optStyleStep: 'Step-by-Step with Examples',
+        optStyleExam: 'Exam & Key Rules Summary',
+        lblFocus: 'Focus Angle',
+        optFocusBal: 'Balanced & Complete',
+        optFocusRules: 'Rules, Signs & Notation',
+        optFocusApp: 'Practical Applications & Problems',
+        genBtn: '⚡ Generate Now with AI',
+        loader: '⏳ Analyzing your inputs and generating study content...',
+        filterWrong: '🎯 Review Mistakes Only',
+        copyBtn: '📋 Copy Result',
+        regenBtn: '🔄 Regenerate',
+        scoreLabel: 'Locked Score (1st Attempt): '
+      }
+    };
+
     const defaultState = {
       lang: 'ar',
       mode: 'exam',
@@ -436,6 +538,8 @@
       maintenance: false,
       dailyFreeLimit: 5,
       totalRequests: 0,
+      adminFailedAttempts: 0,
+      adminLockUntil: 0,
       currentUser: {
         id: 'USR-1001',
         name: 'عبد الرحمن الحصري',
@@ -448,8 +552,8 @@
       },
       users: [],
       promoCodes: [
-        { code: 'MUTQINPRO30', days: 30, used: false },
-        { code: 'VIP2026', days: 60, used: false }
+        { code: '86MWHK', days: 30, used: false },
+        { code: '9X4TPL2R', days: 60, used: false }
       ],
       logs: []
     };
@@ -459,6 +563,11 @@
     let answeredMap = {};
     let wrongOnlyFilter = false;
     let timerInterval = null;
+    let imageData = null;
+    let pdfData = null;
+    let audioData = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
 
     function loadState() {
       try {
@@ -468,7 +577,7 @@
           init.users = [init.currentUser];
           return init;
         }
-        if (saved.currentUser.lastDate !== new Date().toDateString()) {
+        if (saved.currentUser?.lastDate !== new Date().toDateString()) {
           saved.currentUser.usedToday = 0;
           saved.currentUser.lastDate = new Date().toDateString();
         }
@@ -479,28 +588,87 @@
     }
 
     function saveState() {
-      // مزامنة currentUser داخل مصفوفة users
       const idx = state.users.findIndex(u => u.id === state.currentUser.id);
       if (idx >= 0) state.users[idx] = { ...state.currentUser };
       else state.users.push({ ...state.currentUser });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      refreshHeaderUI();
+      applyLanguageAndUI();
     }
 
-    function refreshHeaderUI() {
+    function applyLanguageAndUI() {
+      const isEn = state.lang === 'en';
+      const t = I18N[state.lang] || I18N.ar;
       document.documentElement.lang = state.lang;
-      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('userBadge').textContent = state.currentUser.name || 'طالب زائر';
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+
+      const map = {
+        brandName: t.brand,
+        userBadge: state.currentUser.name || t.visitor,
+        vipBtn: t.vipBtn,
+        accountBtn: t.accountBtn,
+        mExamTitle: t.mExamTitle,
+        mExamDesc: t.mExamDesc,
+        mTutorTitle: t.mTutorTitle,
+        mTutorDesc: t.mTutorDesc,
+        mErrorTitle: t.mErrorTitle,
+        mErrorDesc: t.mErrorDesc,
+        lblTopic: t.lblTopic,
+        lblUrl: t.lblUrl,
+        lblMedia: t.lblMedia,
+        lblImg: t.lblImg,
+        lblPdf: t.lblPdf,
+        lblAudio: t.lblAudio,
+        recBtn: mediaRecorder && mediaRecorder.state === 'recording' ? t.recStop : t.recStart,
+        clearMediaBtn: t.clearMedia,
+        lblDiff: t.lblDiff,
+        optEasy: t.optEasy,
+        optMed: t.optMed,
+        optHard: t.optHard,
+        lblCount: t.lblCount,
+        lblTimer: t.lblTimer,
+        optNoTimer: t.optNoTimer,
+        lblTutorStyle: t.lblTutorStyle,
+        optStyleDet: t.optStyleDet,
+        optStyleStep: t.optStyleStep,
+        optStyleExam: t.optStyleExam,
+        lblFocus: t.lblFocus,
+        optFocusBal: t.optFocusBal,
+        optFocusRules: t.optFocusRules,
+        optFocusApp: t.optFocusApp,
+        genBtn: t.genBtn,
+        loader: t.loader,
+        filterWrongBtn: t.filterWrong,
+        copyBtn: t.copyBtn,
+        regenBtn: t.regenBtn,
+        scoreLabel: t.scoreLabel
+      };
+
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      });
 
       const planBadge = document.getElementById('planBadge');
       if (state.currentUser.isPro) {
         planBadge.className = 'pill pro';
-        planBadge.textContent = '👑 عضوية PRO مفعّلة (غير محدود)';
+        planBadge.textContent = isEn ? '👑 PRO Active (Unlimited)' : '👑 عضوية PRO مفعّلة (غير محدود)';
       } else {
         planBadge.className = 'pill';
         const rem = Math.max(0, state.dailyFreeLimit - state.currentUser.usedToday);
-        planBadge.textContent = `المتبقي اليوم: ${rem} من ${state.dailyFreeLimit}`;
+        planBadge.textContent = isEn
+          ? `Remaining Today: ${rem}/${state.dailyFreeLimit}`
+          : `المتبقي اليوم: ${rem} من ${state.dailyFreeLimit}`;
       }
+
+      document.querySelectorAll('.mode-card').forEach(c => {
+        c.classList.toggle('active', c.dataset.mode === state.mode);
+      });
+
+      // إظهار وإخفاء الحقول حسب الوضع المختار
+      const isTutor = state.mode === 'tutor';
+      document.getElementById('fieldCount').style.display = isTutor ? 'none' : 'block';
+      document.getElementById('fieldTimer').style.display = isTutor ? 'none' : 'block';
+      document.getElementById('fieldTutorStyle').style.display = isTutor ? 'block' : 'none';
 
       document.getElementById('maintenanceBanner').style.display = state.maintenance ? 'block' : 'none';
       document.getElementById('mainApp').style.display = state.maintenance ? 'none' : 'block';
@@ -508,9 +676,6 @@
 
     function selectMode(mode) {
       state.mode = mode;
-      document.querySelectorAll('.mode-card').forEach(c => {
-        c.classList.toggle('active', c.dataset.mode === mode);
-      });
       saveState();
     }
 
@@ -523,26 +688,97 @@
       saveState();
     }
 
-    /* ==================== التوليد والاتصال بالخادم ==================== */
+    /* ==================== معالجة الصور و PDF والتسجيل الصوتي ==================== */
+    function handleFileRead(event, kind) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (file.size > 6 * 1024 * 1024) {
+        alert('File size limit is 6MB / الحد الأقصى لحجم الملف 6MB.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const resultStr = String(reader.result || '');
+        const base64 = resultStr.split(',')[1] || '';
+        if (kind === 'image') {
+          imageData = { mimeType: file.type || 'image/jpeg', base64, name: file.name };
+          document.getElementById('imgPreview').innerHTML =
+            `✅ ${escapeHtml(file.name)}<img src="${resultStr}" alt="preview" />`;
+        } else if (kind === 'pdf') {
+          pdfData = { mimeType: 'application/pdf', base64, name: file.name };
+          document.getElementById('pdfPreview').textContent = `✅ PDF: ${file.name}`;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function toggleRecording() {
+      const recBtn = document.getElementById('recBtn');
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        recBtn.textContent = I18N[state.lang].recStart;
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data.size > 0) audioChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach(tr => tr.stop());
+          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+          const reader = new FileReader();
+          reader.onload = () => {
+            const str = String(reader.result || '');
+            audioData = { mimeType: blob.type || 'audio/webm', base64: str.split(',')[1] || '' };
+            document.getElementById('audioPreview').textContent = `✅ Audio recorded (${Math.round(blob.size / 1024)} KB)`;
+          };
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        recBtn.textContent = I18N[state.lang].recStop;
+      } catch {
+        alert('Microphone permission denied or unavailable.');
+      }
+    }
+
+    function clearAttachments() {
+      imageData = null;
+      pdfData = null;
+      audioData = null;
+      document.getElementById('imgInput').value = '';
+      document.getElementById('pdfInput').value = '';
+      document.getElementById('imgPreview').innerHTML = '';
+      document.getElementById('pdfPreview').textContent = '';
+      document.getElementById('audioPreview').textContent = '';
+    }
+
+    /* ==================== التوليد ==================== */
     async function generateContent() {
       if (state.currentUser.banned) {
-        alert('تم تقييد هذا الحساب من قبل الإدارة.');
+        alert('Account restricted by admin.');
         return;
       }
 
       const topic = document.getElementById('topicInput').value.trim();
       const sourceUrl = document.getElementById('urlInput').value.trim();
       const difficulty = document.getElementById('difficultyInput').value;
+      const focusArea = document.getElementById('focusInput').value;
+      const tutorStyle = document.getElementById('tutorStyleInput').value;
       let count = Number(document.getElementById('countInput').value);
 
-      if (!topic && !sourceUrl) {
-        alert('يرجى كتابة موضوع دراسي أو لصق رابط درس أولاً.');
+      if (!topic && !sourceUrl && !imageData && !pdfData && !audioData) {
+        alert(state.lang === 'en' ? 'Enter a topic, link, image, PDF, or audio first.' : 'يرجى إدخال موضوع أو رابط أو صورة أو PDF أو تسجيل صوتي أولاً.');
         return;
       }
 
       if (!state.currentUser.isPro) {
         if (state.currentUser.usedToday >= state.dailyFreeLimit) {
-          alert('انتهت محاولاتك المجانية اليوم. فعّل عضوية PRO للحصول على توليد غير محدود وشرح 20 سطراً!');
+          alert(state.lang === 'en' ? 'Daily free limit reached. Activate PRO/VIP.' : 'انتهى حد المحاولات المجانية اليوم. فعّل PRO / VIP.');
           openVipModal();
           return;
         }
@@ -565,8 +801,13 @@
             mode: state.mode,
             lang: state.lang,
             difficulty,
+            focusArea,
+            tutorStyle,
             count,
-            isPro: state.currentUser.isPro
+            isPro: state.currentUser.isPro,
+            imageData,
+            pdfData,
+            audioData
           })
         });
 
@@ -575,22 +816,21 @@
         answeredMap = {};
         wrongOnlyFilter = false;
 
-        // تحديث الإحصائيات والسجل
         state.totalRequests += 1;
         if (!state.currentUser.isPro) state.currentUser.usedToday += 1;
         state.logs.unshift({
           time: new Date().toLocaleTimeString(),
           user: state.currentUser.name,
           mode: state.mode,
-          topic: currentData.cleanTitle || topic,
+          topic: currentData.cleanTitle || topic || 'Media Study',
           model: payload.modelUsed || 'Smart-Fallback'
         });
-        if (state.logs.length > 30) state.logs.pop();
+        if (state.logs.length > 35) state.logs.pop();
         saveState();
 
         renderResult(payload);
-      } catch (err) {
-        alert('تعذر الاتصال بالخادم، تأكد من اتصال الإنترنت وحاول مجدداً.');
+      } catch {
+        alert('Connection error while generating content.');
       } finally {
         loader.classList.remove('show');
       }
@@ -605,7 +845,7 @@
       const filterBtn = document.getElementById('filterWrongBtn');
 
       resultPanel.style.display = 'block';
-      titleEl.textContent = currentData.cleanTitle || 'النتيجة التعليمية';
+      titleEl.textContent = currentData.cleanTitle || 'Study Output';
 
       if (payload.warning) {
         warnEl.style.display = 'block';
@@ -616,14 +856,13 @@
 
       container.innerHTML = '';
 
-      // عرض المعلّم الخصوصي (10 أسطر مجاني / 20 سطراً PRO)
       if (state.mode === 'tutor') {
         scoreBar.style.display = 'none';
         filterBtn.style.display = 'none';
 
         let html = `
           <div class="tutor-section">
-            <h4>📌 ملخص الدرس</h4>
+            <h4>📌 ${state.lang === 'en' ? 'Overview' : 'ملخص الدرس'}</h4>
             <p>${escapeHtml(currentData.summary || '')}</p>
           </div>
         `;
@@ -642,25 +881,24 @@
         if (currentData.workedExample) {
           html += `
             <div class="tutor-section" style="border-color:#3b82f6;">
-              <h4>✍️ مثال تطبيقي محلول خطوة بخطوة</h4>
+              <h4>✍️ ${state.lang === 'en' ? 'Worked Example' : 'مثال تطبيقي محلول خطوة بخطوة'}</h4>
               <p style="font-weight:800;margin-bottom:8px;">${escapeHtml(currentData.workedExample.problem || '')}</p>
               <ul class="tutor-list">
                 ${(currentData.workedExample.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}
               </ul>
-              <p style="margin-top:10px;color:#6ee7b7;font-weight:800;">الإجابة النهائية: ${escapeHtml(currentData.workedExample.finalAnswer || '')}</p>
+              <p style="margin-top:10px;color:#6ee7b7;font-weight:800;">${escapeHtml(currentData.workedExample.finalAnswer || '')}</p>
             </div>
           `;
         }
 
         if (currentData.examTip) {
-          html += `<div class="warning-banner" style="margin-top:10px;">💡 نصيحة الامتحان: ${escapeHtml(currentData.examTip)}</div>`;
+          html += `<div class="warning-banner">💡 ${escapeHtml(currentData.examTip)}</div>`;
         }
 
         container.innerHTML = html;
         return;
       }
 
-      // عرض الامتحان أو تحدي اكتشاف الخطأ مع قفل الإجابة
       const questions = currentData.questions || [];
       scoreBar.style.display = 'flex';
       filterBtn.style.display = 'inline-flex';
@@ -673,19 +911,19 @@
         card.id = `q-card-${qIdx}`;
 
         const statementHtml = (state.mode === 'error_hunt' && q.statement)
-          ? `<div class="error-statement">🔎 العبارة المطلوب فحصها:<br>${escapeHtml(q.statement)}</div>`
+          ? `<div class="error-statement">🔎 ${escapeHtml(q.statement)}</div>`
           : '';
 
         const optionsHtml = (q.options || []).map((opt, oIdx) => `
           <button class="opt-btn" id="opt-${qIdx}-${oIdx}" onclick="handleAnswer(${qIdx}, ${oIdx})">
-            <span>${['أ', 'ب', 'ج', 'د'][oIdx] || (oIdx + 1)}) ${escapeHtml(opt)}</span>
+            <span>${['A', 'B', 'C', 'D'][oIdx]}) ${escapeHtml(opt)}</span>
             <span class="opt-icon"></span>
           </button>
         `).join('');
 
         card.innerHTML = `
           ${statementHtml}
-          <div class="q-text">س${qIdx + 1}: ${escapeHtml(q.question)}</div>
+          <div class="q-text">Q${qIdx + 1}: ${escapeHtml(q.question)}</div>
           <div class="options-list">${optionsHtml}</div>
           <div class="explain-box" id="exp-${qIdx}" style="display:none;"></div>
         `;
@@ -693,31 +931,22 @@
       });
     }
 
-    /* ==================== قفل الإجابة بعد المحاولة الأولى ==================== */
     function handleAnswer(qIdx, chosenIdx) {
-      // منع التغيير نهائياً بعد أول ضغطة
       if (answeredMap[qIdx] !== undefined) return;
-
-      const questions = currentData.questions || [];
-      const q = questions[qIdx];
+      const q = currentData.questions[qIdx];
       const correctIdx = Number(q.correctIndex);
       const isCorrect = chosenIdx === correctIdx;
-
       answeredMap[qIdx] = { chosenIdx, isCorrect };
 
-      const card = document.getElementById(`q-card-${qIdx}`);
-      card.classList.add('locked');
-
-      // قفل جميع الأزرار في هذا السؤال وتلوين الصحيح والخاطئ
       (q.options || []).forEach((_, idx) => {
         const btn = document.getElementById(`opt-${qIdx}-${idx}`);
         btn.disabled = true;
         if (idx === correctIdx) {
           btn.classList.add('correct');
-          btn.querySelector('.opt-icon').textContent = '✅ الإجابة الصحيحة';
+          btn.querySelector('.opt-icon').textContent = '✅';
         } else if (idx === chosenIdx && !isCorrect) {
           btn.classList.add('wrong');
-          btn.querySelector('.opt-icon').textContent = '❌ اختيارك';
+          btn.querySelector('.opt-icon').textContent = '❌';
         }
       });
 
@@ -725,35 +954,29 @@
       expBox.style.display = 'block';
       expBox.innerHTML = `
         <strong style="color:${isCorrect ? '#6ee7b7' : '#fca5a5'};">
-          ${isCorrect ? 'أحسنت! إجابة صحيحة ومثبّتة.' : 'إجابة خاطئة — تم قفل السؤال لمنع التغيير.'}
+          ${isCorrect ? (state.lang === 'en' ? 'Correct & Locked.' : 'صحيح ومقفول.') : (state.lang === 'en' ? 'Incorrect — Locked.' : 'خطأ — تم قفل السؤال.')}
         </strong>
-        ${q.correction ? `<div style="margin-top:6px;color:#fde68a;"><strong>التصحيح الكامل:</strong> ${escapeHtml(q.correction)}</div>` : ''}
-        <div style="margin-top:6px;color:#cbd5e1;"><strong>التوضيح:</strong> ${escapeHtml(q.explanation || '')}</div>
+        ${q.correction ? `<div style="margin-top:6px;color:#fde68a;"><strong>Fix:</strong> ${escapeHtml(q.correction)}</div>` : ''}
+        <div style="margin-top:6px;color:#cbd5e1;">${escapeHtml(q.explanation || '')}</div>
       `;
-
-      updateScoreUI(questions.length);
+      updateScoreUI(currentData.questions.length);
     }
 
     function updateScoreUI(total) {
       const answeredCount = Object.keys(answeredMap).length;
       const correctCount = Object.values(answeredMap).filter(a => a.isCorrect).length;
-      document.getElementById('scoreText').textContent = `${correctCount} / ${total} (تمت الإجابة على ${answeredCount})`;
+      document.getElementById('scoreText').textContent = `${correctCount} / ${total} (${answeredCount} ${state.lang === 'en' ? 'answered' : 'مجاب'})`;
       const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
       document.getElementById('progressFill').style.width = `${pct}%`;
     }
 
     function toggleWrongOnly() {
       wrongOnlyFilter = !wrongOnlyFilter;
-      const questions = currentData?.questions || [];
-      questions.forEach((_, idx) => {
+      (currentData?.questions || []).forEach((_, idx) => {
         const card = document.getElementById(`q-card-${idx}`);
         if (!card) return;
-        if (!wrongOnlyFilter) {
-          card.style.display = 'block';
-        } else {
-          const ans = answeredMap[idx];
-          card.style.display = (ans && !ans.isCorrect) ? 'block' : 'none';
-        }
+        if (!wrongOnlyFilter) card.style.display = 'block';
+        else card.style.display = (answeredMap[idx] && !answeredMap[idx].isCorrect) ? 'block' : 'none';
       });
     }
 
@@ -761,18 +984,13 @@
       clearInterval(timerInterval);
       let seconds = Number(document.getElementById('timerSelect').value);
       const display = document.getElementById('timerDisplay');
-      if (!seconds) {
-        display.textContent = '';
-        return;
-      }
+      if (!seconds) { display.textContent = ''; return; }
       timerInterval = setInterval(() => {
         const m = Math.floor(seconds / 60);
         const s = String(seconds % 60).padStart(2, '0');
-        display.textContent = `⏱️ الوقت المتبقي: ${m}:${s}`;
+        display.textContent = `⏱️ ${m}:${s}`;
         if (seconds <= 0) {
           clearInterval(timerInterval);
-          display.textContent = '⏰ انتهى وقت الاختبار!';
-          // قفل أي سؤال لم يُحل
           (currentData?.questions || []).forEach((_, idx) => {
             if (answeredMap[idx] === undefined) handleAnswer(idx, -1);
           });
@@ -782,12 +1000,10 @@
     }
 
     function copyResultText() {
-      const text = document.getElementById('resultPanel').innerText;
-      navigator.clipboard.writeText(text);
-      alert('تم نسخ المحتوى بنجاح!');
+      navigator.clipboard.writeText(document.getElementById('resultPanel').innerText);
+      alert(state.lang === 'en' ? 'Copied!' : 'تم النسخ!');
     }
 
-    /* ==================== VIP والحساب ==================== */
     function openVipModal() { document.getElementById('vipModal').classList.add('open'); }
     function openAccountModal() {
       document.getElementById('studentNameInput').value = state.currentUser.name || '';
@@ -797,35 +1013,24 @@
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     function saveStudentProfile() {
-      state.currentUser.name = document.getElementById('studentNameInput').value.trim() || 'طالب متقن';
+      state.currentUser.name = document.getElementById('studentNameInput').value.trim() || 'Student';
       state.currentUser.email = document.getElementById('studentEmailInput').value.trim() || 'student@mutqin.ai';
       saveState();
       closeModal('accountModal');
-      alert('تم حفظ بيانات حسابك بنجاح.');
     }
 
     function redeemCode() {
       const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
       const found = state.promoCodes.find(c => c.code.toUpperCase() === code && !c.used);
-      if (!found) {
-        alert('الكود غير صحيح أو تم استخدامه مسبقاً.');
-        return;
-      }
+      if (!found) return alert('Invalid or used code.');
       found.used = true;
       state.currentUser.isPro = true;
-      const exp = new Date();
-      exp.setDate(exp.getDate() + Number(found.days || 30));
-      state.currentUser.proExpires = exp.toLocaleDateString();
       saveState();
       closeModal('vipModal');
-      alert(`مبروك! تم تفعيل عضوية PRO لمدة ${found.days} يوماً.`);
+      alert(`PRO activated for ${found.days} days.`);
     }
 
-    /* ==================== لوحة تحكم الأدمن ADMIN PANEL ==================== */
-    function openAdminModal() {
-      document.getElementById('adminModal').classList.add('open');
-    }
-
+    function openAdminModal() { document.getElementById('adminModal').classList.add('open'); }
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
         e.preventDefault();
@@ -834,6 +1039,12 @@
     });
 
     async function unlockAdmin() {
+      const now = Date.now();
+      if (state.adminLockUntil && now < state.adminLockUntil) {
+        const leftSec = Math.ceil((state.adminLockUntil - now) / 1000);
+        return alert(`Too many failed attempts. Wait ${leftSec}s.`);
+      }
+
       const entered = document.getElementById('adminSecretInput').value.trim();
       let isValid = entered === state.adminCode;
 
@@ -850,13 +1061,28 @@
       }
 
       if (!isValid) {
-        alert('كود الإدارة غير صحيح!');
-        return;
+        state.adminFailedAttempts = (state.adminFailedAttempts || 0) + 1;
+        if (state.adminFailedAttempts >= 4) {
+          state.adminLockUntil = Date.now() + 120000; // قفل دقيقتين ضد التخمين والـ Bots
+          state.adminFailedAttempts = 0;
+        }
+        saveState();
+        return alert('Invalid admin code.');
       }
 
+      state.adminFailedAttempts = 0;
+      state.adminLockUntil = 0;
+      saveState();
       document.getElementById('adminLoginBox').style.display = 'none';
       document.getElementById('adminDashboard').style.display = 'block';
       renderAdminDashboard();
+    }
+
+    function fillRandomHardCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('newCodeName').value = out;
     }
 
     function renderAdminDashboard() {
@@ -866,50 +1092,45 @@
       document.getElementById('statCodes').textContent = state.promoCodes.filter(c => !c.used).length;
       document.getElementById('adminFreeLimit').value = state.dailyFreeLimit;
 
-      // جدول الأكواد
-      const codesHtml = `
+      document.getElementById('codesTableWrap').innerHTML = `
         <table>
-          <thead><tr><th>الكود</th><th>المدة (يوم)</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <thead><tr><th>Code</th><th>Days</th><th>Status</th><th>Action</th></tr></thead>
           <tbody>
             ${state.promoCodes.map((c, i) => `
               <tr>
                 <td><strong>${escapeHtml(c.code)}</strong></td>
                 <td>${c.days}</td>
-                <td>${c.used ? 'مستخدم' : 'نشط'}</td>
-                <td><button class="btn btn-danger" style="padding:3px 8px;" onclick="deleteCode(${i})">حذف</button></td>
+                <td>${c.used ? 'Used' : 'Active'}</td>
+                <td><button class="btn btn-danger" style="padding:3px 8px;" onclick="deleteCode(${i})">Delete</button></td>
               </tr>
             `).join('')}
           </tbody>
         </table>
       `;
-      document.getElementById('codesTableWrap').innerHTML = codesHtml;
 
-      // جدول المستخدمين
-      const usersHtml = `
+      document.getElementById('usersTableWrap').innerHTML = `
         <table>
-          <thead><tr><th>الاسم</th><th>البريد</th><th>الصلاحية</th><th>الحالة</th><th>تحكم</th></tr></thead>
+          <thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody>
             ${state.users.map((u, i) => `
               <tr>
                 <td>${escapeHtml(u.name)}</td>
                 <td>${escapeHtml(u.email)}</td>
-                <td>${u.isPro ? '👑 PRO' : 'مجاني'}</td>
-                <td>${u.banned ? '🚫 محظور' : '✅ نشط'}</td>
-                <td style="display:flex;gap:4px;flex-wrap:wrap;">
-                  <button class="btn btn-gold" style="padding:3px 8px;" onclick="toggleUserPro(${i})">${u.isPro ? 'إلغاء PRO' : 'منح PRO'}</button>
-                  <button class="btn btn-danger" style="padding:3px 8px;" onclick="toggleUserBan(${i})">${u.banned ? 'فك الحظر' : 'حظر'}</button>
+                <td>${u.isPro ? '👑 PRO' : 'Free'}</td>
+                <td>${u.banned ? '🚫 Banned' : '✅ Active'}</td>
+                <td style="display:flex;gap:4px;">
+                  <button class="btn btn-gold" style="padding:3px 8px;" onclick="toggleUserPro(${i})">${u.isPro ? 'Revoke PRO' : 'Grant PRO'}</button>
+                  <button class="btn btn-danger" style="padding:3px 8px;" onclick="toggleUserBan(${i})">${u.banned ? 'Unban' : 'Ban'}</button>
                 </td>
               </tr>
             `).join('')}
           </tbody>
         </table>
       `;
-      document.getElementById('usersTableWrap').innerHTML = usersHtml;
 
-      // سجل العمليات
-      const logsHtml = `
+      document.getElementById('logsTableWrap').innerHTML = `
         <table>
-          <thead><tr><th>الوقت</th><th>المستخدم</th><th>الوضع</th><th>الموضوع</th><th>المحرك</th></tr></thead>
+          <thead><tr><th>Time</th><th>User</th><th>Mode</th><th>Topic</th><th>Engine</th></tr></thead>
           <tbody>
             ${state.logs.map(l => `
               <tr>
@@ -923,29 +1144,27 @@
           </tbody>
         </table>
       `;
-      document.getElementById('logsTableWrap').innerHTML = logsHtml;
     }
 
     function saveAdminSettings() {
       const limit = Number(document.getElementById('adminFreeLimit').value);
       const newPass = document.getElementById('adminNewPass').value.trim();
       if (limit >= 1) state.dailyFreeLimit = limit;
-      if (newPass.length >= 4) state.adminCode = newPass;
+      if (newPass.length >= 6) state.adminCode = newPass;
       saveState();
       renderAdminDashboard();
-      alert('تم حفظ إعدادات النظام بنجاح.');
+      alert('Saved.');
     }
 
     function toggleMaintenance() {
       state.maintenance = !state.maintenance;
       saveState();
-      alert(state.maintenance ? 'تم تفعيل وضع الصيانة.' : 'تم إيقاف وضع الصيانة وعودة الموقع للعمل.');
     }
 
     function createPromoCode() {
       const code = document.getElementById('newCodeName').value.trim().toUpperCase();
       const days = Number(document.getElementById('newCodeDays').value) || 30;
-      if (!code) return alert('اكتب اسم الكود أولاً.');
+      if (!code) return;
       state.promoCodes.unshift({ code, days, used: false });
       document.getElementById('newCodeName').value = '';
       saveState();
@@ -982,8 +1201,7 @@
         .replace(/"/g, '&quot;');
     }
 
-    // التشغيل الأولي
-    refreshHeaderUI();
+    applyLanguageAndUI();
   </script>
 </body>
 </html>
