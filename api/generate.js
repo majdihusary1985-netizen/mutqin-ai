@@ -5,7 +5,7 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: "GEMINI_API_KEY is not configured in Vercel Environment Variables." });
+    return res.status(500).json({ error: "مفتاح GEMINI_API_KEY غير مضبوط في إعدادات Vercel." });
   }
 
   try {
@@ -13,135 +13,118 @@ export default async function handler(req, res) {
     const tool = ["tutor", "exam", "error", "planner"].includes(body.tool) ? body.tool : "tutor";
     const isPro = Boolean(body.isPro);
     const lang = body.lang === "en" ? "en" : "ar";
-    const topic = String(body.topic || "").trim().slice(0, isPro ? 5000 : 600);
+    const topic = String(body.topic || "").trim().slice(0, isPro ? 5000 : 1000);
     const nonce = String(body.nonce || Date.now());
 
     if (!topic) {
-      return res.status(400).json({ error: "Topic or study content is required." });
+      return res.status(400).json({ error: "يرجى إدخال الموضوع أو النص الدراسي." });
     }
 
     const maxQuestionsAllowed = isPro ? 40 : 10;
-    const rawQ = parseInt(body.questionCount, 10) || 10;
-    const questionCount = Math.max(1, Math.min(maxQuestionsAllowed, rawQ));
+    const questionCount = Math.max(1, Math.min(maxQuestionsAllowed, parseInt(body.questionCount, 10) || 10));
 
     const maxErrorsAllowed = isPro ? 20 : 5;
-    const rawErr = parseInt(body.errorCount, 10) || maxErrorsAllowed;
-    const errorCount = Math.max(1, Math.min(maxErrorsAllowed, rawErr));
+    const errorCount = Math.max(1, Math.min(maxErrorsAllowed, parseInt(body.errorCount, 10) || maxErrorsAllowed));
 
     const days = Math.max(1, Math.min(30, parseInt(body.days, 10) || 7));
     const hours = Math.max(1, Math.min(12, parseInt(body.hours, 10) || 3));
 
-    const langInstruction = lang === "en"
-      ? "Write all output strictly in clear English."
-      : "اكتب جميع المخرجات باللغة العربية الفصحى الواضحة والدقيقة أكاديمياً.";
+    const langRule = lang === "en"
+      ? "Write clearly in English."
+      : "اكتب باللغة العربية الواضحة والدقيقة، واستخدم رموز ومعادلات رياضية واضحة ومباشرة (مثل: 2x + 5 = 15 أو س² - 4 = 0). ممنوع منعاً باتاً كتابة عبارات عامة أو فارغة مثل (موضع شك) أو (نسخة #) أو كلام إنشائي بلا فائدة.";
 
-    let schemaInstruction = "";
+    let formatSpec = "";
     if (tool === "tutor") {
-      schemaInstruction = `
-Return ONLY valid JSON (no markdown fences) with this exact structure:
+      formatSpec = `
+Return ONLY valid JSON:
 {
-  "summary": "Brief tailored overview of the topic",
+  "summary": "ملخص مباشر ومفيد للموضوع",
   "sections": [
-    { "title": "Section heading", "points": ["Clear explanation point 1", "Clear explanation point 2"] }
+    { "title": "عنوان محور محدد", "points": ["شرح مباشر أو معادلة محلولة خطوة بخطوة"] }
   ]
 }
-Create 3 to 4 rich, accurate, non-generic sections tailored to the exact subject/grade/content. Variation seed: ${nonce}.`;
+Write 3 concrete sections with real examples/equations/facts directly on the topic. Seed: ${nonce}`;
     } else if (tool === "exam") {
-      schemaInstruction = `
-Return ONLY valid JSON (no markdown fences) with this exact structure:
+      formatSpec = `
+Return ONLY valid JSON:
 {
   "questions": [
     {
-      "q": "Question text",
-      "options": ["Option A", "Option B", "Option C", "Option D"],
+      "q": "سؤال حقيقي ومباشر يتضمن معادلة أو مسألة أو معلومة دقيقة حسب طلب المستخدم",
+      "options": ["خيار 1", "خيار 2", "خيار 3", "خيار 4"],
       "answerIndex": 0,
-      "explanation": "Why this option is right"
+      "explanation": "شرح الحل خطوة بخطوة"
     }
   ]
 }
-Generate EXACTLY ${questionCount} brand-new, varied, curriculum-accurate multiple-choice questions directly about the user's subject/grade/content. Do NOT use generic filler templates. answerIndex must be 0, 1, 2, or 3. Variation seed: ${nonce}.`;
+Create EXACTLY ${questionCount} distinct, real, useful exam questions matching the user's exact request (if math/equations, write real equations to solve; if Jordan Tawjihi, match Tawjihi level). Seed: ${nonce}`;
     } else if (tool === "error") {
-      schemaInstruction = `
-Return ONLY valid JSON (no markdown fences) with this exact structure:
+      formatSpec = `
+Return ONLY valid JSON:
 {
   "challenges": [
     {
-      "title": "Challenge title",
-      "prompt": "Instruction for the student",
-      "steps": ["Step or statement 1", "Step or statement 2", "Step or statement 3"],
+      "title": "عنوان مسألة أو عبارة محددة",
+      "prompt": "اختر الخطوة أو العبارة التي فيها خطأ حقيقي:",
+      "steps": ["خطوة/عبارة 1", "خطوة/عبارة 2", "خطوة/عبارة 3"],
       "wrongIndex": 1,
-      "fix": "Clear explanation of the mistake and the exact correction"
+      "fix": "توضيح الخطأ الحقيقي وكيفية حله بشكل صحيح"
     }
   ]
 }
-Generate EXACTLY ${errorCount} brand-new, realistic error-spotting challenges directly matching the user's subject/grade/content. wrongIndex must be 0, 1, or 2. Variation seed: ${nonce}.`;
-    } else if (tool === "planner") {
-      schemaInstruction = `
-Return ONLY valid JSON (no markdown fences) with this exact structure:
+Create EXACTLY ${errorCount} real error-spotting challenges with concrete steps/equations/statements (never vague placeholders). Seed: ${nonce}`;
+    } else {
+      formatSpec = `
+Return ONLY valid JSON:
 {
-  "overview": "Study strategy summary",
+  "overview": "خطة عملية ومباشرة",
   "plan": [
-    { "day": "Day 1", "session1": "Study & summary focus", "session2": "Practice & questions", "review": "Active recall review" }
+    { "day": "اليوم 1", "session1": "مهام دراسية محددة", "session2": "حل مسائل/أسئلة محددة", "review": "مراجعة مركزة" }
   ]
 }
-Create a complete ${days}-day study plan at ${hours} hours/day tailored to the user's subject/grade/content. Variation seed: ${nonce}.`;
+Create a ${days}-day plan at ${hours} hours/day tailored to the topic. Seed: ${nonce}`;
     }
 
-    const prompt = `${langInstruction}
-You are Mutqin AI, an expert academic tutor and exam designer.
-User Input / Subject / Notes:
-"""
-${topic}
-"""
-${schemaInstruction}`;
+    const prompt = `${langRule}
+أنت معلّم ومصمم امتحانات خبير. نفّذ طلب المستخدم بدقة عالية وبفائدة تعليمية حقيقية:
+الطلب: """${topic}"""
+${formatSpec}`;
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-    const geminiResp = await fetch(geminiUrl, {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const resp = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
-          temperature: 0.85,
+          temperature: 0.7,
           responseMimeType: "application/json"
         }
       })
     });
 
-    if (!geminiResp.ok) {
-      const errText = await geminiResp.text();
-      return res.status(502).json({ error: "Gemini API error", details: errText.slice(0, 400) });
+    if (!resp.ok) {
+      const errBody = await resp.text();
+      return res.status(502).json({ error: `خطأ من خدمة Gemini (${resp.status}): ${errBody.slice(0, 220)}` });
     }
 
-    const geminiData = await geminiResp.json();
-    const rawText =
-      geminiData?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-
-    const cleanedJsonText = rawText
-      .replace(/^```json\s*/i, "")
-      .replace(/^```\s*/i, "")
-      .replace(/\s*```$/i, "")
-      .trim();
+    const data = await resp.json();
+    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    const clean = raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/\s*```$/i, "").trim();
 
     let parsed;
     try {
-      parsed = JSON.parse(cleanedJsonText);
+      parsed = JSON.parse(clean);
     } catch (e) {
-      return res.status(500).json({ error: "Failed to parse structured AI output.", raw: cleanedJsonText.slice(0, 500) });
+      return res.status(500).json({ error: "تعذر تنسيق رد الذكاء الاصطناعي كـ JSON." });
     }
 
     return res.status(200).json({
       tool,
       data: parsed,
-      enforcedLimits: {
-        isPro,
-        questionCount,
-        errorCount,
-        maxQuestionsAllowed
-      }
+      enforcedLimits: { isPro, questionCount, errorCount, maxQuestionsAllowed }
     });
   } catch (err) {
-    return res.status(500).json({ error: "Internal server error", message: err.message });
+    return res.status(500).json({ error: err.message || "خطأ داخلي في الخادم" });
   }
 }
