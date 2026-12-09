@@ -5,126 +5,114 @@ export default async function handler(req, res) {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: "مفتاح GEMINI_API_KEY غير مضبوط في إعدادات Vercel." });
+    return res.status(500).json({ error: "GEMINI_API_KEY is not configured in Vercel Environment Variables." });
   }
 
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
-    const tool = ["tutor", "exam", "error", "planner"].includes(body.tool) ? body.tool : "tutor";
-    const isPro = Boolean(body.isPro);
-    const lang = body.lang === "en" ? "en" : "ar";
-    const topic = String(body.topic || "").trim().slice(0, isPro ? 5000 : 1000);
-    const nonce = String(body.nonce || Date.now());
+    const {
+      tool = "tutor",
+      lang = "ar",
+      prompt = "",
+      topic = "",
+      questionCount = 10,
+      errorCount = 5,
+      studyDays = 7,
+      dailyHours = 3
+    } = body;
 
-    if (!topic) {
-      return res.status(400).json({ error: "يرجى إدخال الموضوع أو النص الدراسي." });
+    const cleanInput = String(prompt || topic || "").trim();
+    if (!cleanInput) {
+      return res.status(400).json({ error: "Empty study input." });
     }
 
-    const maxQuestionsAllowed = isPro ? 40 : 10;
-    const questionCount = Math.max(1, Math.min(maxQuestionsAllowed, parseInt(body.questionCount, 10) || 10));
+    const modelsToTry = [
+      "models/gemini-3.5-flash-lite",
+      "models/gemini-2.5-flash-lite",
+      "models/gemini-2.0-flash"
+    ];
 
-    const maxErrorsAllowed = isPro ? 20 : 5;
-    const errorCount = Math.max(1, Math.min(maxErrorsAllowed, parseInt(body.errorCount, 10) || maxErrorsAllowed));
+    const systemRules = [
+      "You are Mutqin AI, an accurate educational assistant for students including Jordanian Tawjihi and multiple subjects (Math, English, Arabic, Science, etc.).",
+      `STRICT LANGUAGE RULE: Output ALL text strictly in ${lang === "en" ? "English" : "Arabic"}. Never mix Arabic and English UI/explanation sentences unless teaching English vocabulary/grammar inside an English lesson.`,
+      "STRICT MATH SYMBOL RULE: Always use 'x' and 'y' as algebraic variables in equations, derivatives, and math explanations—even when writing in Arabic. Never use 'س' or 'ص'.",
+      "RANDOMIZATION RULE: In MCQ exams, vary which option index (0..3) is correct across questions. In error-detection challenges, vary which step index is wrong across items.",
+      "LINK & TOPIC PARSING RULE: If a URL or slug is present (such as English, math, grammar, tenses, or grade names), extract the subject and topic keywords and generate subject-accurate content rather than generic filler.",
+      "Return ONLY valid JSON matching the requested schema, with no markdown fences."
+    ].join("\n");
 
-    const days = Math.max(1, Math.min(30, parseInt(body.days, 10) || 7));
-    const hours = Math.max(1, Math.min(12, parseInt(body.hours, 10) || 3));
-
-    const langRule = lang === "en"
-      ? "Write clearly in English."
-      : "اكتب باللغة العربية الواضحة والدقيقة، واستخدم رموز ومعادلات رياضية واضحة ومباشرة (مثل: 2x + 5 = 15 أو س² - 4 = 0). ممنوع منعاً باتاً كتابة عبارات عامة أو فارغة مثل (موضع شك) أو (نسخة #) أو كلام إنشائي بلا فائدة.";
-
-    let formatSpec = "";
-    if (tool === "tutor") {
-      formatSpec = `
-Return ONLY valid JSON:
-{
-  "summary": "ملخص مباشر ومفيد للموضوع",
-  "sections": [
-    { "title": "عنوان محور محدد", "points": ["شرح مباشر أو معادلة محلولة خطوة بخطوة"] }
-  ]
-}
-Write 3 concrete sections with real examples/equations/facts directly on the topic. Seed: ${nonce}`;
-    } else if (tool === "exam") {
-      formatSpec = `
-Return ONLY valid JSON:
-{
-  "questions": [
-    {
-      "q": "سؤال حقيقي ومباشر يتضمن معادلة أو مسألة أو معلومة دقيقة حسب طلب المستخدم",
-      "options": ["خيار 1", "خيار 2", "خيار 3", "خيار 4"],
-      "answerIndex": 0,
-      "explanation": "شرح الحل خطوة بخطوة"
-    }
-  ]
-}
-Create EXACTLY ${questionCount} distinct, real, useful exam questions matching the user's exact request (if math/equations, write real equations to solve; if Jordan Tawjihi, match Tawjihi level). Seed: ${nonce}`;
+    let userInstruction = "";
+    if (tool === "exam") {
+      const count = Math.max(1, Math.min(40, Number(questionCount) || 10));
+      userInstruction = `Create ${count} multiple-choice exam questions for: "${cleanInput}".
+Return JSON: {"questions":[{"q":"...","options":["...","...","...","..."],"answerIndex":0,"explanation":"..."}]}`;
     } else if (tool === "error") {
-      formatSpec = `
-Return ONLY valid JSON:
-{
-  "challenges": [
-    {
-      "title": "عنوان مسألة أو عبارة محددة",
-      "prompt": "اختر الخطوة أو العبارة التي فيها خطأ حقيقي:",
-      "steps": ["خطوة/عبارة 1", "خطوة/عبارة 2", "خطوة/عبارة 3"],
-      "wrongIndex": 1,
-      "fix": "توضيح الخطأ الحقيقي وكيفية حله بشكل صحيح"
-    }
-  ]
-}
-Create EXACTLY ${errorCount} real error-spotting challenges with concrete steps/equations/statements (never vague placeholders). Seed: ${nonce}`;
+      const count = Math.max(1, Math.min(20, Number(errorCount) || 5));
+      userInstruction = `Create ${count} step-by-step error-detection challenges for: "${cleanInput}".
+Return JSON: {"challenges":[{"title":"...","prompt":"...","steps":["Step 1...","Step 2...","Step 3..."],"wrongIndex":1,"fix":"..."}]}`;
+    } else if (tool === "planner") {
+      const days = Math.max(1, Math.min(30, Number(studyDays) || 7));
+      const hours = Math.max(1, Math.min(12, Number(dailyHours) || 3));
+      userInstruction = `Create a ${days}-day study plan at ${hours} hours/day for: "${cleanInput}".
+Return JSON: {"overview":"...","plan":[{"day":"...","session1":"...","session2":"...","review":"..."}]}`;
     } else {
-      formatSpec = `
-Return ONLY valid JSON:
-{
-  "overview": "خطة عملية ومباشرة",
-  "plan": [
-    { "day": "اليوم 1", "session1": "مهام دراسية محددة", "session2": "حل مسائل/أسئلة محددة", "review": "مراجعة مركزة" }
-  ]
-}
-Create a ${days}-day plan at ${hours} hours/day tailored to the topic. Seed: ${nonce}`;
+      userInstruction = `Act as a detailed, thorough private tutor for: "${cleanInput}". Provide clear step-by-step explanations, rules, and concrete worked examples (using x and y for math).
+Return JSON: {"summary":"...","sections":[{"title":"...","points":["...","..."]}]}`;
     }
 
-    const prompt = `${langRule}
-أنت معلّم ومصمم امتحانات خبير. نفّذ طلب المستخدم بدقة عالية وبفائدة تعليمية حقيقية:
-الطلب: """${topic}"""
-${formatSpec}`;
+    let lastErrorText = "";
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const resp = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.7,
-          responseMimeType: "application/json"
+    for (const modelName of modelsToTry) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/${encodeURIComponent(modelName).replace(/%2F/g, "/")}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const geminiRes = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemRules }] },
+          contents: [{ role: "user", parts: [{ text: userInstruction }] }],
+          generationConfig: {
+            temperature: 0.7,
+            responseMimeType: "application/json"
+          }
+        })
+      });
+
+      const rawText = await geminiRes.text();
+      if (!geminiRes.ok) {
+        lastErrorText = `Gemini (${geminiRes.status}) [${modelName}]: ${rawText}`;
+        if (geminiRes.status === 404 || geminiRes.status === 400) {
+          continue;
         }
-      })
-    });
+        return res.status(geminiRes.status).json({ error: lastErrorText });
+      }
 
-    if (!resp.ok) {
-      const errBody = await resp.text();
-      return res.status(502).json({ error: `خطأ من خدمة Gemini (${resp.status}): ${errBody.slice(0, 220)}` });
+      let parsedOuter;
+      try {
+        parsedOuter = JSON.parse(rawText);
+      } catch (e) {
+        lastErrorText = "Invalid JSON wrapper from Gemini.";
+        continue;
+      }
+
+      const candidateText = parsedOuter?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const cleanedJson = candidateText
+        .replace(/^```json\s*/i, "")
+        .replace(/^```\s*/i, "")
+        .replace(/\s*```$/i, "")
+        .trim();
+
+      try {
+        const data = JSON.parse(cleanedJson);
+        return res.status(200).json({ data, modelUsed: modelName });
+      } catch (e) {
+        lastErrorText = "Gemini returned non-JSON content.";
+        continue;
+      }
     }
 
-    const data = await resp.json();
-    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    const clean = raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/\s*```$/i, "").trim();
-
-    let parsed;
-    try {
-      parsed = JSON.parse(clean);
-    } catch (e) {
-      return res.status(500).json({ error: "تعذر تنسيق رد الذكاء الاصطناعي كـ JSON." });
-    }
-
-    return res.status(200).json({
-      tool,
-      data: parsed,
-      enforcedLimits: { isPro, questionCount, errorCount, maxQuestionsAllowed }
-    });
+    return res.status(502).json({ error: lastErrorText || "All Gemini models failed." });
   } catch (err) {
-    return res.status(500).json({ error: err.message || "خطأ داخلي في الخادم" });
+    return res.status(500).json({ error: err?.message || "Server error in generate handler." });
   }
 }
