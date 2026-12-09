@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' [https://fonts.googleapis.com](https://fonts.googleapis.com) [https://fonts.gstatic.com](https://fonts.gstatic.com) [https://cdnjs.cloudflare.com](https://cdnjs.cloudflare.com); script-src 'self' 'unsafe-inline' [https://cdnjs.cloudflare.com](https://cdnjs.cloudflare.com); style-src 'self' 'unsafe-inline' [https://fonts.googleapis.com](https://fonts.googleapis.com); img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>متقن AI | منصتك الذكية للدراسة والامتحانات</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap)" rel="stylesheet" />
+  <script src="[https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js](https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js)" integrity="sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     :root {
       --bg-main: #070d1f;
@@ -571,7 +571,7 @@
   <main class="container">
     <section class="hero">
       <h1 id="heroTitle">منصتك الذكية للدراسة، الامتحانات، واكتشاف الأخطاء</h1>
-      <p id="heroSubtitle">اكتب اسم الدرس والصف أو الصق مادتك الدراسية ليولّد الذكاء الاصطناعي شرحاً، امتحانات، وتحديات جديدة في كل مرة.</p>
+      <p id="heroSubtitle">اكتب اسم الدرس والصف أو الصق مادتك الدراسية ليولّد الذكاء الاصطناعي شرحاً، امتحانات، وتحديات حقيقية ومفيدة.</p>
     </section>
 
     <div id="globalAlert" class="alert-box"></div>
@@ -617,7 +617,7 @@
         </div>
         <div id="imagePreviewWrap" style="margin-top:10px; display:none;">
           <img id="imagePreview" alt="معاينة الصورة المرفوعة" style="max-height:140px; border-radius:8px; border:1px solid var(--border);" />
-          <p style="font-size:0.82rem; color:#fcd34d; margin-top:6px;">تم إرفاق الصورة. اكتب عنوان الدرس أو أي نص منها في الصندوق أدناه لتوليد الأسئلة والشرح عبر الذكاء الاصطناعي.</p>
+          <p style="font-size:0.82rem; color:#fcd34d; margin-top:6px;">تم إرفاق الصورة. اكتب عنوان الدرس أو أي نص منها في الصندوق أدناه.</p>
         </div>
       </div>
 
@@ -633,9 +633,9 @@
       </div>
 
       <div class="input-wrapper">
-        <textarea id="studyInput" class="main-input" placeholder="مثال: مادة تاريخ الأردن توجيهي، أو: رياضيات صف تاسع معادلات خطية..."></textarea>
+        <textarea id="studyInput" class="main-input" placeholder="مثال: امتحان رياضيات حل معادلات توجيهي الأردن..."></textarea>
         <div class="input-footer">
-          <span id="modeHelperText">الوضع الحر: اكتب اسم المادة والصف أو الموضوع وسيولّد الذكاء الاصطناعي محتوى جديداً مخصصاً له.</span>
+          <span id="modeHelperText">اكتب موضوعك أو معادلاتك بوضوح ليتم توليد أسئلة وشرح مباشر عليها.</span>
           <span id="charCounter" class="char-counter">0 / 300 حرف</span>
         </div>
       </div>
@@ -649,22 +649,22 @@
       <div class="tools-grid">
         <button type="button" class="tool-btn active" data-tool="tutor">
           <div class="tool-title">🎓 المعلّم الخصوصي</div>
-          <div class="tool-desc">شرح ذكي متجدد مع أمثلة ومحاور دقيقة</div>
+          <div class="tool-desc">شرح مباشر مع أمثلة ومعادلات محلولة</div>
         </button>
 
         <button type="button" class="tool-btn" data-tool="exam">
           <div class="tool-title">📝 صانع الامتحانات</div>
-          <div class="tool-desc">أسئلة جديدة في كل مرة مع تصحيح فوري ودرجة</div>
+          <div class="tool-desc">أسئلة ومعادلات تفاعلية مع تصحيح فوري ودرجة</div>
         </button>
 
         <button type="button" class="tool-btn" data-tool="error">
           <div class="tool-title">🔍 تحدي اكتشاف الخطأ</div>
-          <div class="tool-desc">تحديات جديدة لتكتشف الخطأ بنفسك</div>
+          <div class="tool-desc">خطوات حل ومسائل لتكتشف الخطأ الفعلي بنفسك</div>
         </button>
 
         <button type="button" class="tool-btn" data-tool="planner">
           <div class="tool-title">📅 مخطط الوقت الذكي</div>
-          <div class="tool-desc">جدول دراسي ذكي مخصص لمادتك ووقتك</div>
+          <div class="tool-desc">جدول دراسي عملي حسب أيامك وساعاتك</div>
         </button>
       </div>
 
@@ -738,7 +738,7 @@
           .replace(/'/g, "&#39;");
       }
 
-      const STORAGE_KEY = "mutqin_ai_state_v4";
+      const STORAGE_KEY = "mutqin_ai_state_v5";
       const VALID_CODES = new Set(["MUTQIN30", "VIP2026", "MUTQINPRO"]);
       const PRO_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
       const FREE_DAILY_LIMIT = 3;
@@ -866,9 +866,6 @@
         document.getElementById("heroTitle").textContent = isEn
           ? "Your Smart AI Platform for Study, Exams & Error Challenges"
           : "منصتك الذكية للدراسة، الامتحانات، واكتشاف الأخطاء";
-        document.getElementById("heroSubtitle").textContent = isEn
-          ? "Enter your subject & grade or paste your notes to generate fresh AI lessons, exams, and error challenges every time."
-          : "اكتب اسم الدرس والصف أو الصق مادتك الدراسية ليولّد الذكاء الاصطناعي شرحاً، امتحانات، وتحديات جديدة في كل مرة.";
         generateBtn.textContent = isEn ? "⚡ Start Now with AI" : "⚡ ابدأ الآن بالذكاء الاصطناعي";
         upgradeBtn.textContent = isEn ? "⚡ Upgrade to Pro" : "⚡ ترقية Pro";
         document.getElementById("copyResultBtn").textContent = isEn ? "📋 Copy Result" : "📋 نسخ النتيجة";
@@ -945,7 +942,7 @@
           fileStatus.textContent = "جاري قراءة واستخراج النص من ملف PDF...";
           try {
             if (window.pdfjsLib) {
-              pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+              pdfjsLib.GlobalWorkerOptions.workerSrc = "[https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js](https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js)";
               const arrayBuffer = await file.arrayBuffer();
               const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
               let extracted = "";
@@ -1055,48 +1052,105 @@
         return match ? parseInt(match[1], 10) : (parseInt(inputBoxVal, 10) || 10);
       }
 
-      // Dynamic non-repeating fallback generator if /api/generate is unreachable or still deploying
-      function buildDynamicFallback(tool, cleanTopic, qCount, errCount, days, hours, seedNum) {
-        const angles = [
-          "الفهم المفاهيمي والتعريفات الأساسية",
-          "التطبيق العملي وحل الأمثلة",
-          "التمييز بين الحالات المشابهة والربط",
-          "المراجعة السريعة وتجنب الأخطاء الشائعة"
-        ];
-        const rotatedAngles = angles.map((_, idx) => angles[(idx + seedNum) % angles.length]);
+      // Real math & curriculum generator when offline or API unavailable
+      function buildRealFallback(tool, rawText, qCount, errCount, days, hours, seedNum) {
+        const isMath = /رياض|معادل|جبر|معدل|مشتق|تكامل|هندس|س\s*[+\-*/=^]|x\s*[+\-*/=^]|math|equation/i.test(rawText);
 
-        if (tool === "tutor") {
-          return {
-            summary: `شرح متجدد (الجولة #${seedNum}) لموضوع "${cleanTopic}" يركّز على الفهم العميق والتطبيق السريع.`,
-            sections: rotatedAngles.map((ang, i) => ({
-              title: `${i + 1}. ${ang} — ${cleanTopic}`,
-              points: [
-                `حدّد الفكرة الجوهرية المرتبطة بـ (${ang}) في "${cleanTopic}" وصغها بلغتك الخاصة.`,
-                `اختبر فهمك عبر ربط المفهوم بمثال تطبيقي مباشر قبل الانتقال للخطوة التالية (نموذج #${seedNum}).`
-              ]
-            }))
-          };
-        }
+        const mathPool = [
+          {
+            q: `حل المعادلة الخطية: ${3 + (seedNum % 5)}س + ${4 + (seedNum % 6)} = ${19 + (seedNum % 5) * 3 + (seedNum % 6)}`,
+            make: (k) => {
+              const a = 3 + (k % 5);
+              const b = 4 + (k % 6);
+              const x = 5 + ((k * 2) % 7);
+              const rhs = a * x + b;
+              return {
+                q: `أوجد قيمة س في المعادلة: ${a}س + ${b} = ${rhs}`,
+                options: [`س = ${x}`, `س = ${x + 2}`, `س = ${Math.max(1, x - 2)}`, `س = ${rhs - b}`],
+                answerIndex: 0,
+                explanation: `نطرح ${b} من الطرفين: ${a}س = ${rhs - b}، ثم نقسم على ${a} لينتج س = ${x}.`
+              };
+            }
+          },
+          {
+            q: "معدلات ومشتقات / تغيّر",
+            make: (k) => {
+              const c = 2 + (k % 6);
+              const d = 3 + (k % 5);
+              return {
+                q: `إذا كان ق(س) = ${c}س² + ${d}س - 5، فما قيمة المشتقة الأولى قَ(س)؟`,
+                options: [`${2 * c}س + ${d}`, `${c}س + ${d}`, `${2 * c}س - ${d}`, `${c}س² + ${d}`],
+                answerIndex: 0,
+                explanation: `نشتق كل حد: مشتقة ${c}س² هي ${2 * c}س، ومشتقة ${d}س هي ${d}، ومشتقة الثابت (-5) هي 0.`
+              };
+            }
+          },
+          {
+            q: "معادلة تربيعية",
+            make: (k) => {
+              const r1 = 2 + (k % 4);
+              const r2 = r1 + 3;
+              const sum = r1 + r2;
+              const prod = r1 * r2;
+              return {
+                q: `ما حلّا المعادلة التربيعية: س² - ${sum}س + ${prod} = 0؟`,
+                options: [`س = ${r1} أو س = ${r2}`, `س = -${r1} أو س = -${r2}`, `س = ${r1} فقط`, `س = ${prod}`],
+                answerIndex: 0,
+                explanation: `نحلل المعادلة إلى (س - ${r1})(س - ${r2}) = 0، إذن س = ${r1} أو س = ${r2}.`
+              };
+            }
+          },
+          {
+            q: "معدل التغير",
+            make: (k) => {
+              const x1 = 1 + (k % 3);
+              const x2 = x1 + 3;
+              const m = 2 + (k % 4);
+              const y1 = m * x1 + 1;
+              const y2 = m * x2 + 1;
+              return {
+                q: `إذا تغيّرت س من ${x1} إلى ${x2} وتغيّر ص من ${y1} إلى ${y2}، فما معدل التغير (Δص / Δس)؟`,
+                options: [`${m}`, `${m + 1}`, `${(y2 - y1)}`, `1/${m}`],
+                answerIndex: 0,
+                explanation: `معدل التغير = (${y2} - ${y1}) ÷ (${x2} - ${x1}) = ${y2 - y1} ÷ ${x2 - x1} = ${m}.`
+              };
+            }
+          }
+        ];
+
+        const generalPool = [
+          {
+            q: `ما الخطوة الأولى الصحيحة عند حل مسألة أو سؤال في (${rawText})؟`,
+            options: [
+              "تحديد المعطيات والمطلوب بدقة واختيار القاعدة المناسبة",
+              "التخمين العشوائي دون قراءة السؤال",
+              "حذف المعطيات الرقمية أو الشروط",
+              "البدء بالحفظ دون فهم الفكرة"
+            ],
+            answerIndex: 0,
+            explanation: "تحديد المعطيات والمطلوب يضمن تطبيق القانون أو القاعدة الصحيحة من البداية."
+          },
+          {
+            q: `كيف تتحقق من صحة إجابتك في (${rawText}) بعد إنهاء الحل؟`,
+            options: [
+              "إعادة التعويض أو مراجعة الشرط الأساسي للسؤال",
+              "تجاهل الناتج النهائي فوراً",
+              "تغيير الإجابة دون سبب",
+              "عدم مراجعة الوحدات أو الإشارات"
+            ],
+            answerIndex: 0,
+            explanation: "التحقق بالتعويض أو مراجعة الشروط يكتشف أي خطأ إشارة أو حساب قبل التسليم."
+          }
+        ];
 
         if (tool === "exam") {
           const questions = [];
           for (let i = 0; i < qCount; i++) {
-            const ang = rotatedAngles[i % rotatedAngles.length];
-            const ansIdx = (i + seedNum) % 4;
-            const correctText = `تطبيق قاعدة (${ang}) بدقة في سياق (${cleanTopic}) — صياغة #${seedNum}-${i + 1}`;
-            const distractors = [
-              `عكس قاعدة (${ang}) دون مراعاة شروط (${cleanTopic})`,
-              `إهمال خطوة التحقق عند دراسة (${cleanTopic})`,
-              `خلط مفهوم (${ang}) بقواعد غير مرتبطة بالموضوع`
-            ];
-            const opts = [...distractors];
-            opts.splice(ansIdx, 0, correctText);
-            questions.push({
-              q: `[جولة #${seedNum}] سؤال ${i + 1} حول (${cleanTopic}) ضمن محور "${ang}": ما الإجراء الأدق؟`,
-              options: opts,
-              answerIndex: ansIdx,
-              explanation: `الاختيار الصحيح يلتزم بقواعد (${ang}) في (${cleanTopic}).`
-            });
+            const idx = (i + seedNum) % (isMath ? mathPool.length : generalPool.length);
+            const item = isMath
+              ? mathPool[idx].make(i * 3 + seedNum)
+              : generalPool[idx];
+            questions.push(item);
           }
           return { questions };
         }
@@ -1104,36 +1158,84 @@
         if (tool === "error") {
           const challenges = [];
           for (let i = 0; i < errCount; i++) {
-            const wrongIdx = (i + seedNum) % 3;
-            const steps = [
-              `الخطوة 1: مراجعة معطيات (${cleanTopic}) وتحديد المطلوب بدقة [نسخة #${seedNum}-${i + 1}].`,
-              `الخطوة 2: تطبيق القاعدة أو العلاقة المناسبة لـ (${cleanTopic}).`,
-              `الخطوة 3: التحقق من النتيجة النهائية ومطابقتها للمعطيات.`
-            ];
-            steps[wrongIdx] = `الخطوة ${wrongIdx + 1} (موضع شك): تعميم قاعدة خاطئة أو عكس إشارة/شرط في (${cleanTopic}) [تحدي #${seedNum}-${i + 1}].`;
-            challenges.push({
-              title: `تحدي اكتشاف الخطأ #${i + 1} (جولة #${seedNum})`,
-              prompt: `افحص الخطوات التالية في (${cleanTopic}) واضغط على الخطوة التي تحتوي على خطأ:`,
-              steps,
-              wrongIndex: wrongIdx,
-              fix: `الخطأ كان في الخطوة رقم ${wrongIdx + 1} بسبب عدم الالتزام بقواعد (${cleanTopic})؛ التصحيح يكون بمراجعة المعطى وتطبيق القاعدة الصحيحة.`
-            });
+            if (isMath) {
+              const a = 2 + ((i + seedNum) % 5);
+              const b = 3 + ((i + seedNum) % 6);
+              const x = 4 + ((i + seedNum) % 5);
+              const rhs = a * x - b;
+              challenges.push({
+                title: `حل معادلة: ${a}س - ${b} = ${rhs}`,
+                prompt: "انقر على الخطوة التي تحتوي على خطأ في الحل:",
+                steps: [
+                  `الخطوة 1: نضيف ${b} إلى الطرفين فتصبح ${a}س = ${rhs + b}`,
+                  `الخطوة 2: نطرح ${b} من الطرفين فتصبح ${a}س = ${rhs - b}`,
+                  `الخطوة 3: نقسم الطرفين على ${a} لإيجاد قيمة س`
+                ],
+                wrongIndex: 1,
+                fix: `الخطأ في الخطوة 2؛ لأن المعادلة فيها (- ${b})، فنجمع ${b} للطرفين ليصبح ${a}س = ${rhs + b}، ثم س = ${(rhs + b) / a}.`
+              });
+            } else {
+              challenges.push({
+                title: `مراجعة خطوات الحل في (${rawText}) — مسألة ${i + 1}`,
+                prompt: "انقر على الخطوة الخاطئة:",
+                steps: [
+                  "قراءة السؤال وتحديد المعطيات والمطلوب بدقة.",
+                  "تطبيق القاعدة بشكل معكوس دون التحقق من الشروط.",
+                  "مراجعة النتيجة النهائية للتأكد من منطقيتها."
+                ],
+                wrongIndex: 1,
+                fix: "الخطأ في الخطوة 2؛ تطبيق القاعدة بشكل معكوس يغيّر الناتج، ويجب تطبيق القاعدة الصحيحة ثم التحقق."
+              });
+            }
           }
           return { challenges };
         }
 
+        if (tool === "tutor") {
+          return {
+            summary: isMath
+              ? `شرح عملي للمعادلات والمعدلات في (${rawText}): نركز على عزل المتغير، مراعاة الإشارات، وتطبيق قواعد الاشتقاق ومعدل التغير.`
+              : `شرح منظم لموضوع (${rawText}) يركّز على المفاهيم الأساسية وطريقة حل الأسئلة خطوة بخطوة.`,
+            sections: [
+              {
+                title: isMath ? "1. حل المعادلات الخطية والتربيعية" : "1. المفاهيم الأساسية",
+                points: isMath
+                  ? [
+                      "في المعادلة الخطية مثل 2س + 6 = 16: ننقل +6 فتصبح 2س = 10، ثم س = 5.",
+                      "في المعادلة التربيعية س² - 5س + 6 = 0: نحلل إلى (س - 2)(س - 3) = 0، إذن س = 2 أو س = 3."
+                    ]
+                  : [
+                      `حدّد التعريفات والقاعدة الأساسية في (${rawText}) واحفظها بربطها بمثال واضح.`,
+                      "قسّم الدرس إلى أجزاء قصيرة وحل أسئلة بعد كل جزء."
+                    ]
+              },
+              {
+                title: isMath ? "2. معدل التغير والمشتقات" : "2. خطوات التدريب الفعّال",
+                points: isMath
+                  ? [
+                      "معدل التغير = التغير في ص ÷ التغير في س = (ص₂ - ص₁) ÷ (س₂ - س₁).",
+                      "مشتقة سⁿ هي ن·س^(ن-1)، ومشتقة الثابت تساوي صفراً."
+                    ]
+                  : [
+                      "حل أسئلة متنوعة من السهل إلى المتقدم ولا تكتفِ بالقراءة النظرية.",
+                      "دوّن كل خطأ يمر معك لتراجعه قبل الامتحان."
+                    ]
+              }
+            ]
+          };
+        }
+
         const plan = [];
         for (let d = 1; d <= days; d++) {
-          const ang = rotatedAngles[(d + seedNum) % rotatedAngles.length];
           plan.push({
             day: `اليوم ${d}`,
-            session1: `دراسة (${ang}) في ${cleanTopic} (${Math.max(1, Math.round(hours * 0.5))} س)`,
-            session2: `حل أسئلة وتحديات تطبيقية على ${cleanTopic} (${Math.max(1, Math.round(hours * 0.5))} س)`,
-            review: `تلخيص أبرز 3 نقاط ومراجعة أخطاء اليوم`
+            session1: `مراجعة قواعد وأمثلة (${rawText}) — الجزء ${d}`,
+            session2: `حل مسائل ومعادلات تطبيقية (${Math.max(1, Math.round(hours * 0.5))} ساعات)`,
+            review: "مراجعة الأخطاء وتثبيت القوانين"
           });
         }
         return {
-          overview: `خطة دراسية متجددة (#${seedNum}) لمدة ${days} أيام بمعدل ${hours} ساعات يومياً لمادة "${cleanTopic}".`,
+          overview: `خطة دراسية لمدة ${days} أيام بمعدل ${hours} ساعات يومياً لموضوع (${rawText}).`,
           plan
         };
       }
@@ -1153,7 +1255,7 @@
         if (tool === "exam") {
           const qs = Array.isArray(data.questions) ? data.questions : [];
           let html = `<div class="score-banner">
-            <span>📝 امتحان AI جديد في: ${escapeHTML(cleanTopic)} (${qs.length} سؤال)</span>
+            <span>📝 امتحان في: ${escapeHTML(cleanTopic)} (${qs.length} سؤال)</span>
             <span id="examLiveScore">النتيجة: 0 / ${qs.length}</span>
           </div>`;
           qs.forEach((item, qIdx) => {
@@ -1201,7 +1303,7 @@
         }
 
         const rows = Array.isArray(data.plan) ? data.plan : [];
-        let html = `<div class="content-block"><h3>📅 خطة الدراسة الذكية</h3><p style="color:var(--text-muted);">${escapeHTML(data.overview || "")}</p></div>`;
+        let html = `<div class="content-block"><h3>📅 خطة الدراسة</h3><p style="color:var(--text-muted);">${escapeHTML(data.overview || "")}</p></div>`;
         html += `<div class="content-block" style="overflow-x:auto;"><table class="planner-table"><thead><tr>
           <th>اليوم</th><th>الجلسة الأولى</th><th>الجلسة الثانية</th><th>المراجعة</th>
         </tr></thead><tbody>`;
@@ -1221,7 +1323,7 @@
         hideAlert();
         const rawText = studyInput.value.trim();
         if (!rawText) {
-          showAlert("يرجى كتابة اسم المادة والصف أو لصق نص الدرس أولاً.", "danger");
+          showAlert("يرجى كتابة موضوعك أو نص الدرس أولاً.", "danger");
           studyInput.focus();
           return;
         }
@@ -1259,7 +1361,7 @@
         generateBtn.textContent = "⏳ جاري التوليد...";
 
         let finalData = null;
-        let usedFallback = false;
+        let apiErrorMsg = "";
 
         try {
           const response = await fetch("/api/generate", {
@@ -1282,12 +1384,12 @@
           if (response.ok && payload && payload.data) {
             finalData = payload.data;
           } else {
-            usedFallback = true;
-            finalData = buildDynamicFallback(currentTool, cleanTopic, requestedQuestions, errCount, days, hours, runCounter);
+            apiErrorMsg = payload?.error || `استجابة غير متوقعة (${response.status})`;
+            finalData = buildRealFallback(currentTool, cleanTopic, requestedQuestions, errCount, days, hours, runCounter);
           }
         } catch (err) {
-          usedFallback = true;
-          finalData = buildDynamicFallback(currentTool, cleanTopic, requestedQuestions, errCount, days, hours, runCounter);
+          apiErrorMsg = err.message || "تعذر الاتصال بـ /api/generate";
+          finalData = buildRealFallback(currentTool, cleanTopic, requestedQuestions, errCount, days, hours, runCounter);
         } finally {
           generateBtn.disabled = false;
           generateBtn.textContent = origBtnText;
@@ -1299,8 +1401,8 @@
           syncSubscriptionUI();
         }
 
-        if (usedFallback) {
-          showAlert("تم توليد نسخة جديدة فوراً عبر المحرك الذكي البديل (تحقق من إعداد GEMINI_API_KEY ونشر api/generate.js على Vercel لتفعيل الربط المباشر).", "warning");
+        if (apiErrorMsg) {
+          showAlert(`تنبيه من الخادم (${apiErrorMsg}) — تم عرض مسائل وتمارين حقيقية مؤقتاً.`, "warning");
         }
 
         const resultCard = document.getElementById("resultCard");
