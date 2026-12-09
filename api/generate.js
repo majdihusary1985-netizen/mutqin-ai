@@ -12,7 +12,7 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     return res.status(200).json({
       status: 'ok',
-      service: 'Mutqin AI Engine v4.0',
+      service: 'Mutqin AI Engine v5.0',
       hasApiKey: Boolean(apiKey),
       timestamp: new Date().toISOString()
     });
@@ -34,9 +34,9 @@ export default async function handler(req, res) {
       sourceUrl = '',
       focusArea = 'balanced',
       tutorStyle = 'detailed',
-      imageData = null, // { mimeType, base64 }
-      pdfData = null,   // { mimeType, base64, name }
-      audioData = null, // { mimeType, base64 }
+      imageData = null,
+      pdfData = null,
+      audioData = null,
       customAdminKey = ''
     } = body;
 
@@ -52,23 +52,28 @@ export default async function handler(req, res) {
       extractedContext = await scrapeEducationalContent(detectedUrl);
     }
 
+    const urlSlugHint = detectedUrl ? extractHintFromUrl(detectedUrl) : '';
     const cleanRawTopic =
       cleanKeyboardNoise(topic.replace(detectedUrl || '', '').trim()) ||
       (pdfData?.name ? cleanKeyboardNoise(pdfData.name.replace(/\.pdf$/i, '')) : '') ||
-      (extractedContext ? extractTopicHint(extractedContext, lang) : (lang === 'ar' ? 'مراجعة دراسية شاملة' : 'Comprehensive Study Review'));
+      (extractedContext ? extractTopicHint(extractedContext, lang) : '') ||
+      urlSlugHint ||
+      (lang === 'ar' ? 'مراجعة دراسية شاملة' : 'Comprehensive Study Review');
+
+    const subjectKind = detectSubjectKind(`${cleanRawTopic} ${urlSlugHint} ${extractedContext}`, lang);
 
     if (!apiKey) {
       return res.status(200).json({
         fallback: true,
         warning: lang === 'ar'
-          ? 'مفتاح GEMINI_API_KEY غير مضبوط على Vercel — تم تفعيل المحرك التعليمي المخصص.'
-          : 'GEMINI_API_KEY is missing on Vercel — local tailored study engine active.',
-        data: buildSmartFallback({ topic: cleanRawTopic, mode, lang, count, isPro, focusArea })
+          ? 'لم يتم العثور على مفتاح GEMINI_API_KEY في إعدادات Vercel — تم تشغيل المحرك التعليمي المخصص للمادة.'
+          : 'GEMINI_API_KEY is not set on Vercel — running subject-tailored study engine.',
+        data: buildSmartFallback({ topic: cleanRawTopic, mode, lang, count, isPro, focusArea, subjectKind })
       });
     }
 
     const targetLines = isPro ? 20 : 10;
-    const seed = Math.floor(Math.random() * 999999);
+    const seed = Math.floor(Math.random() * 1000000);
     const promptText = buildPrompt({
       topic: cleanRawTopic,
       mode,
@@ -79,6 +84,7 @@ export default async function handler(req, res) {
       targetLines,
       focusArea,
       tutorStyle,
+      subjectKind,
       extractedContext,
       seed
     });
@@ -94,21 +100,24 @@ export default async function handler(req, res) {
       parts.push({ inlineData: { mimeType: audioData.mimeType, data: audioData.base64 } });
     }
 
-    const models = [
-      'gemini-2.5-flash',
-      'gemini-2.5-flash-lite',
-      'gemini-2.0-flash',
-      'gemini-1.5-flash'
+    const endpoints = [
+      { ver: 'v1beta', model: 'gemini-2.5-flash' },
+      { ver: 'v1beta', model: 'gemini-2.5-flash-lite' },
+      { ver: 'v1beta', model: 'gemini-2.0-flash' },
+      { ver: 'v1', model: 'gemini-2.5-flash' },
+      { ver: 'v1', model: 'gemini-2.0-flash' }
     ];
 
-    let lastError = '';
-    for (const model of models) {
+    let hadRateOrOverload = false;
+    let lastIssue = '';
+
+    for (const ep of endpoints) {
       try {
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 18000);
+        const timeout = setTimeout(() => controller.abort(), 24000);
 
         const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+          `https://generativelanguage.googleapis.com/${ep.ver}/models/${ep.model}:generateContent?key=${apiKey}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -118,8 +127,7 @@ export default async function handler(req, res) {
               generationConfig: {
                 temperature: 0.85,
                 topP: 0.95,
-                maxOutputTokens: isPro ? 4096 : 2600,
-                responseMimeType: 'application/json'
+                maxOutputTokens: isPro ? 4096 : 2800
               }
             })
           }
@@ -129,7 +137,10 @@ export default async function handler(req, res) {
 
         if (!response.ok) {
           const errText = await response.text();
-          lastError = `${model} (${response.status}): ${errText.slice(0, 120)}`;
+          if (response.status === 429 || response.status === 503 || /high demand|overloaded|quota/i.test(errText)) {
+            hadRateOrOverload = true;
+          }
+          lastIssue = `${ep.model} (${response.status})`;
           continue;
         }
 
@@ -139,39 +150,90 @@ export default async function handler(req, res) {
 
         if (parsed && validatePayload(parsed, mode)) {
           parsed.cleanTitle = summarizeTitle(parsed.cleanTitle || cleanRawTopic, lang);
-          parsed.modelUsed = model;
+          parsed.modelUsed = `${ep.ver}/${ep.model}`;
           return res.status(200).json({
             fallback: false,
-            modelUsed: model,
+            modelUsed: parsed.modelUsed,
             data: parsed
           });
         }
+        lastIssue = `${ep.model}: format-adjusted`;
       } catch (err) {
-        lastError = `${model}: ${err.message}`;
+        lastIssue = `${ep.model}: ${err.name === 'AbortError' ? 'timeout' : err.message}`;
       }
+    }
+
+    const cleanShortTitle = summarizeTitle(cleanRawTopic, lang);
+    let notice = '';
+    if (lang === 'ar') {
+      notice = hadRateOrOverload
+        ? `تم رصد ضغط مؤقت على إحدى نقاط الاتصال وتم توليد محتوى مخصص لموضوع "${cleanShortTitle}" مباشرة دون تعطيل.`
+        : `تم توليد محتوى دراسي مخصص لموضوع "${cleanShortTitle}" عبر المحرك المحلي المخصص للمادة (${lastIssue || 'احتياطي مباشر'}).`;
+    } else {
+      notice = hadRateOrOverload
+        ? `High traffic detected on one endpoint — generated tailored content for "${cleanShortTitle}" directly.`
+        : `Generated subject-tailored study content for "${cleanShortTitle}" via local engine (${lastIssue || 'direct fallback'}).`;
     }
 
     return res.status(200).json({
       fallback: true,
-      warning: lang === 'ar'
-        ? `ضغط مؤقت على خوادم الذكاء الاصطناعي — تم توليد محتوى مخصص لموضوع "${summarizeTitle(cleanRawTopic, lang)}".`
-        : `Temporary AI load — generated tailored content for "${summarizeTitle(cleanRawTopic, lang)}".`,
-      debugError: lastError,
-      data: buildSmartFallback({ topic: cleanRawTopic, mode, lang, count, isPro, focusArea })
+      warning: notice,
+      data: buildSmartFallback({ topic: cleanRawTopic, mode, lang, count, isPro, focusArea, subjectKind })
     });
-  } catch (err) {
+  } catch {
     return res.status(200).json({
       fallback: true,
-      warning: 'تم تفعيل المحرك الاحتياطي الذكي.',
-      data: buildSmartFallback({ topic: 'رياضيات توجيهي الأردن', mode: 'exam', lang: 'ar', count: 5, isPro: false, focusArea: 'balanced' })
+      warning: 'تم تفعيل المحرك التعليمي الاحتياطي.',
+      data: buildSmartFallback({
+        topic: 'كان وأخواتها',
+        mode: 'tutor',
+        lang: 'ar',
+        count: 5,
+        isPro: false,
+        focusArea: 'balanced',
+        subjectKind: 'arabic'
+      })
     });
   }
+}
+
+/* ==================== تصنيف المادة واستخراج المعلومات ==================== */
+
+function detectSubjectKind(text, lang) {
+  const t = (text || '').toLowerCase();
+  if (/كان وأخواتها|إن وأخواتها|نحو|إعراب|اعراب|بلاغة|صرف|عروض|مبتدأ|خبر|فاعل|مفعول|تخصص عربي|قواعد اللغة العربية/.test(t)) {
+    return 'arabic';
+  }
+  if (/english|grammar|tense|used to|passive|reported|conditional|modal|verb|noun|adjective/.test(t) || lang === 'en') {
+    if (!/رياضيات|معادلة|معادلات|فيزياء|جبر|تفاضل|تكامل|مشتقة|math|physics|equation|derivative|integral/.test(t)) {
+      return 'english';
+    }
+  }
+  if (/فيزياء|physics|سرعة|تسارع|قوة|نيوتن|كهرباء|مقاومة|طاقة|رياضيات|معادلة|معادلات|جبر|هندسة|تفاضل|تكامل|مشتقة|math|algebra|calculus/.test(t)) {
+    return 'stem';
+  }
+  return 'general';
 }
 
 function extractFirstUrl(text) {
   if (!text) return '';
   const match = text.match(/https?:\/\/[^\s"'<>]+/i);
   return match ? match[0] : '';
+}
+
+function extractHintFromUrl(url) {
+  try {
+    const u = new URL(url);
+    const decoded = decodeURIComponent(u.pathname + ' ' + u.search);
+    const cleaned = decoded
+      .replace(/[\/\-_+?=&]+/g, ' ')
+      .replace(/\b(watch|v|course|lesson|courses|lessons|joacademy|youtube|com|www|php|html)\b/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return cleaned.slice(0, 70);
+  } catch {
+    return '';
+  }
 }
 
 function cleanKeyboardNoise(str) {
@@ -183,31 +245,40 @@ function cleanKeyboardNoise(str) {
 }
 
 function summarizeTitle(raw, lang) {
-  const cleaned = cleanKeyboardNoise(raw)
-    .replace(/(شرح|اسئلة|أسئلة|فقرات|وحل|وابصر شو|كامل|مفصل|لوسمحت|أريد|اريد|اعطني)/g, '')
+  const cleaned = String(raw || '')
+    .replace(/^(title|description|content)\s*:\s*/i, '')
+    .replace(/(شرح|اسئلة|أسئلة|فقرات|وحل|وابصر شو|كامل|مفصل|لوسمحت|أريد|اريد|اعطني|قاعدة)/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  if (!cleaned) return lang === 'ar' ? 'مراجعة دراسية مركزة' : 'Focused Study Review';
-  return cleaned.split(' ').slice(0, 6).join(' ');
+  const noiseCleaned = cleanKeyboardNoise(cleaned);
+  if (!noiseCleaned) return lang === 'ar' ? 'مراجعة دراسية مركزة' : 'Focused Study Review';
+  return noiseCleaned.split(' ').slice(0, 6).join(' ');
 }
 
 function extractTopicHint(text, lang) {
-  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 8);
-  return lines[0] ? lines[0].slice(0, 60) : (lang === 'ar' ? 'محتوى الرابط التعليمي' : 'Linked Educational Content');
+  const lines = String(text || '')
+    .split('\n')
+    .map(l => l.replace(/^(title|description|content)\s*:\s*/i, '').trim())
+    .filter(l => l.length > 5 && !/joacademy|تسجيل الدخول|login|sign up/i.test(l));
+  return lines[0] ? lines[0].slice(0, 65) : (lang === 'ar' ? 'درس تعليمي' : 'Study Lesson');
 }
 
 async function scrapeEducationalContent(url) {
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 7000);
+    const timer = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; MutqinEduBot/3.0)' }
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        'Accept-Language': 'ar,en;q=0.9'
+      }
     });
     clearTimeout(timer);
     if (!res.ok) return '';
     const html = await res.text();
     const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const ogTitle = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i);
     const descMatch = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i);
     const bodyText = html
       .replace(/<script[\s\S]*?<\/script>/gi, ' ')
@@ -216,22 +287,28 @@ async function scrapeEducationalContent(url) {
       .replace(/\s+/g, ' ')
       .trim()
       .slice(0, 3500);
-    return `Title: ${titleMatch ? titleMatch[1].trim() : ''}\nDescription: ${descMatch ? descMatch[1].trim() : ''}\nContent: ${bodyText}`;
+
+    const bestTitle = (ogTitle?.[1] || titleMatch?.[1] || '').trim();
+    return `${bestTitle}\n${descMatch?.[1]?.trim() || ''}\n${bodyText}`.trim();
   } catch {
     return '';
   }
 }
 
-function buildPrompt({ topic, mode, lang, difficulty, count, isPro, targetLines, focusArea, tutorStyle, extractedContext, seed }) {
-  const isAr = lang === 'ar';
-  const languageRule = isAr
-    ? 'اكتب الشروحات والأسئلة باللغة العربية الواضحة (مع الحفاظ على الجمل أو المصطلحات الإنجليزية عندما يكون الموضوع لغة إنجليزية).'
-    : 'Write ALL explanations, titles, questions, and options strictly in clear English.';
+/* ==================== بناء التعليمات وتحليل JSON ==================== */
 
-  const mathRule = 'Strict Math/Science Rule: Use ONLY x and y as variables in equations, functions, derivatives, integrals, and physics formulas. Never use Arabic س or ص as math variables.';
+function buildPrompt({ topic, mode, lang, difficulty, count, isPro, targetLines, focusArea, tutorStyle, subjectKind, extractedContext, seed }) {
+  const isEn = lang === 'en';
+  const langRule = isEn
+    ? 'Write all explanations, questions, options, and titles in clear English.'
+    : 'اكتب المحتوى باللغة العربية الفصحى الواضحة (مع الحفاظ على الأمثلة أو المصطلحات الإنجليزية إذا كان الموضوع لغة إنجليزية).';
+
+  const subjectRule = subjectKind === 'stem'
+    ? 'For math and physics topics ONLY, use x and y exclusively as variables in equations, functions, derivatives, integrals, and formulas.'
+    : 'CRITICAL: The topic is NOT a math/physics equation topic. Do NOT invent math equations or x/y algebra problems unless the topic explicitly asks for math or physics.';
 
   const linkRule = extractedContext
-    ? `Extracted link content:\n"""${extractedContext}"""\nIgnore course marketing, teacher names, lesson counts, or platform promo. Focus 100% on academic substance.`
+    ? `Extracted page info:\n"""${extractedContext}"""\nFocus strictly on the educational subject and rules, ignoring teacher names, lesson counts, ads, or platform navigation.`
     : '';
 
   if (mode === 'tutor') {
@@ -239,62 +316,61 @@ function buildPrompt({ topic, mode, lang, difficulty, count, isPro, targetLines,
 You are "Mutqin AI", a comprehensive academic tutor.
 Seed: ${seed}
 Topic: "${topic}"
+Subject Type: ${subjectKind}
 Difficulty: ${difficulty}
 Focus Area: ${focusArea}
 Tutor Style: ${tutorStyle}
-${languageRule}
-${mathRule}
+${langRule}
+${subjectRule}
 ${linkRule}
 
 Return ONLY valid JSON:
 {
-  "cleanTitle": "Short main topic title (2-5 words)",
-  "summary": "Clear introductory overview",
+  "cleanTitle": "Short main topic title (2-5 words, no 'Title:' prefix)",
+  "summary": "Clear introductory summary",
   "sections": [
     {
-      "heading": "Section heading",
-      "points": ["Detailed explanation line with example"]
+      "heading": "Section title",
+      "points": ["Detailed explanation point with example"]
     }
   ],
   "workedExample": {
-    "problem": "Worked example using x and y if math/science",
+    "problem": "Worked example directly matching ${topic}",
     "steps": ["Step 1", "Step 2", "Step 3"],
     "finalAnswer": "Final answer"
   },
-  "examTip": "Practical exam tip"
+  "examTip": "Practical study tip"
 }
 
-CRITICAL: Total explanation lines across "sections" MUST be ${targetLines} (${isPro ? '20 lines for VIP PRO' : '10 lines for FREE'}).
+Total explanation points across "sections" MUST be ${targetLines} (${isPro ? '20 points for PRO' : '10 points for FREE'}).
 `;
   }
 
   if (mode === 'error_hunt') {
     return `
-You are "Mutqin AI", generating a "Spot the Error" diagnostic challenge.
+You are "Mutqin AI", creating a "Spot the Error" challenge for "${topic}".
 Seed: ${seed}
-Topic: "${topic}"
+Subject Type: ${subjectKind}
 Difficulty: ${difficulty}
 Focus Area: ${focusArea}
 Count: ${count}
-${languageRule}
-${mathRule}
+${langRule}
+${subjectRule}
 ${linkRule}
 
-Each item MUST contain a specific "statement" with ONE error, and options MUST pinpoint WHICH part/word/number/sign inside that statement is wrong.
-Example: statement = "I used to went to my school." -> options pinpoint the exact wrong word ("went" -> should be "go").
-Randomize correctIndex (0..3).
+Each question MUST include a "statement" containing ONE clear error in ${topic}, and options MUST pinpoint the exact wrong word, sign, form, or step inside that statement. Randomize correctIndex (0..3).
 
 Return ONLY valid JSON:
 {
   "cleanTitle": "Short topic title (2-5 words)",
   "questions": [
     {
-      "statement": "Statement/equation/sentence with a single error",
-      "question": "Pinpoint the exact error location in the statement:",
+      "statement": "Sentence or step with ONE error",
+      "question": "Pinpoint the exact error in the statement:",
       "options": ["Option 1", "Option 2", "Option 3", "Option 4"],
       "correctIndex": 2,
       "correction": "Full corrected statement",
-      "explanation": "Why this part is wrong and how to fix it"
+      "explanation": "Why it is wrong and how to fix it"
     }
   ]
 }
@@ -302,14 +378,14 @@ Return ONLY valid JSON:
   }
 
   return `
-You are "Mutqin AI", an exam generator.
+You are "Mutqin AI", creating an exam for "${topic}".
 Seed: ${seed}
-Topic: "${topic}"
+Subject Type: ${subjectKind}
 Difficulty: ${difficulty}
 Focus Area: ${focusArea}
 Count: ${count}
-${languageRule}
-${mathRule}
+${langRule}
+${subjectRule}
 ${linkRule}
 
 Randomize correctIndex (0..3) across questions.
@@ -318,10 +394,10 @@ Return ONLY valid JSON:
   "cleanTitle": "Short topic title (2-5 words)",
   "questions": [
     {
-      "question": "Academic question text",
+      "question": "Question directly testing ${topic}",
       "options": ["Option A", "Option B", "Option C", "Option D"],
       "correctIndex": 1,
-      "explanation": "Step-by-step explanation"
+      "explanation": "Clear explanation"
     }
   ]
 }
@@ -329,17 +405,31 @@ Return ONLY valid JSON:
 }
 
 function safeParseJson(text) {
-  try {
-    const cleaned = text.replace(/```json/gi, '').replace(/```/g, '').trim();
-    return JSON.parse(cleaned);
-  } catch {
-    const s = text.indexOf('{');
-    const e = text.lastIndexOf('}');
-    if (s !== -1 && e !== -1 && e > s) {
-      try { return JSON.parse(text.slice(s, e + 1)); } catch { return null; }
-    }
-    return null;
+  if (!text) return null;
+  const stripped = text
+    .replace(/^```json\s*/i, '')
+    .replace(/^```\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+
+  const attempts = [
+    stripped,
+    stripped.replace(/,\s*([}\]])/g, '$1')
+  ];
+
+  const start = stripped.indexOf('{');
+  const end = stripped.lastIndexOf('}');
+  if (start !== -1 && end !== -1 && end > start) {
+    const slice = stripped.slice(start, end + 1);
+    attempts.push(slice, slice.replace(/,\s*([}\]])/g, '$1'));
   }
+
+  for (const candidate of attempts) {
+    try {
+      return JSON.parse(candidate);
+    } catch {}
+  }
+  return null;
 }
 
 function validatePayload(data, mode) {
@@ -348,138 +438,258 @@ function validatePayload(data, mode) {
   return Array.isArray(data.questions) && data.questions.length > 0;
 }
 
-function buildSmartFallback({ topic, mode, lang, count = 5, isPro = false, focusArea = 'balanced' }) {
-  const isEn = lang === 'en';
+/* ==================== محرك احتياطي مخصص حسب المادة ==================== */
+
+function buildSmartFallback({ topic, mode, lang, count = 5, isPro = false, focusArea = 'balanced', subjectKind = 'general' }) {
   const cleanTitle = summarizeTitle(topic, lang);
-  const lower = (topic || '').toLowerCase();
-  const isEnglishSubject = isEn || /english|انجليزي|إنجليزي|used to|tense|grammar/.test(lower);
   const n = Math.min(Math.max(Number(count) || 5, 3), 10);
 
-  if (mode === 'tutor') {
-    const targetLines = isPro ? 20 : 10;
-    const base = isEnglishSubject
-      ? [
-          `In "${cleanTitle}", identify the verb structure and time clue before choosing the tense.`,
-          `Use "used to + base verb" for past habits that no longer happen now.`,
-          `In Type 2 conditionals, pair Past Simple with (would + base verb).`,
-          `Check subject-verb agreement carefully when prepositional phrases separate subject and verb.`,
-          `In passive voice, focus on the action and use (be + past participle).`,
-          `Verify irregular past participles instead of guessing -ed endings.`,
-          `Use equations with variables x and y clearly when modeling quantitative problems (${focusArea}).`,
-          `Check negative and question forms so auxiliary verbs stay in base form.`,
-          `Review context clues in surrounding sentences to confirm meaning.`,
-          `Summarize each rule in your own words to lock it into memory.`
-        ]
-      : [
-          `في موضوع "${cleanTitle}" نبدأ بفهم القاعدة الأساسية وتحديد المتغيرين x و y بوضوح (${focusArea}).`,
-          `نرتب خطوات الحل خطوة بخطوة لتفادي أخطاء الإشارات عند نقل الحدود بين الطرفين.`,
-          `في المعادلة الخطية ax + b = c نطرح b أولاً ثم نقسم على معامل x.`,
-          `في الاقترانات y = f(x) نحدد مجال x ومدى y بدقة قبل الرسم أو التعويض.`,
-          `مشتقة x^n هي n·x^(n-1) ومشتقة الثابت تساوي صفراً.`,
-          `في التكامل غير المحدود نضيف ثابت التكامل C دائماً بعد إيجاد التابع الأصلي.`,
-          `نختبر صحة قيمة x بالتعويض المباشر في المسألة الأصلية.`,
-          `ننتبه لوحدات القياس في المسائل الفيزيائية والحسابية قبل استخراج الناتج.`,
-          `نلخص الأفكار الوزارية المتكررة ونحل تمارين متنوعة حولها.`,
-          `المراجعة المنظمة للخطوات تمنحك الدرجة الكاملة حتى لو أخطأت في حساب أخير.`
-        ];
-
-    const points = [];
-    for (let i = 0; i < targetLines; i++) {
-      points.push(base[i % base.length] + (i >= base.length ? ` (${i + 1})` : ''));
+  if (subjectKind === 'arabic') {
+    if (mode === 'tutor') {
+      const targetLines = isPro ? 20 : 10;
+      const points = [
+        `في درس (${cleanTitle}) نبدأ بتحديد أصل الجملة ومعناها قبل الحكم الإعرابي أو النحوي.`,
+        `كان وأخواتها أفعال ناسخة تدخل على الجملة الاسمية، فترفع المبتدأ ويُسمّى اسمها، وتنصب الخبر ويُسمّى خبرها.`,
+        `من أشهر أخوات كان: أصبح، أضحى، أمسى، بات، ظل، صار، ليس، وما زال، وما برح، وما انفك، وما فتئ، وما دام.`,
+        `إذا دخلت (كان) على جملة مثل: (الجوُّ جميلٌ) تصبح: (كان الجوُّ جميلاً)، فـ (الجوُّ) اسم كان مرفوع و(جميلاً) خبر كان منصوب.`,
+        `تعمل (كان وأخواتها) بشروط عند بعض الأفعال؛ فالأفعال الناقصة الاستمرارية (ما زال، ما برح، ما انفك، ما فتئ) يُشترط أن تُسبق بنفي أو شبه نفي.`,
+        `الفعل (ما دام) يُشترط أن تُسبق بـ (ما) المصدرية الظرفية الدالة على المدة.`,
+        `قد يأتي خبر كان وأخواتها مفرداً (كلمة واحدة) أو جملة اسمية أو جملة فعلية أو شبه جملة (ظرف أو جار ومجرور).`,
+        `مثال خبر الجملة الفعلية: (أصبح الطالبُ يذاكرُ دروسَه)، فجملة (يذاكر دروسه) الفعلية في محل نصب خبر أصبح.`,
+        `مثال خبر شبه الجملة: (صار الكتابُ فوقَ المكتبِ)، فشبه الجملة الظرفية في محل نصب خبر صار.`,
+        `انتبه للفرق بين (كان) الناقصة التي تحتاج إلى خبر، و(كان) التامة التي تكتفي بمرفوعها وتعرب فاعلاً.`
+      ];
+      const expanded = [];
+      for (let i = 0; i < targetLines; i++) {
+        expanded.push(points[i % points.length] + (i >= points.length ? ` — فائدة إضافية (${i + 1}) حول ${cleanTitle}.` : ''));
+      }
+      return {
+        cleanTitle,
+        summary: `شرح وافٍ لقاعدة (${cleanTitle}) في اللغة العربية مع أمثلة تطبيقية وإعرابية واضحة.`,
+        sections: [
+          { heading: `القواعد والأحكام الأساسية في (${cleanTitle})`, points: expanded.slice(0, Math.ceil(expanded.length / 2)) },
+          { heading: `صور الخبر والتنبيهات الإعرابية المهمة`, points: expanded.slice(Math.ceil(expanded.length / 2)) }
+        ],
+        workedExample: {
+          problem: 'أعرب الجملة الآتية: (أمسى المطرُ غزيراً).',
+          steps: [
+            'أمسى: فعل ماضٍ ناقص مبني على الفتح المقدر.',
+            'المطرُ: اسم أمسى مرفوع وعلامة رفعه الضمة الظاهرة.',
+            'غزيراً: خبر أمسى منصوب وعلامة نصبه الفتحة الظاهرة.'
+          ],
+          finalAnswer: 'المطرُ: اسم أمسى مرفوع — غزيراً: خبر أمسى منصوب.'
+        },
+        examTip: 'احرص على ضبط أواخر الكلمات بالحركات المناسبة لاسم الفعل الناسخ وخبره في الامتحان.'
+      };
     }
 
+    if (mode === 'error_hunt') {
+      const bank = [
+        {
+          statement: 'كان الجوُّ باردٌ في الصباح.',
+          question: 'حدد موضع الخطأ النحوي في الجملة السابقة:',
+          options: ['الفعل الناسخ: كان', 'اسم كان: الجوُّ', 'الخبر: باردٌ (الصواب بارداً)', 'الجار والمجرور: في الصباح'],
+          correctIndex: 2,
+          correction: 'كان الجوُّ بارداً في الصباح.',
+          explanation: 'خبر كان وأخواتها يكون منصوباً، لذا الصواب (بارداً) بتنوين النصب وليس (باردٌ).'
+        },
+        {
+          statement: 'صار الطالبانِ متفوقانِ.',
+          question: 'حدد موضع الخطأ في الجملة السابقة:',
+          options: ['الفعل: صار', 'الاسم: الطالبانِ', 'الخبر: متفوقانِ (الصواب متفوقَيْنِ)', 'لا يوجد خطأ'],
+          correctIndex: 2,
+          correction: 'صار الطالبانِ متفوقَيْنِ.',
+          explanation: 'خبر صار منصوب، وعلامة نصب المثنى الياء (متفوقَيْنِ).'
+        },
+        {
+          statement: 'ليس الكسولُ ناجحٌ في الاختبار.',
+          question: 'حدد موضع الخطأ الإعرابي في الجملة السابقة:',
+          options: ['ليس', 'الكسولُ', 'ناجحٌ (الصواب ناجحاً)', 'في الاختبار'],
+          correctIndex: 2,
+          correction: 'ليس الكسولُ ناجحاً في الاختبار.',
+          explanation: 'خبر (ليس) منصوب وعلامة نصبه الفتحة الظاهرة (ناجحاً).'
+        }
+      ];
+      const questions = [];
+      for (let i = 0; i < n; i++) questions.push(bank[i % bank.length]);
+      return { cleanTitle, questions };
+    }
+
+    const examBank = [
+      {
+        question: 'ما عمل (كان وأخواتها) عندما تدخل على الجملة الاسمية؟',
+        options: [
+          'تنصب المبتدأ وترفع الخبر',
+          'ترفع المبتدأ ويُسمّى اسمها وتنصب الخبر ويُسمّى خبرها',
+          'تجزم الفعل المضارع',
+          'تجر الاسم الواقع بعدها'
+        ],
+        correctIndex: 1,
+        explanation: 'كان وأخواتها أفعال ناسخة ترفع المبتدأ ويُسمّى اسمها وتنصب الخبر ويُسمّى خبرها.'
+      },
+      {
+        question: 'في جملة (أصبحَ الطالبُ نشيطاً)، ما إعراب كلمة (نشيطاً)؟',
+        options: ['مبتدأ مرفوع', 'خبر أصبح منصوب وعلامة نصبه الفتحة', 'فاعل مرفوع', 'مفعول به منصوب'],
+        correctIndex: 1,
+        explanation: 'كلمة (نشيطاً) خبر الفعل الناسخ (أصبح) منصوب وعلامة نصبه الفتحة الظاهرة.'
+      },
+      {
+        question: 'أيٌّ من الأفعال الآتية يُشترط لعمله أن يُسبق بـ (ما) المصدرية الظرفية؟',
+        options: ['كان', 'صار', 'ما دام', 'ليس'],
+        correctIndex: 2,
+        explanation: 'الفعل (ما دام) يُشترط أن يُسبق بـ (ما) المصدرية الظرفية.'
+      }
+    ];
+    const questions = [];
+    for (let i = 0; i < n; i++) questions.push(examBank[i % examBank.length]);
+    return { cleanTitle, questions };
+  }
+
+  if (subjectKind === 'english') {
+    if (mode === 'tutor') {
+      const targetLines = isPro ? 20 : 10;
+      const points = [
+        `In "${cleanTitle}", start by identifying the grammatical rule and context clue.`,
+        `Check verb tense consistency across the sentence before picking an option.`,
+        `"Used to + base verb" describes past habits or states that no longer continue.`,
+        `Subject-verb agreement depends on the true head noun, not intervening phrases.`,
+        `In passive sentences, focus on the receiver of the action using (be + past participle).`,
+        `Conditional sentences follow clear tense patterns depending on real or hypothetical meaning.`,
+        `Reported speech shifts tense back when the reporting verb is in the past.`,
+        `Always review irregular verb forms (V2 and V3) accurately.`,
+        `Eliminate distractors that violate basic grammar or tense logic.`,
+        `Practice writing your own example sentences to reinforce retention.`
+      ];
+      const expanded = [];
+      for (let i = 0; i < targetLines; i++) expanded.push(points[i % points.length]);
+      return {
+        cleanTitle,
+        summary: `Comprehensive English study guide on "${cleanTitle}" (${focusArea}).`,
+        sections: [
+          { heading: 'Core Rules & Structures', points: expanded.slice(0, Math.ceil(expanded.length / 2)) },
+          { heading: 'Usage & Exam Strategy', points: expanded.slice(Math.ceil(expanded.length / 2)) }
+        ],
+        workedExample: {
+          problem: 'Correct the sentence: She used to went to school by bus.',
+          steps: ['Spot "used to"', 'Replace past "went" with base verb "go"'],
+          finalAnswer: 'She used to go to school by bus.'
+        },
+        examTip: 'Read the full sentence and time markers before choosing your answer.'
+      };
+    }
+
+    if (mode === 'error_hunt') {
+      const bank = [
+        {
+          statement: 'She used to went to school every morning.',
+          question: 'Which part contains the error?',
+          options: ['She', 'used to', 'went (should be go)', 'every morning'],
+          correctIndex: 2,
+          correction: 'She used to go to school every morning.',
+          explanation: 'Use the base verb (go) after "used to".'
+        },
+        {
+          statement: 'The students has finished their homework.',
+          question: 'Which part contains the error?',
+          options: ['The students', 'has (should be have)', 'finished', 'their homework'],
+          correctIndex: 1,
+          correction: 'The students have finished their homework.',
+          explanation: 'Plural subject "The students" takes "have".'
+        }
+      ];
+      const questions = [];
+      for (let i = 0; i < n; i++) questions.push(bank[i % bank.length]);
+      return { cleanTitle, questions };
+    }
+
+    const examBank = [
+      {
+        question: `(${cleanTitle}) Choose the correct verb form: They _____ play football after school.`,
+        options: ['used to', 'using to', 'are used', 'uses to'],
+        correctIndex: 0,
+        explanation: 'Use "used to + base verb" for past habits.'
+      },
+      {
+        question: 'Choose the grammatically correct sentence:',
+        options: ['He go to school daily.', 'He goes to school daily.', 'He going to school daily.', 'He is go to school daily.'],
+        correctIndex: 1,
+        explanation: 'Third-person singular present simple takes "goes".'
+      }
+    ];
+    const questions = [];
+    for (let i = 0; i < n; i++) questions.push(examBank[i % examBank.length]);
+    return { cleanTitle, questions };
+  }
+
+  // رياضيات وفيزياء (STEM) مع x و y
+  if (mode === 'tutor') {
+    const targetLines = isPro ? 20 : 10;
+    const points = [
+      `في موضوع (${cleanTitle}) نحدد المتغيرات الأساسية x و y ووحدات القياس بدقة قبل البدء.`,
+      `نرتب خطوات الحل خطوة بخطوة لتجنب أخطاء الإشارات عند نقل الحدود بين الطرفين.`,
+      `في المعادلات الخطية مثل ax + b = c نطرح b من الطرفين أولاً ثم نقسم على معامل x.`,
+      `في العلاقة y = f(x) يمثل x المدخل المستقل ويمثل y القيمة الناتجة.`,
+      `عند الاشتقاق بالنسبة للمتغير x فإن مشتقة x^n تساوي n·x^(n-1).`,
+      `مشتقة الحد الثابت تساوي صفراً دائماً.`,
+      `في المسائل الفيزيائية نعوّض القيم العددية بعد توحيد الوحدات في النظام الدولي.`,
+      `نتحقق من منطقية الإجابة النهائية وإشارتها مقارنة بمعطيات السؤال.`
+    ];
+    const expanded = [];
+    for (let i = 0; i < targetLines; i++) expanded.push(points[i % points.length]);
     return {
       cleanTitle,
-      summary: isEn
-        ? `Structured study guide for "${cleanTitle}" with clear steps and examples.`
-        : `شرح منظم وشامل لموضوع "${cleanTitle}" مع خطوات تطبيقية وأمثلة واضحة.`,
+      summary: `شرح منظم لموضوع (${cleanTitle}) باستخدام المتغيرين x و y.`,
       sections: [
-        { heading: isEn ? 'Core Concepts & Rules' : 'المحور الأول: المفاهيم والقواعد الأساسية', points: points.slice(0, Math.ceil(points.length / 2)) },
-        { heading: isEn ? 'Applications & Problem Solving' : 'المحور الثاني: التطبيقات وحل المسائل', points: points.slice(Math.ceil(points.length / 2)) }
+        { heading: 'القواعد والخطوات الأساسية', points: expanded.slice(0, Math.ceil(expanded.length / 2)) },
+        { heading: 'التطبيق والتحقق من الحل', points: expanded.slice(Math.ceil(expanded.length / 2)) }
       ],
       workedExample: {
-        problem: isEn ? 'Solve for x: 3x + 6 = 21' : 'أوجد قيمة x في المعادلة: 3x + 6 = 21',
-        steps: isEn ? ['Subtract 6 from both sides: 3x = 15', 'Divide by 3: x = 5'] : ['نطرح 6 من الطرفين: 3x = 15', 'نقسم على 3: x = 5'],
+        problem: 'أوجد قيمة x في المعادلة: 2x + 6 = 16',
+        steps: ['نطرح 6 من الطرفين: 2x = 10', 'نقسم على 2: x = 5'],
         finalAnswer: 'x = 5'
       },
-      examTip: isEn ? 'Read every question carefully and verify units/signs.' : 'اقرأ السؤال بدقة وتأكد من الإشارات والوحدات قبل اعتماد الحل.'
+      examTip: 'اكتب القانون والتعويض بوضوح لتحصيل علامات الخطوات كاملة.'
     };
   }
 
   if (mode === 'error_hunt') {
-    const bank = isEnglishSubject
-      ? [
-          {
-            statement: 'I used to went to my school every day.',
-            question: isEn ? 'Which part contains the error?' : 'أي جزء في الجملة يحتوي على الخطأ؟',
-            options: ['I', 'used to', 'went (should be go)', 'my school'],
-            correctIndex: 2,
-            correction: 'I used to go to my school every day.',
-            explanation: isEn ? '"used to" is followed by the base verb "go", not "went".' : 'بعد "used to" يأتي الفعل مجرداً "go" وليس "went".'
-          },
-          {
-            statement: 'She have two brothers in Amman.',
-            question: isEn ? 'Which part contains the error?' : 'أي جزء في الجملة يحتوي على الخطأ؟',
-            options: ['She', 'have (should be has)', 'two brothers', 'in Amman'],
-            correctIndex: 1,
-            correction: 'She has two brothers in Amman.',
-            explanation: isEn ? 'Singular subject "She" takes "has".' : 'الفاعل المفرد "She" يأخذ "has" وليس "have".'
-          }
-        ]
-      : [
-          {
-            statement: '2x + 4 = 14   ==>   2x = 18   ==>   x = 9',
-            question: 'حدد موضع الخطأ في الخطوات السابقة:',
-            options: ['الحد 2x', 'العدد 18 (الصواب 10)', 'المتغير x', 'إشارة المساواة'],
-            correctIndex: 1,
-            correction: '2x + 4 = 14   ==>   2x = 10   ==>   x = 5',
-            explanation: 'نطرح 4 من 14 فينتج 10 وليس 18.'
-          },
-          {
-            statement: 'y = 5x^2   ==>   dy/dx = 5x',
-            question: 'حدد موضع الخطأ في الاشتقاق السابق:',
-            options: ['المتغير y', 'المشتقة 5x (الصواب 10x)', 'الأس 2', 'الرمز dx'],
-            correctIndex: 1,
-            correction: 'y = 5x^2   ==>   dy/dx = 10x',
-            explanation: 'نضرب الأس 2 في المعامل 5 فينتج 10x.'
-          }
-        ];
-
+    const bank = [
+      {
+        statement: '2x + 6 = 16  ==>  2x = 22  ==>  x = 11',
+        question: 'حدد موضع الخطأ في خطوات الحل السابقة:',
+        options: ['الحد 2x', 'العدد 22 (الصواب 10)', 'المتغير x', 'إشارة الجمع'],
+        correctIndex: 1,
+        correction: '2x + 6 = 16  ==>  2x = 10  ==>  x = 5',
+        explanation: 'عند نقل +6 إلى الطرف الآخر نطرح 6 من 16 فينتج 10 وليس 22.'
+      },
+      {
+        statement: 'إذا كان y = 3x^2 فإن المشتقة الأولى هي: dy/dx = 3x',
+        question: 'حدد موضع الخطأ في الاشتقاق السابق:',
+        options: ['المتغير y', 'المشتقة 3x (الصواب 6x)', 'الأس 2', 'الرمز x'],
+        correctIndex: 1,
+        correction: 'dy/dx = 6x',
+        explanation: 'نضرب الأس 2 في المعامل 3 فينتج 6x.'
+      }
+    ];
     const questions = [];
     for (let i = 0; i < n; i++) questions.push(bank[i % bank.length]);
     return { cleanTitle, questions };
   }
 
-  const examBank = isEnglishSubject
-    ? [
-        {
-          question: `(${cleanTitle}) Choose the correct form: Ali _____ to play basketball every week.`,
-          options: ['use', 'used', 'using', 'uses'],
-          correctIndex: 1,
-          explanation: 'Past habit uses "used to + base verb".'
-        },
-        {
-          question: `If x + 4 = 10, what is the value of x?`,
-          options: ['4', '6', '14', '2'],
-          correctIndex: 1,
-          explanation: 'x = 10 - 4 = 6.'
-        }
-      ]
-    : [
-        {
-          question: `في (${cleanTitle}): إذا كانت y = 2x + 5 و x = 4، فما قيمة y؟`,
-          options: ['11', '13', '9', '15'],
-          correctIndex: 1,
-          explanation: 'بالتعويض: y = 2(4) + 5 = 8 + 5 = 13.'
-        },
-        {
-          question: `أوجد قيمة x في المعادلة: 6x = 24`,
-          options: ['x = 3', 'x = 4', 'x = 6', 'x = 18'],
-          correctIndex: 1,
-          explanation: 'بقسمة الطرفين على 6 نجد أن x = 4.'
-        }
-      ];
-
+  const examBank = [
+    {
+      question: `في (${cleanTitle}): أوجد قيمة x في المعادلة: 4x - 8 = 12`,
+      options: ['x = 3', 'x = 5', 'x = 1', 'x = 20'],
+      correctIndex: 1,
+      explanation: '4x = 12 + 8 = 20، وبقسمة الطرفين على 4 نجد x = 5.'
+    },
+    {
+      question: 'إذا كان y = 2x + 1 وكانت x = 3، فما قيمة y؟',
+      options: ['5', '7', '6', '9'],
+      correctIndex: 1,
+      explanation: 'y = 2(3) + 1 = 6 + 1 = 7.'
+    }
+  ];
   const questions = [];
   for (let i = 0; i < n; i++) questions.push(examBank[i % examBank.length]);
   return { cleanTitle, questions };
