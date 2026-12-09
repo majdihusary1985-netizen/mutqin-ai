@@ -3,1830 +3,987 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' [https://fonts.googleapis.com](https://fonts.googleapis.com) [https://fonts.gstatic.com](https://fonts.gstatic.com) [https://cdnjs.cloudflare.com](https://cdnjs.cloudflare.com); script-src 'self' 'unsafe-inline' [https://cdnjs.cloudflare.com](https://cdnjs.cloudflare.com); style-src 'self' 'unsafe-inline' [https://fonts.googleapis.com](https://fonts.googleapis.com); img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>متقن AI | Mutqin AI</title>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
-  <link href="[https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap)" rel="stylesheet" />
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js](https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js)" integrity="sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <title>متقن AI | منصتك الذكية للتفوق الدراسي والتوجيهي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #070d1f;
-      --bg-card: #0e1833;
-      --bg-card-hover: #142247;
-      --bg-input: #091126;
-      --border: #1e3163;
-      --border-active: #3b82f6;
-      --primary: #2563eb;
-      --accent-gold: #f59e0b;
-      --accent-gold-bg: rgba(245, 158, 11, 0.14);
+      --bg: #070d1a;
+      --card: #0f172a;
+      --card-2: #162038;
+      --border: #243352;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --gold: #f59e0b;
       --success: #10b981;
-      --success-bg: rgba(16, 185, 129, 0.14);
       --danger: #ef4444;
-      --danger-bg: rgba(239, 68, 68, 0.14);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --radius: 14px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body {
-      font-family: 'Cairo', 'Inter', sans-serif;
-      background: radial-gradient(circle at top right, #11224d 0%, var(--bg-main) 55%);
-      color: var(--text-main);
+      background: radial-gradient(circle at top right, #111f3d, var(--bg) 60%);
+      color: var(--text);
       min-height: 100vh;
-      line-height: 1.65;
-      overflow-x: hidden;
+      line-height: 1.7;
     }
 
-    html[dir="ltr"] body { font-family: 'Inter', 'Cairo', sans-serif; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 18px; }
 
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(7, 13, 31, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+    /* Navbar */
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 20px; background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border); border-radius: 16px; margin-bottom: 22px;
+      backdrop-filter: blur(10px);
     }
-
-    .nav-container {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.35rem;
-      color: var(--text-main);
-      text-decoration: none;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 900; }
     .brand-badge {
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-      color: #fff;
-      font-size: 0.78rem;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      padding: 4px 10px; border-radius: 10px; font-size: 0.9rem; color: #fff;
     }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-    .pill-status {
-      background: var(--bg-card);
+    .pill {
+      padding: 6px 13px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+    }
+    .pill.pro {
+      border-color: var(--gold); background: rgba(245, 158, 11, 0.14); color: #fcd34d;
+    }
+    .btn {
+      cursor: pointer; border: none; border-radius: 10px; padding: 8px 14px;
+      font-weight: 700; font-size: 0.9rem; transition: 0.2s; display: inline-flex;
+      align-items: center; gap: 6px; color: #fff; background: var(--card-2);
       border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-muted);
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      border: none; width: 100%; justify-content: center; padding: 14px; font-size: 1.05rem;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-gold { background: linear-gradient(135deg, #d97706, #f59e0b); color: #0b0f19; border: none; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); border-color: var(--danger); color: #fca5a5; }
+    .btn-success { background: rgba(16, 185, 129, 0.18); border-color: var(--success); color: #6ee7b7; }
+
+    /* Maintenance Banner */
+    .maintenance-box {
+      background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger);
+      padding: 24px; border-radius: 16px; text-align: center; margin: 30px 0;
     }
 
-    .pill-pro-active {
-      background: var(--accent-gold-bg);
-      border: 1px solid var(--accent-gold);
-      color: #fbbf24;
-      padding: 7px 15px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    /* Mode Tabs */
+    .modes {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 18px;
     }
-
-    .btn-upgrade {
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #fff;
-      border: none;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+    .mode-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 14px;
+      padding: 14px; cursor: pointer; transition: 0.2s; text-align: right;
     }
-
-    .btn-lang {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 7px 13px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
+    .mode-card.active {
+      border-color: var(--primary); background: rgba(59, 130, 246, 0.12);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.18);
     }
+    .mode-card h3 { font-size: 1rem; margin-bottom: 4px; }
+    .mode-card p { font-size: 0.82rem; color: var(--muted); }
 
-    .container { max-width: 1120px; margin: 28px auto 60px; padding: 0 20px; }
-
-    .hero { text-align: center; margin-bottom: 28px; }
-
-    .hero h1 {
-      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-      font-weight: 800;
-      margin-bottom: 8px;
-      background: linear-gradient(to left, #ffffff, #93c5fd);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    /* Input Panel */
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; margin-bottom: 22px;
     }
-
-    .hero p { color: var(--text-muted); font-size: 1rem; max-width: 720px; margin: 0 auto; }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .section-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .mode-grid, .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .mode-btn, .tool-btn {
-      background: var(--bg-input);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: start;
-      color: var(--text-main);
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .mode-btn:hover, .tool-btn:hover {
-      border-color: var(--border-active);
-      background: var(--bg-card-hover);
-    }
-
-    .mode-btn.active, .tool-btn.active {
-      border-color: #3b82f6;
-      background: rgba(37, 99, 235, 0.18);
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.22);
-    }
-
-    .mode-btn-title, .tool-title {
-      font-weight: 800;
-      font-size: 0.96rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 4px;
-    }
-
-    .mode-btn-desc, .tool-desc { font-size: 0.8rem; color: var(--text-muted); }
-
-    .pro-tag {
-      background: var(--accent-gold);
-      color: #000;
-      font-size: 0.68rem;
-      font-weight: 800;
-      padding: 1px 7px;
-      border-radius: 6px;
-    }
-
-    textarea.main-input {
-      width: 100%;
-      min-height: 145px;
-      background: var(--bg-input);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.98rem;
-      resize: vertical;
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%; background: var(--card-2); border: 1px solid var(--border);
+      color: var(--text); padding: 11px 14px; border-radius: 10px; font-size: 0.95rem;
       outline: none;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
 
-    textarea.main-input:focus { border-color: #3b82f6; }
-
-    .input-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 8px;
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      flex-wrap: wrap;
+    /* Quick Subject Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      background: var(--card-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; cursor: pointer;
     }
+    .chip:hover { color: #fff; border-color: var(--primary); }
 
-    .char-counter {
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 8px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: #93c5fd;
-    }
-
-    .char-counter.limit-near { color: #fbbf24; border-color: var(--accent-gold); }
-    .char-counter.limit-hit { color: #f87171; border-color: var(--danger); }
-
-    .sub-panel {
-      display: none;
-      background: var(--bg-input);
-      border: 1.5px dashed var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .sub-panel.visible { display: block; }
-    .sub-panel-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-    .text-field {
-      flex: 1;
-      min-width: 220px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    .btn-secondary {
-      background: var(--bg-card-hover);
-      border: 1px solid var(--border-active);
-      color: var(--text-main);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .btn-record {
-      background: var(--danger-bg);
-      border: 1px solid var(--danger);
-      color: #fca5a5;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-
-    .btn-record.recording { background: var(--danger); color: #fff; }
-
-    .options-bar {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      padding: 12px 14px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-    }
-
-    .option-group { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 700; }
-
-    .option-input {
-      width: 78px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-      color: var(--text-main);
-      font-family: inherit;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .btn-generate {
-      width: 100%;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 15px 24px;
-      font-family: inherit;
-      font-size: 1.08rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
-    }
-
-    .btn-generate:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .alert-box {
-      display: none;
-      padding: 12px 16px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .alert-box.visible { display: block; }
-    .alert-warning { background: var(--accent-gold-bg); border: 1px solid var(--accent-gold); color: #fcd34d; }
-    .alert-danger { background: var(--danger-bg); border: 1px solid var(--danger); color: #fca5a5; }
-    .alert-success { background: var(--success-bg); border: 1px solid var(--success); color: #6ee7b7; }
-
-    .result-card { display: none; }
-    .result-card.visible { display: block; }
-
+    /* Output Area */
     .result-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .result-title { font-size: 1.25rem; font-weight: 800; color: #93c5fd; }
+    .warning-banner {
+      background: rgba(245, 158, 11, 0.12); border: 1px solid var(--gold);
+      color: #fde68a; padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; margin-bottom: 14px;
     }
 
-    .result-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    /* Score & Timer Bar */
+    .score-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; background: linear-gradient(90deg, #172554, #1e293b);
+      border: 1px solid #3b82f6; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px;
+    }
+    .progress-track { width: 100%; height: 7px; background: #0f172a; border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: var(--success); width: 0%; transition: width 0.3s; }
 
-    .content-block {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+    /* Question Cards */
+    .q-card {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 14px;
+    }
+    .q-card.locked { border-color: #334155; }
+    .error-statement {
+      background: #0b1222; border-right: 4px solid var(--gold); padding: 12px 15px;
+      border-radius: 8px; font-size: 1.05rem; font-weight: 700; margin-bottom: 12px;
+      direction: auto; color: #fef08a;
+    }
+    .q-text { font-weight: 800; font-size: 1rem; margin-bottom: 12px; }
+    .options-list { display: grid; gap: 9px; }
+    .opt-btn {
+      width: 100%; text-align: right; padding: 11px 15px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: 0.15s;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #1e293b; }
+    .opt-btn:disabled { cursor: not-allowed; opacity: 0.92; }
+    .opt-btn.correct { background: rgba(16, 185, 129, 0.2) !important; border-color: var(--success) !important; color: #a7f3d0 !important; }
+    .opt-btn.wrong { background: rgba(239, 68, 68, 0.2) !important; border-color: var(--danger) !important; color: #fecaca !important; }
+
+    .explain-box {
+      margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; font-size: 0.9rem;
     }
 
-    .content-block h3 { color: #93c5fd; font-size: 1.02rem; margin-bottom: 8px; }
-    .content-block ul { padding-inline-start: 20px; }
-    .content-block li { margin-bottom: 6px; }
-
-    .planner-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    .planner-table th, .planner-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: start; }
-    .planner-table th { background: rgba(37, 99, 235, 0.22); color: #bfdbfe; font-weight: 800; }
-
-    .exam-item {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+    /* Tutor Cards */
+    .tutor-section {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 14px;
     }
+    .tutor-section h4 { color: #60a5fa; margin-bottom: 10px; font-size: 1.05rem; }
+    .tutor-list { padding-right: 20px; display: grid; gap: 8px; }
+    .tutor-list li { color: #e2e8f0; font-size: 0.95rem; }
 
-    .exam-q { font-weight: 800; margin-bottom: 10px; font-size: 0.98rem; }
-    .exam-options { display: grid; gap: 8px; }
-
-    .exam-opt {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.92rem;
-      text-align: start;
-      cursor: pointer;
-    }
-
-    .exam-opt.correct { background: var(--success-bg); border-color: var(--success); color: #6ee7b7; font-weight: 700; }
-    .exam-opt.wrong { background: var(--danger-bg); border-color: var(--danger); color: #fca5a5; }
-
-    .exam-explain {
-      display: none;
-      margin-top: 10px;
-      padding: 9px 12px;
-      border-radius: 8px;
-      background: rgba(59, 130, 246, 0.12);
-      color: #bfdbfe;
-      font-size: 0.86rem;
-    }
-
-    .exam-explain.visible { display: block; }
-
-    .score-banner {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(16, 185, 129, 0.2));
-      border: 1px solid #3b82f6;
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-weight: 800;
-    }
-
-    .challenge-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .challenge-header { font-weight: 800; color: #93c5fd; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-    .challenge-prompt { font-size: 0.94rem; margin-bottom: 12px; }
-    .step-list { display: grid; gap: 8px; margin-bottom: 12px; }
-
-    .step-btn {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.92rem;
-      text-align: start;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .step-btn.selected { border-color: var(--accent-gold); background: var(--accent-gold-bg); }
-    .step-btn.verified-correct { border-color: var(--success); background: var(--success-bg); color: #6ee7b7; }
-    .step-btn.verified-wrong { border-color: var(--danger); background: var(--danger-bg); color: #fca5a5; }
-
-    .challenge-controls { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .btn-verify {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .btn-reveal {
-      background: var(--accent-gold-bg);
-      border: 1px solid var(--accent-gold);
-      color: #fbbf24;
-      padding: 8px 16px;
-      border-radius: 9px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .challenge-feedback {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid var(--success);
-      font-size: 0.89rem;
-    }
-
-    .challenge-feedback.visible { display: block; }
-
+    /* Modal (VIP & Admin Panel) */
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(6px);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
     }
-
-    .modal-backdrop.visible { display: flex; }
-
+    .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--bg-card);
-      border: 1px solid var(--border-active);
-      border-radius: 16px;
-      max-width: 460px;
-      width: 100%;
-      padding: 24px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      width: 100%; max-width: 820px; max-height: 90vh; overflow-y: auto; padding: 22px;
     }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .stat-box {
+      background: var(--card-2); border: 1px solid var(--border); padding: 12px;
+      border-radius: 12px; text-align: center;
+    }
+    .stat-box .num { font-size: 1.4rem; font-weight: 900; color: #60a5fa; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: right; }
+    th { background: var(--card-2); color: #93c5fd; }
 
-    .modal h2 { font-size: 1.25rem; margin-bottom: 8px; color: #fbbf24; }
-    .modal-list { margin: 14px 0 18px; padding-inline-start: 20px; font-size: 0.9rem; color: var(--text-muted); }
-    .modal-list li { margin-bottom: 6px; }
-    .modal-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
-    .modal-close-row { display: flex; justify-content: flex-end; }
+    .loader {
+      display: none; text-align: center; padding: 26px; color: #93c5fd; font-weight: 700;
+    }
+    .loader.show { display: block; }
   </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="nav-container">
-      <a href="#" class="brand">
-        <span id="brandName">متقن</span>
+  <div class="container">
+    <!-- الشريط العلوي -->
+    <header>
+      <div class="brand">
+        <span>متقن</span>
         <span class="brand-badge">AI</span>
-      </a>
+        <button class="btn" onclick="openAdminModal()" title="لوحة تحكم الإدارة (Ctrl+Shift+A)" style="padding:4px 8px;font-size:0.8rem;">⚙️</button>
+      </div>
+
       <div class="nav-actions">
-        <div id="attemptsBadge" class="pill-status">المتبقي اليوم: 3 / 3</div>
-        <button id="proStatusBadge" class="pill-pro-active" style="display:none;" type="button">
-          👑 <span id="proActiveLabel">عضوية PRO مفعّلة</span> (<span id="proDaysLeft">30</span> <span id="proDaysWord">يوم</span>)
-        </button>
-        <button id="upgradeBtn" class="btn-upgrade" type="button">⚡ ترقية Pro</button>
-        <button id="langToggleBtn" class="btn-lang" type="button">EN / عربي</button>
+        <span id="userBadge" class="pill">طالب زائر</span>
+        <span id="planBadge" class="pill">المتبقي اليوم: 5 محاولات</span>
+        <button class="btn btn-gold" onclick="openVipModal()">👑 تفعيل PRO / VIP</button>
+        <button class="btn" onclick="openAccountModal()">👤 حسابي</button>
+        <button class="btn" id="langBtn" onclick="toggleLang()">EN / عربي</button>
       </div>
+    </header>
+
+    <!-- رسالة الصيانة إذا فعّلها الأدمن -->
+    <div id="maintenanceBanner" class="maintenance-box" style="display:none;">
+      <h2>🛠️ المنصة في وضع التحديث والصيانة المؤقتة</h2>
+      <p style="margin-top:8px;color:#fecaca;">نعمل حالياً على تحسين جودة الأسئلة والشروحات، سنعود خلال دقائق.</p>
     </div>
-  </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1 id="heroTitle">منصتك الذكية للدراسة، الامتحانات، واكتشاف الأخطاء</h1>
-      <p id="heroSubtitle">اكتب اسم الدرس والصف أو الصق مادتك الدراسية أو رابط الدرس ليولّد الذكاء الاصطناعي شرحاً مفصلاً، امتحانات، وتحديات دقيقة.</p>
-    </section>
-
-    <div id="globalAlert" class="alert-box"></div>
-
-    <section class="card">
-      <div class="section-title">
-        <span id="step1Title">1. اختر طريقة إدخال المادة</span>
-        <span id="planHint" style="font-size:0.82rem; color:#93c5fd;">الباقة المجانية: 3 محاولات يومياً</span>
+    <main id="mainApp">
+      <!-- اختيار الوضع التعليمي -->
+      <div class="modes">
+        <div class="mode-card active" data-mode="exam" onclick="selectMode('exam')">
+          <h3>📝 صانع الامتحانات الذكي</h3>
+          <p>أسئلة وزارية وتدريبية دقيقة مع قفل الإجابة وشرح كل سؤال.</p>
+        </div>
+        <div class="mode-card" data-mode="tutor" onclick="selectMode('tutor')">
+          <h3>🎓 المعلّم الخصوصي الشامل</h3>
+          <p>شرح موسّع (10 أسطر للمجاني / 20 سطراً للـ PRO) يتجدد كل مرة.</p>
+        </div>
+        <div class="mode-card" data-mode="error_hunt" onclick="selectMode('error_hunt')">
+          <h3>🔍 تحدي اكتشاف موضع الخطأ</h3>
+          <p>حدد الكلمة أو الرقم أو الإشارة الخاطئة داخل العبارة نفسها.</p>
+        </div>
       </div>
 
-      <div class="mode-grid">
-        <button type="button" class="mode-btn active" data-mode="topic">
-          <div class="mode-btn-title"><span id="modeTopicTitle">✍️ بدون مادة (وضع حر)</span></div>
-          <div class="mode-btn-desc" id="modeTopicDesc">اكتب اسم المادة والصف أو الموضوع فقط</div>
-        </button>
+      <!-- لوحة الإدخال -->
+      <div class="panel">
+        <div class="chips">
+          <span class="chip" onclick="setTopic('رياضيات توجيهي الأردن تفاضل وتكامل')">رياضيات توجيهي الأردن</span>
+          <span class="chip" onclick="setTopic('فيزياء الصف العاشر قوانين الحركة')">فيزياء الصف العاشر</span>
+          <span class="chip" onclick="setTopic('قواعد اللغة الإنجليزية التوجيهي Used to & Tenses')">إنجليزي توجيهي</span>
+          <span class="chip" onclick="setTopic('قواعد اللغة العربية النحو والإعراب')">قواعد اللغة العربية</span>
+        </div>
 
-        <button type="button" class="mode-btn" data-mode="paste">
-          <div class="mode-btn-title"><span id="modePasteTitle">📋 لصق نص</span></div>
-          <div class="mode-btn-desc" id="modePasteDesc">حتى 300 حرف مجاناً (5,000 في PRO)</div>
-        </button>
-
-        <button type="button" class="mode-btn" data-mode="file">
-          <div class="mode-btn-title">
-            <span id="modeFileTitle">📄 رفع PDF / صورة</span>
-            <span class="pro-tag">PRO</span>
+        <div class="grid-2">
+          <div>
+            <label>الموضوع الدراسي أو السؤال (يُلخّص العنوان تلقائياً)</label>
+            <input type="text" id="topicInput" placeholder="مثال: رياضيات توجيهي الأردن معادلات، أو فيزياء الصف العاشر..." />
           </div>
-          <div class="mode-btn-desc" id="modeFileDesc">استخراج نص صفحات الكتاب والملخصات</div>
-        </button>
-
-        <button type="button" class="mode-btn" data-mode="voice">
-          <div class="mode-btn-title">
-            <span id="modeVoiceTitle">🎙️ صوت أو رابط درس</span>
-            <span class="pro-tag">PRO</span>
+          <div>
+            <label>رابط درس يوتيوب أو منصة تعليمية (اختياري)</label>
+            <input type="url" id="urlInput" placeholder="https://www.youtube.com/watch?v=..." />
           </div>
-          <div class="mode-btn-desc" id="modeVoiceDesc">إملاء صوتي مباشر أو لصق رابط وملاحظات</div>
-        </button>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label>مستوى الصعوبة</label>
+            <select id="difficultyInput">
+              <option value="easy">أساسي / تمهيدي</option>
+              <option value="medium" selected>متوسط / نمط مدرسي ووزاري</option>
+              <option value="hard">متقدم / قدرات عليا</option>
+            </select>
+          </div>
+          <div>
+            <label>عدد الأسئلة (في الامتحان واكتشاف الخطأ)</label>
+            <select id="countInput">
+              <option value="4">4 أسئلة</option>
+              <option value="5" selected>5 أسئلة</option>
+              <option value="8">8 أسئلة (PRO)</option>
+              <option value="10">10 أسئلة (PRO)</option>
+            </select>
+          </div>
+          <div>
+            <label>مؤقت الاختبار (للتدريب على سرعة الامتحان)</label>
+            <select id="timerSelect">
+              <option value="0" selected>بدون مؤقت</option>
+              <option value="180">3 دقائق</option>
+              <option value="300">5 دقائق</option>
+              <option value="600">10 دقائق</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="generateContent()">⚡ ابدأ التوليد الآن بالذكاء الاصطناعي</button>
       </div>
 
-      <div id="filePanel" class="sub-panel">
-        <div class="sub-panel-row">
-          <input type="file" id="fileInput" accept=".pdf,.txt,.md,image/*" class="text-field" />
-          <span id="fileStatus" style="font-size:0.84rem; color:#93c5fd;">اختر ملف PDF أو نصاً لاستخراج محتواه تلقائياً</span>
+      <!-- مؤشر التحميل -->
+      <div id="loader" class="loader">⏳ جاري تحليل الموضوع وتوليد محتوى دراسي دقيق ومخصص لك...</div>
+
+      <!-- منطقة النتائج -->
+      <div id="resultPanel" class="panel" style="display:none;">
+        <div class="result-header">
+          <div class="result-title" id="resultTitle">عنوان الدرس</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" id="filterWrongBtn" style="display:none;" onclick="toggleWrongOnly()">🎯 مراجعة أخطائي فقط</button>
+            <button class="btn" onclick="copyResultText()">📋 نسخ النتيجة</button>
+            <button class="btn btn-primary" style="width:auto;padding:8px 14px;font-size:0.88rem;" onclick="generateContent()">🔄 توليد جديد</button>
+          </div>
         </div>
-        <div id="imagePreviewWrap" style="margin-top:10px; display:none;">
-          <img id="imagePreview" alt="معاينة الصورة المرفوعة" style="max-height:140px; border-radius:8px; border:1px solid var(--border);" />
-          <p id="imageNoteText" style="font-size:0.82rem; color:#fcd34d; margin-top:6px;">تم إرفاق الصورة. اكتب عنوان الدرس أو أي نص منها في الصندوق أدناه.</p>
+
+        <div id="warningBanner" class="warning-banner" style="display:none;"></div>
+
+        <!-- شريط النتيجة والتقدم للأسئلة -->
+        <div id="scoreBar" class="score-bar" style="display:none;">
+          <div>
+            <strong>النتيجة المؤكدة (مقفلة من المحاولة الأولى): </strong>
+            <span id="scoreText" style="color:#6ee7b7;font-size:1.1rem;font-weight:900;">0 / 0</span>
+          </div>
+          <div id="timerDisplay" style="font-weight:800;color:#fcd34d;"></div>
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
         </div>
+
+        <div id="outputContainer"></div>
       </div>
+    </main>
+  </div>
 
-      <div id="voicePanel" class="sub-panel">
-        <div class="sub-panel-row" style="margin-bottom:10px;">
-          <input type="url" id="linkInput" class="text-field" placeholder="الصق رابط الدرس أو المقال هنا (https://...)" />
-          <button type="button" id="addLinkBtn" class="btn-secondary">إضافة الرابط للنص</button>
-        </div>
-        <div class="sub-panel-row">
-          <button type="button" id="recordVoiceBtn" class="btn-record">🎙️ ابدأ التسجيل الصوتي المباشر</button>
-          <span id="voiceStatus" style="font-size:0.84rem; color:var(--text-muted);">تحدث وسيتم تحويل صوتك إلى نص تلقائياً</span>
-        </div>
+  <!-- نافذة تفعيل PRO / VIP -->
+  <div id="vipModal" class="modal-backdrop">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header">
+        <h3>👑 تفعيل عضوية PRO / VIP</h3>
+        <button class="btn" onclick="closeModal('vipModal')">✕</button>
       </div>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px;">
+        تمنحك عضوية PRO شرحاً يصل إلى <strong>20 سطراً تفصيلياً</strong>، وتوليداً غير محدود، وعدد أسئلة أكبر في كل اختبار.
+      </p>
+      <label>أدخل كود التفعيل</label>
+      <input type="text" id="promoCodeInput" placeholder="أدخل كود الاشتراك هنا..." style="margin-bottom:12px;" />
+      <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="redeemCode()">تفعيل العضوية الآن</button>
+    </div>
+  </div>
 
-      <div class="input-wrapper">
-        <textarea id="studyInput" class="main-input" placeholder="مثال: رياضيات توجيهي معادلات ومشتقات، أو لغة إنجليزية قواعد..."></textarea>
-        <div class="input-footer">
-          <span id="modeHelperText">اكتب موضوعك أو معادلاتك أو رابط الدرس بوضوح ليتم توليد محتوى دقيق عليه.</span>
-          <span id="charCounter" class="char-counter">0 / 300 حرف</span>
-        </div>
+  <!-- نافذة حساب الطالب -->
+  <div id="accountModal" class="modal-backdrop">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header">
+        <h3>👤 بيانات الطالب</h3>
+        <button class="btn" onclick="closeModal('accountModal')">✕</button>
       </div>
-    </section>
+      <label>الاسم الكامل</label>
+      <input type="text" id="studentNameInput" placeholder="مثال: عبد الرحمن الحصري" style="margin-bottom:10px;" />
+      <label>البريد الإلكتروني أو رقم الهاتف</label>
+      <input type="text" id="studentEmailInput" placeholder="student@example.com" style="margin-bottom:12px;" />
+      <button class="btn btn-primary" onclick="saveStudentProfile()">حفظ بيانات الحساب</button>
+    </div>
+  </div>
 
-    <section class="card">
-      <div class="section-title">
-        <span id="step2Title">2. اختر أداة الذكاء الاصطناعي</span>
-      </div>
-
-      <div class="tools-grid">
-        <button type="button" class="tool-btn active" data-tool="tutor">
-          <div class="tool-title" id="toolTutorTitle">🎓 المعلّم الخصوصي</div>
-          <div class="tool-desc" id="toolTutorDesc">شرح تفصيلي خطوة بخطوة مع أمثلة ومعادلات محلولة</div>
-        </button>
-
-        <button type="button" class="tool-btn" data-tool="exam">
-          <div class="tool-title" id="toolExamTitle">📝 صانع الامتحانات</div>
-          <div class="tool-desc" id="toolExamDesc">أسئلة تفاعلية بخيارات موزعة عشوائياً وتصحيح فوري</div>
-        </button>
-
-        <button type="button" class="tool-btn" data-tool="error">
-          <div class="tool-title" id="toolErrorTitle">🔍 تحدي اكتشاف الخطأ</div>
-          <div class="tool-desc" id="toolErrorDesc">خطوات حل ومسائل لاكتشاف الخطأ الفعلي بنفسك</div>
-        </button>
-
-        <button type="button" class="tool-btn" data-tool="planner">
-          <div class="tool-title" id="toolPlannerTitle">📅 مخطط الوقت الذكي</div>
-          <div class="tool-desc" id="toolPlannerDesc">جدول دراسي عملي حسب أيامك وساعاتك</div>
-        </button>
-      </div>
-
-      <div id="examOptionsBar" class="options-bar" style="display:none;">
-        <div class="option-group">
-          <label for="questionCountInput" id="qCountLabel">عدد الأسئلة المطلوبة:</label>
-          <input type="number" id="questionCountInput" class="option-input" min="1" max="100" value="10" />
-        </div>
-        <span id="qLimitHint" style="font-size:0.83rem; color:#93c5fd;">الحد الأقصى: 10 أسئلة (المجاني) | 40 سؤالاً (PRO)</span>
-      </div>
-
-      <div id="plannerOptionsBar" class="options-bar" style="display:none;">
-        <div class="option-group">
-          <label for="studyDaysInput" id="daysLabel">عدد أيام الدراسة:</label>
-          <input type="number" id="studyDaysInput" class="option-input" min="1" max="30" value="7" />
-        </div>
-        <div class="option-group">
-          <label for="dailyHoursInput" id="hoursLabel">ساعات يومياً:</label>
-          <input type="number" id="dailyHoursInput" class="option-input" min="1" max="12" value="3" />
-        </div>
-      </div>
-
-      <button type="button" id="generateBtn" class="btn-generate">⚡ ابدأ الآن بالذكاء الاصطناعي</button>
-    </section>
-
-    <section id="resultCard" class="card result-card">
-      <div class="result-header">
-        <h2 id="resultTitle" style="font-size:1.15rem; font-weight:800; color:#93c5fd;">النتيجة الذكية</h2>
-        <div class="result-actions">
-          <button type="button" id="regenerateBtn" class="btn-secondary">🔄 توليد أسئلة / محتوى جديد</button>
-          <button type="button" id="copyResultBtn" class="btn-secondary">📋 نسخ النتيجة</button>
-        </div>
-      </div>
-      <div id="resultBody"></div>
-    </section>
-  </main>
-
-  <div id="proModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <!-- لوحة تحكم الأدمن ADMIN PANEL -->
+  <div id="adminModal" class="modal-backdrop">
     <div class="modal">
-      <h2 id="modalTitle">👑 تفعيل عضوية متقن PRO</h2>
-      <p id="modalDesc" style="font-size:0.9rem; color:var(--text-muted);">افتح القدرات الكاملة للمنصة لمدة 30 يوماً:</p>
-      <ul class="modal-list" id="modalFeaturesList">
-        <li>محاولات يومية غير محدودة وعمل امتحانات متتالية بحرية.</li>
-        <li>توليد حتى <strong>40 سؤالاً</strong> في الامتحان الواحد.</li>
-        <li><strong>20 تحدياً تفاعلياً</strong> في تحدي اكتشاف الأخطاء.</li>
-        <li>رفع ملفات PDF والصور والإملاء الصوتي حتى 5,000 حرف.</li>
-      </ul>
-      <div id="activeProInfo" style="display:none; margin-bottom:12px; padding:10px; border-radius:10px; background:var(--success-bg); border:1px solid var(--success); color:#6ee7b7; font-size:0.86rem; font-weight:700;"></div>
-      <div class="modal-input-row">
-        <input type="password" id="promoCodeInput" class="text-field" placeholder="أدخل كود التفعيل الخاص بك" autocomplete="off" />
-        <button type="button" id="activateCodeBtn" class="btn-upgrade" style="border-radius:10px;">تفعيل الآن</button>
+      <div class="modal-header">
+        <h3>🛡️ لوحة تحكم الإدارة (Mutqin Admin Panel)</h3>
+        <button class="btn" onclick="closeModal('adminModal')">✕</button>
       </div>
-      <div id="modalAlert" class="alert-box" style="margin-bottom:10px;"></div>
-      <div class="modal-close-row">
-        <button type="button" id="closeModalBtn" class="btn-secondary">إغلاق</button>
+
+      <!-- شاشة قفل الأدمن -->
+      <div id="adminLoginBox">
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;">
+          أدخل كود الإدارة السري للوصول إلى إحصائيات الموقع وإدارة المستخدمين والصلاحيات:
+        </p>
+        <input type="password" id="adminSecretInput" placeholder="كود الإدارة السري..." style="margin-bottom:12px;" />
+        <button class="btn btn-primary" onclick="unlockAdmin()">دخول لوحة التحكم</button>
+      </div>
+
+      <!-- محتوى لوحة التحكم بعد الفتح -->
+      <div id="adminDashboard" style="display:none;">
+        <div class="stat-grid">
+          <div class="stat-box"><div class="num" id="statRequests">0</div><div>إجمالي عمليات التوليد</div></div>
+          <div class="stat-box"><div class="num" id="statUsers">1</div><div>المستخدمون المسجلون</div></div>
+          <div class="stat-box"><div class="num" id="statProCount">0</div><div>حسابات PRO المفعلة</div></div>
+          <div class="stat-box"><div class="num" id="statCodes">0</div><div>الأكواد النشطة</div></div>
+        </div>
+
+        <div class="panel" style="padding:14px;">
+          <h4 style="margin-bottom:10px;color:#93c5fd;">⚙️ إعدادات النظام والصلاحيات العامة</h4>
+          <div class="grid-2">
+            <div>
+              <label>الحد المجاني اليومي للزوار</label>
+              <input type="number" id="adminFreeLimit" min="1" max="100" value="5" />
+            </div>
+            <div>
+              <label>تغيير كود دخول الأدمن</label>
+              <input type="text" id="adminNewPass" placeholder="اتركه فارغاً للإبقاء على الحالي" />
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn btn-success" onclick="saveAdminSettings()">💾 حفظ إعدادات النظام</button>
+            <button class="btn btn-danger" id="toggleMaintBtn" onclick="toggleMaintenance()">🛠️ تفعيل/إيقاف وضع الصيانة</button>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:14px;">
+          <h4 style="margin-bottom:10px;color:#fcd34d;">🎟️ إنشاء أكواد تفعيل VIP / PRO</h4>
+          <div class="grid-2">
+            <input type="text" id="newCodeName" placeholder="اسم الكود (مثال: TAWJIHI2026)" />
+            <input type="number" id="newCodeDays" value="30" min="1" max="365" placeholder="عدد الأيام" />
+          </div>
+          <button class="btn btn-gold" onclick="createPromoCode()">+ إنشاء كود تفعيل جديد</button>
+          <div id="codesTableWrap"></div>
+        </div>
+
+        <div class="panel" style="padding:14px;">
+          <h4 style="margin-bottom:10px;color:#6ee7b7;">👥 إدارة المستخدمين والصلاحيات</h4>
+          <div id="usersTableWrap"></div>
+        </div>
+
+        <div class="panel" style="padding:14px;">
+          <h4 style="margin-bottom:10px;color:#cbd5e1;">📜 سجل نشاط التوليد الأخير</h4>
+          <div id="logsTableWrap" style="max-height:180px;overflow-y:auto;"></div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    (function () {
-      "use strict";
+    /* ==================== إدارة الحالة والتخزين ==================== */
+    const STORAGE_KEY = 'mutqin_platform_v3';
+    const defaultState = {
+      lang: 'ar',
+      mode: 'exam',
+      adminCode: 'MUTQIN2026',
+      maintenance: false,
+      dailyFreeLimit: 5,
+      totalRequests: 0,
+      currentUser: {
+        id: 'USR-1001',
+        name: 'عبد الرحمن الحصري',
+        email: 'student@mutqin.ai',
+        isPro: false,
+        proExpires: null,
+        banned: false,
+        usedToday: 0,
+        lastDate: new Date().toDateString()
+      },
+      users: [],
+      promoCodes: [
+        { code: 'MUTQINPRO30', days: 30, used: false },
+        { code: 'VIP2026', days: 60, used: false }
+      ],
+      logs: []
+    };
 
-      function escapeHTML(str) {
-        if (str === null || str === undefined) return "";
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
+    let state = loadState();
+    let currentData = null;
+    let answeredMap = {};
+    let wrongOnlyFilter = false;
+    let timerInterval = null;
 
-      const STORAGE_KEY = "mutqin_ai_state_v7";
-      const VALID_CODES = new Set(["MUTQIN30", "VIP2026", "MUTQINPRO"]);
-      const PRO_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
-      const FREE_DAILY_LIMIT = 3;
-      const FREE_CHAR_LIMIT = 300;
-      const PRO_CHAR_LIMIT = 5000;
-      const FREE_EXAM_MAX = 10;
-      const PRO_EXAM_MAX = 40;
-      const FREE_ERROR_MAX = 5;
-      const PRO_ERROR_MAX = 20;
-
-      function getTodayKey() {
-        const d = new Date();
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      }
-
-      function loadState() {
-        const fallback = { lang: "ar", today: getTodayKey(), attemptsUsed: 0, proExpiresAt: 0 };
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-          const today = getTodayKey();
-          const sameDay = parsed.today === today;
-          return {
-            lang: parsed.lang === "en" ? "en" : "ar",
-            today,
-            attemptsUsed: sameDay && Number.isFinite(parsed.attemptsUsed) ? Math.max(0, Math.min(99, parsed.attemptsUsed)) : 0,
-            proExpiresAt: Number.isFinite(parsed.proExpiresAt) ? parsed.proExpiresAt : 0
-          };
-        } catch (e) {
-          return fallback;
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!saved) {
+          const init = structuredClone(defaultState);
+          init.users = [init.currentUser];
+          return init;
         }
-      }
-
-      function saveState(s) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
-      }
-
-      let appState = loadState();
-      let currentMode = "topic";
-      let currentTool = "tutor";
-      let examAnswersState = {};
-      let runCounter = 0;
-
-      function isProActive() {
-        if (appState.proExpiresAt > Date.now()) return true;
-        if (appState.proExpiresAt !== 0) {
-          appState.proExpiresAt = 0;
-          saveState(appState);
+        if (saved.currentUser.lastDate !== new Date().toDateString()) {
+          saved.currentUser.usedToday = 0;
+          saved.currentUser.lastDate = new Date().toDateString();
         }
-        return false;
+        return { ...defaultState, ...saved };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      // مزامنة currentUser داخل مصفوفة users
+      const idx = state.users.findIndex(u => u.id === state.currentUser.id);
+      if (idx >= 0) state.users[idx] = { ...state.currentUser };
+      else state.users.push({ ...state.currentUser });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      refreshHeaderUI();
+    }
+
+    function refreshHeaderUI() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('userBadge').textContent = state.currentUser.name || 'طالب زائر';
+
+      const planBadge = document.getElementById('planBadge');
+      if (state.currentUser.isPro) {
+        planBadge.className = 'pill pro';
+        planBadge.textContent = '👑 عضوية PRO مفعّلة (غير محدود)';
+      } else {
+        planBadge.className = 'pill';
+        const rem = Math.max(0, state.dailyFreeLimit - state.currentUser.usedToday);
+        planBadge.textContent = `المتبقي اليوم: ${rem} من ${state.dailyFreeLimit}`;
       }
 
-      function getRemainingProDays() {
-        const diff = appState.proExpiresAt - Date.now();
-        return diff <= 0 ? 0 : Math.max(1, Math.ceil(diff / (24 * 60 * 60 * 1000)));
-      }
+      document.getElementById('maintenanceBanner').style.display = state.maintenance ? 'block' : 'none';
+      document.getElementById('mainApp').style.display = state.maintenance ? 'none' : 'block';
+    }
 
-      const studyInput = document.getElementById("studyInput");
-      const charCounter = document.getElementById("charCounter");
-      const attemptsBadge = document.getElementById("attemptsBadge");
-      const proStatusBadge = document.getElementById("proStatusBadge");
-      const proDaysLeft = document.getElementById("proDaysLeft");
-      const upgradeBtn = document.getElementById("upgradeBtn");
-      const planHint = document.getElementById("planHint");
-      const globalAlert = document.getElementById("globalAlert");
-      const questionCountInput = document.getElementById("questionCountInput");
-      const generateBtn = document.getElementById("generateBtn");
-
-      function showAlert(msg, type = "warning", el = globalAlert) {
-        el.textContent = msg;
-        el.className = `alert-box visible alert-${type}`;
-      }
-
-      function hideAlert(el = globalAlert) {
-        el.className = "alert-box";
-        el.textContent = "";
-      }
-
-      function getCurrentCharLimit() {
-        if (isProActive()) return PRO_CHAR_LIMIT;
-        return currentMode === "paste" ? FREE_CHAR_LIMIT : 600;
-      }
-
-      function updateCharCounter() {
-        const limit = getCurrentCharLimit();
-        if (studyInput.value.length > limit) {
-          studyInput.value = studyInput.value.slice(0, limit);
-        }
-        const len = studyInput.value.length;
-        const unit = appState.lang === "en" ? "chars" : "حرف";
-        charCounter.textContent = `${len} / ${limit} ${unit}`;
-        charCounter.classList.remove("limit-near", "limit-hit");
-        if (len >= limit) charCounter.classList.add("limit-hit");
-        else if (len >= limit * 0.85) charCounter.classList.add("limit-near");
-      }
-
-      function syncSubscriptionUI() {
-        const pro = isProActive();
-        const isEn = appState.lang === "en";
-        document.getElementById("proActiveLabel").textContent = isEn ? "PRO Active" : "عضوية PRO مفعّلة";
-        document.getElementById("proDaysWord").textContent = isEn ? "days" : "يوم";
-
-        if (pro) {
-          upgradeBtn.style.display = "none";
-          proStatusBadge.style.display = "inline-flex";
-          proDaysLeft.textContent = String(getRemainingProDays());
-          attemptsBadge.textContent = isEn ? "Daily Left: Unlimited (PRO)" : "المتبقي اليوم: غير محدود (PRO)";
-          planHint.textContent = isEn ? "PRO Active: Unlimited attempts | Up to 40 questions" : "باقة PRO مفعّلة: محاولات غير محدودة | حتى 40 سؤالاً";
-          questionCountInput.max = String(PRO_EXAM_MAX);
-          if (Number(questionCountInput.value) === FREE_EXAM_MAX) questionCountInput.value = "20";
-        } else {
-          upgradeBtn.style.display = "inline-block";
-          proStatusBadge.style.display = "none";
-          const rem = Math.max(0, FREE_DAILY_LIMIT - appState.attemptsUsed);
-          attemptsBadge.textContent = isEn ? `Daily Left: ${rem} / ${FREE_DAILY_LIMIT}` : `المتبقي اليوم: ${rem} / ${FREE_DAILY_LIMIT}`;
-          planHint.textContent = isEn ? "Free Plan: 3 daily attempts | Up to 10 questions" : "الباقة المجانية: 3 محاولات يومياً | حتى 10 أسئلة";
-          questionCountInput.max = String(FREE_EXAM_MAX);
-          if (Number(questionCountInput.value) > FREE_EXAM_MAX) questionCountInput.value = String(FREE_EXAM_MAX);
-        }
-        updateCharCounter();
-      }
-
-      function applyLanguage() {
-        const isEn = appState.lang === "en";
-        document.documentElement.lang = appState.lang;
-        document.documentElement.dir = isEn ? "ltr" : "rtl";
-
-        document.getElementById("brandName").textContent = isEn ? "Mutqin" : "متقن";
-        document.getElementById("heroTitle").textContent = isEn
-          ? "Your Smart AI Platform for Study, Exams & Error Challenges"
-          : "منصتك الذكية للدراسة، الامتحانات، واكتشاف الأخطاء";
-        document.getElementById("heroSubtitle").textContent = isEn
-          ? "Enter your lesson topic, grade, or lesson link to generate detailed explanations, randomized exams, and error challenges."
-          : "اكتب اسم الدرس والصف أو الصق مادتك الدراسية أو رابط الدرس ليولّد الذكاء الاصطناعي شرحاً مفصلاً، امتحانات، وتحديات دقيقة.";
-
-        document.getElementById("step1Title").textContent = isEn ? "1. Choose Input Method" : "1. اختر طريقة إدخال المادة";
-        document.getElementById("modeTopicTitle").textContent = isEn ? "✍️ Free Topic" : "✍️ بدون مادة (وضع حر)";
-        document.getElementById("modeTopicDesc").textContent = isEn ? "Enter subject, grade, or topic" : "اكتب اسم المادة والصف أو الموضوع فقط";
-        document.getElementById("modePasteTitle").textContent = isEn ? "📋 Paste Text" : "📋 لصق نص";
-        document.getElementById("modePasteDesc").textContent = isEn ? "Up to 300 chars free (5,000 PRO)" : "حتى 300 حرف مجاناً (5,000 في PRO)";
-        document.getElementById("modeFileTitle").textContent = isEn ? "📄 Upload PDF / Image" : "📄 رفع PDF / صورة";
-        document.getElementById("modeFileDesc").textContent = isEn ? "Extract text from notes & pages" : "استخراج نص صفحات الكتاب والملخصات";
-        document.getElementById("modeVoiceTitle").textContent = isEn ? "🎙️ Voice or Lesson Link" : "🎙️ صوت أو رابط درس";
-        document.getElementById("modeVoiceDesc").textContent = isEn ? "Live dictation or paste a lesson link" : "إملاء صوتي مباشر أو لصق رابط وملاحظات";
-
-        document.getElementById("linkInput").placeholder = isEn
-          ? "Paste lesson or article link (https://...)"
-          : "الصق رابط الدرس أو المقال هنا (https://...)";
-        document.getElementById("addLinkBtn").textContent = isEn ? "Add Link" : "إضافة الرابط للنص";
-        document.getElementById("voiceStatus").textContent = isEn
-          ? "Speak and your voice will be transcribed"
-          : "تحدث وسيتم تحويل صوتك إلى نص تلقائياً";
-        studyInput.placeholder = isEn
-          ? "Example: Tawjihi math equations & derivatives, or English grammar..."
-          : "مثال: رياضيات توجيهي معادلات ومشتقات، أو لغة إنجليزية قواعد...";
-        document.getElementById("modeHelperText").textContent = isEn
-          ? "Write your topic, equations, or lesson link clearly for tailored study output."
-          : "اكتب موضوعك أو معادلاتك أو رابط الدرس بوضوح ليتم توليد محتوى دقيق عليه.";
-
-        document.getElementById("step2Title").textContent = isEn ? "2. Choose AI Tool" : "2. اختر أداة الذكاء الاصطناعي";
-        document.getElementById("toolTutorTitle").textContent = isEn ? "🎓 Private Tutor" : "🎓 المعلّم الخصوصي";
-        document.getElementById("toolTutorDesc").textContent = isEn ? "Detailed step-by-step explanations & worked examples" : "شرح تفصيلي خطوة بخطوة مع أمثلة ومعادلات محلولة";
-        document.getElementById("toolExamTitle").textContent = isEn ? "📝 Exam Maker" : "📝 صانع الامتحانات";
-        document.getElementById("toolExamDesc").textContent = isEn ? "Interactive MCQs with shuffled answers & instant grading" : "أسئلة تفاعلية بخيارات موزعة عشوائياً وتصحيح فوري";
-        document.getElementById("toolErrorTitle").textContent = isEn ? "🔍 Error Challenge" : "🔍 تحدي اكتشاف الخطأ";
-        document.getElementById("toolErrorDesc").textContent = isEn ? "Find the flawed step and fix it" : "خطوات حل ومسائل لاكتشاف الخطأ الفعلي بنفسك";
-        document.getElementById("toolPlannerTitle").textContent = isEn ? "📅 Smart Study Planner" : "📅 مخطط الوقت الذكي";
-        document.getElementById("toolPlannerDesc").textContent = isEn ? "Practical schedule based on your days & hours" : "جدول دراسي عملي حسب أيامك وساعاتك";
-
-        document.getElementById("qCountLabel").textContent = isEn ? "Number of questions:" : "عدد الأسئلة المطلوبة:";
-        document.getElementById("qLimitHint").textContent = isEn
-          ? "Max: 10 questions (Free) | 40 questions (PRO)"
-          : "الحد الأقصى: 10 أسئلة (المجاني) | 40 سؤالاً (PRO)";
-        document.getElementById("daysLabel").textContent = isEn ? "Study days:" : "عدد أيام الدراسة:";
-        document.getElementById("hoursLabel").textContent = isEn ? "Hours per day:" : "ساعات يومياً:";
-
-        generateBtn.textContent = isEn ? "⚡ Start Now with AI" : "⚡ ابدأ الآن بالذكاء الاصطناعي";
-        upgradeBtn.textContent = isEn ? "⚡ Upgrade to Pro" : "⚡ ترقية Pro";
-        document.getElementById("copyResultBtn").textContent = isEn ? "📋 Copy Result" : "📋 نسخ النتيجة";
-        document.getElementById("regenerateBtn").textContent = isEn ? "🔄 Generate Fresh AI Output" : "🔄 توليد أسئلة / محتوى جديد";
-
-        document.getElementById("modalTitle").textContent = isEn ? "👑 Activate Mutqin PRO" : "👑 تفعيل عضوية متقن PRO";
-        document.getElementById("modalDesc").textContent = isEn
-          ? "Unlock full platform capabilities for 30 days:"
-          : "افتح القدرات الكاملة للمنصة لمدة 30 يوماً:";
-        document.getElementById("promoCodeInput").placeholder = isEn ? "Enter your activation code" : "أدخل كود التفعيل الخاص بك";
-        document.getElementById("activateCodeBtn").textContent = isEn ? "Activate Now" : "تفعيل الآن";
-        document.getElementById("closeModalBtn").textContent = isEn ? "Close" : "إغلاق";
-
-        syncSubscriptionUI();
-      }
-
-      studyInput.addEventListener("input", updateCharCounter);
-      studyInput.addEventListener("keyup", updateCharCounter);
-      studyInput.addEventListener("paste", () => setTimeout(updateCharCounter, 0));
-
-      document.getElementById("langToggleBtn").addEventListener("click", () => {
-        appState.lang = appState.lang === "ar" ? "en" : "ar";
-        saveState(appState);
-        applyLanguage();
+    function selectMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll('.mode-card').forEach(c => {
+        c.classList.toggle('active', c.dataset.mode === mode);
       });
+      saveState();
+    }
 
-      document.querySelectorAll(".mode-btn").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          const mode = this.getAttribute("data-mode");
-          if ((mode === "file" || mode === "voice") && !isProActive()) {
-            showAlert(
-              appState.lang === "en"
-                ? "This feature is available for PRO members."
-                : "هذه الميزة مخصصة لعضوية PRO. فعّل اشتراكك لفتح رفع الملفات والصوت.",
-              "warning"
-            );
-            openProModal();
-            return;
-          }
-          hideAlert();
-          currentMode = mode;
-          document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
-          this.classList.add("active");
-          document.getElementById("filePanel").classList.toggle("visible", mode === "file");
-          document.getElementById("voicePanel").classList.toggle("visible", mode === "voice");
-          updateCharCounter();
-        });
-      });
+    function setTopic(text) {
+      document.getElementById('topicInput').value = text;
+    }
 
-      document.querySelectorAll(".tool-btn").forEach((btn) => {
-        btn.addEventListener("click", function () {
-          currentTool = this.getAttribute("data-tool");
-          document.querySelectorAll(".tool-btn").forEach((b) => b.classList.remove("active"));
-          this.classList.add("active");
-          document.getElementById("examOptionsBar").style.display = currentTool === "exam" ? "flex" : "none";
-          document.getElementById("plannerOptionsBar").style.display = currentTool === "planner" ? "flex" : "none";
-        });
-      });
+    function toggleLang() {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      saveState();
+    }
 
-      document.getElementById("fileInput").addEventListener("change", async function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const fileStatus = document.getElementById("fileStatus");
-        const imgWrap = document.getElementById("imagePreviewWrap");
-        const imgEl = document.getElementById("imagePreview");
-        imgWrap.style.display = "none";
+    /* ==================== التوليد والاتصال بالخادم ==================== */
+    async function generateContent() {
+      if (state.currentUser.banned) {
+        alert('تم تقييد هذا الحساب من قبل الإدارة.');
+        return;
+      }
 
-        if (file.type.startsWith("image/")) {
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            imgEl.src = ev.target.result;
-            imgWrap.style.display = "block";
-            fileStatus.textContent = `${file.name}`;
-          };
-          reader.readAsDataURL(file);
+      const topic = document.getElementById('topicInput').value.trim();
+      const sourceUrl = document.getElementById('urlInput').value.trim();
+      const difficulty = document.getElementById('difficultyInput').value;
+      let count = Number(document.getElementById('countInput').value);
+
+      if (!topic && !sourceUrl) {
+        alert('يرجى كتابة موضوع دراسي أو لصق رابط درس أولاً.');
+        return;
+      }
+
+      if (!state.currentUser.isPro) {
+        if (state.currentUser.usedToday >= state.dailyFreeLimit) {
+          alert('انتهت محاولاتك المجانية اليوم. فعّل عضوية PRO للحصول على توليد غير محدود وشرح 20 سطراً!');
+          openVipModal();
           return;
         }
-
-        if (file.type === "text/plain" || file.name.endsWith(".txt") || file.name.endsWith(".md")) {
-          const text = await file.text();
-          studyInput.value = text.slice(0, getCurrentCharLimit());
-          updateCharCounter();
-          fileStatus.textContent = `${file.name}`;
-          return;
-        }
-
-        if (file.type === "application/pdf" || file.name.endsWith(".pdf")) {
-          fileStatus.textContent = "PDF...";
-          try {
-            if (window.pdfjsLib) {
-              pdfjsLib.GlobalWorkerOptions.workerSrc = "[https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js](https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js)";
-              const arrayBuffer = await file.arrayBuffer();
-              const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-              let extracted = "";
-              const maxPages = Math.min(pdf.numPages, 8);
-              for (let p = 1; p <= maxPages; p++) {
-                const page = await pdf.getPage(p);
-                const content = await page.getTextContent();
-                extracted += content.items.map((it) => it.str).join(" ") + "\n";
-                if (extracted.length >= getCurrentCharLimit()) break;
-              }
-              studyInput.value = extracted.trim().slice(0, getCurrentCharLimit());
-              updateCharCounter();
-              fileStatus.textContent = `${file.name} (${maxPages})`;
-            }
-          } catch (err) {
-            fileStatus.textContent = file.name;
-          }
-        }
-      });
-
-      document.getElementById("addLinkBtn").addEventListener("click", () => {
-        const urlVal = document.getElementById("linkInput").value.trim();
-        if (!urlVal) return;
-        const prefix = appState.lang === "en" ? "Lesson link: " : "رابط الدرس: ";
-        studyInput.value = (studyInput.value + "\n" + prefix + urlVal).trim();
-        updateCharCounter();
-        document.getElementById("linkInput").value = "";
-      });
-
-      let recognition = null;
-      let isRecording = false;
-      const recordVoiceBtn = document.getElementById("recordVoiceBtn");
-      const voiceStatus = document.getElementById("voiceStatus");
-
-      recordVoiceBtn.addEventListener("click", () => {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRecognition) return;
-        if (isRecording && recognition) {
-          recognition.stop();
-          return;
-        }
-        recognition = new SpeechRecognition();
-        recognition.lang = appState.lang === "ar" ? "ar-JO" : "en-US";
-        recognition.continuous = true;
-        recognition.interimResults = false;
-        recognition.onstart = () => {
-          isRecording = true;
-          recordVoiceBtn.classList.add("recording");
-          recordVoiceBtn.textContent = appState.lang === "en" ? "⏹️ Stop Recording" : "⏹️ إيقاف التسجيل";
-          voiceStatus.textContent = appState.lang === "en" ? "Listening..." : "جاري الاستماع...";
-        };
-        recognition.onresult = (event) => {
-          let transcript = "";
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            transcript += event.results[i][0].transcript + " ";
-          }
-          studyInput.value = (studyInput.value + " " + transcript).trim();
-          updateCharCounter();
-        };
-        recognition.onend = () => {
-          isRecording = false;
-          recordVoiceBtn.classList.remove("recording");
-          recordVoiceBtn.textContent = appState.lang === "en" ? "🎙️ Start Voice Dictation" : "🎙️ ابدأ التسجيل الصوتي المباشر";
-          voiceStatus.textContent = appState.lang === "en" ? "Saved" : "تم حفظ النص الصوتي";
-        };
-        recognition.start();
-      });
-
-      const proModal = document.getElementById("proModal");
-      const modalAlert = document.getElementById("modalAlert");
-      const activeProInfo = document.getElementById("activeProInfo");
-
-      function openProModal() {
-        hideAlert(modalAlert);
-        document.getElementById("promoCodeInput").value = "";
-        if (isProActive()) {
-          activeProInfo.style.display = "block";
-          activeProInfo.textContent = appState.lang === "en"
-            ? `PRO active (${getRemainingProDays()} days left).`
-            : `اشتراكك فعال حالياً ومتبقٍ عليه ${getRemainingProDays()} يوماً.`;
-        } else {
-          activeProInfo.style.display = "none";
-        }
-        proModal.classList.add("visible");
+        if (count > 5) count = 5;
       }
 
-      upgradeBtn.addEventListener("click", openProModal);
-      proStatusBadge.addEventListener("click", openProModal);
-      document.getElementById("closeModalBtn").addEventListener("click", () => proModal.classList.remove("visible"));
+      const loader = document.getElementById('loader');
+      const resultPanel = document.getElementById('resultPanel');
+      loader.classList.add('show');
+      resultPanel.style.display = 'none';
+      clearInterval(timerInterval);
 
-      document.getElementById("activateCodeBtn").addEventListener("click", () => {
-        const code = document.getElementById("promoCodeInput").value.trim().toUpperCase();
-        if (!code || !VALID_CODES.has(code)) {
-          showAlert(appState.lang === "en" ? "Invalid activation code." : "كود التفعيل غير صحيح.", "danger", modalAlert);
-          return;
-        }
-        const base = isProActive() ? appState.proExpiresAt : Date.now();
-        appState.proExpiresAt = base + PRO_DURATION_MS;
-        saveState(appState);
-        syncSubscriptionUI();
-        showAlert(appState.lang === "en" ? "PRO activated for 30 days!" : "تم تفعيل عضوية PRO بنجاح لمدة 30 يوماً!", "success", modalAlert);
-        setTimeout(() => proModal.classList.remove("visible"), 800);
-      });
-
-      function extractRequestedQuestionCount(rawText, inputBoxVal) {
-        const match = rawText.match(/(\d+)\s*(سؤال|أسئلة|اسئلة|اسئله|question|questions)/i);
-        return match ? parseInt(match[1], 10) : (parseInt(inputBoxVal, 10) || 10);
-      }
-
-      // Extracts readable subject/topic words from URLs, slugs, or prompts
-      function expandUrlAndPrompt(rawText) {
-        const urlMatches = rawText.match(/https?:\/\/[^\s]+/gi) || [];
-        const slugWords = urlMatches
-          .map((u) => {
-            try {
-              const parsed = new URL(u);
-              return decodeURIComponent((parsed.pathname || "") + " " + (parsed.search || ""));
-            } catch (e) {
-              return u;
-            }
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topic,
+            sourceUrl,
+            mode: state.mode,
+            lang: state.lang,
+            difficulty,
+            count,
+            isPro: state.currentUser.isPro
           })
-          .join(" ")
-          .replace(/https?:\/\/|www\.|courses|course|lesson|topic|html|php/gi, " ")
-          .replace(/[-_+/=?&%#]+/g, " ")
-          .replace(/\s+/g, " ")
-          .trim();
-
-        const combined = slugWords ? `${slugWords} ${rawText}` : rawText;
-        return combined;
-      }
-
-      function extractCleanTitle(rawText, lang) {
-        const expanded = expandUrlAndPrompt(rawText);
-        let t = expanded
-          .replace(/(اعمل|اعملي|اعمل لي|سوي|سوي لي|اكتب|اكتب لي|أنشئ|انشئ|هات|أعطني|اعطني|make|create|generate|write)\s+/gi, "")
-          .replace(/(امتحان|اختبار|كويز|exam|quiz|test)\s*(عن|في|حول|on|for|about)?\s*/gi, lang === "en" ? "Exam: " : "امتحان ")
-          .replace(/\b(يتضمن|يحتوي على|فيه|عشان|حتى|لأحلها|لاحلها|لحلها|معادلات|أسئلة|اسئلة|with equations|for me)\b.*$/i, "")
-          .replace(/\s+/g, " ")
-          .trim();
-
-        if (!t) return lang === "en" ? "Study Topic" : "موضوع دراسي";
-        return t.slice(0, 60);
-      }
-
-      function detectSubject(text) {
-        const s = expandUrlAndPrompt(text).toLowerCase();
-        if (/english|انجليز|إنجليز|grammar|tense|passive|conditional|vocab|reading|writing|تفاعلي|د-خالد-الدعجة/.test(s)) {
-          return "english";
-        }
-        if (/arabic|عرب|نحو|بلاغة|صرف|إعراب|ادب|أدب/.test(s)) {
-          return "arabic";
-        }
-        if (/math|رياض|معادل|جبر|معدل|مشتق|تكامل|هندس|equation|derivative|integral|algebra|calculus/.test(s)) {
-          return "math";
-        }
-        return "general";
-      }
-
-      // Shuffles options using a varying seed so answer placement is genuinely random
-      function shuffleQuestionOptions(options, correctIndex, seed) {
-        const indexed = options.map((text, idx) => ({ text, isCorrect: idx === correctIndex }));
-        for (let i = indexed.length - 1; i > 0; i--) {
-          const randFactor = Math.floor(((seed * 17 + i * 31 + Date.now() % 97) % (i + 1)));
-          const j = randFactor;
-          const tmp = indexed[i];
-          indexed[i] = indexed[j];
-          indexed[j] = tmp;
-        }
-        const newAnsIdx = indexed.findIndex((item) => item.isCorrect);
-        return {
-          options: indexed.map((item) => item.text),
-          answerIndex: newAnsIdx >= 0 ? newAnsIdx : 0
-        };
-      }
-
-      function buildFallbackContent(tool, rawText, cleanTopic, qCount, errCount, days, hours, seedNum, lang) {
-        const subject = detectSubject(rawText);
-        const isEn = lang === "en";
-
-        const mathQuestions = [
-          (k) => {
-            const a = 2 + (k % 6);
-            const b = 3 + (k % 7);
-            const x = 4 + ((k * 3) % 8);
-            const rhs = a * x + b;
-            const sh = shuffleQuestionOptions(
-              isEn
-                ? [`x = ${x}`, `x = ${x + 2}`, `x = ${Math.max(1, x - 2)}`, `x = ${rhs - b}`]
-                : [`x = ${x}`, `x = ${x + 2}`, `x = ${Math.max(1, x - 2)}`, `x = ${rhs - b}`],
-              0,
-              k + seedNum
-            );
-            return {
-              q: isEn
-                ? `Solve for x in the linear equation: ${a}x + ${b} = ${rhs}`
-                : `أوجد قيمة x في المعادلة الخطية: ${a}x + ${b} = ${rhs}`,
-              options: sh.options,
-              answerIndex: sh.answerIndex,
-              explanation: isEn
-                ? `Subtract ${b} from both sides: ${a}x = ${rhs - b}, then divide by ${a} to get x = ${x}.`
-                : `نطرح ${b} من الطرفين: ${a}x = ${rhs - b}، ثم نقسم على ${a} لينتج x = ${x}.`
-            };
-          },
-          (k) => {
-            const c = 2 + (k % 5);
-            const d = 3 + (k % 6);
-            const sh = shuffleQuestionOptions(
-              [`${2 * c}x + ${d}`, `${c}x + ${d}`, `${2 * c}x - ${d}`, `${c}x^2 + ${d}`],
-              0,
-              k * 2 + seedNum
-            );
-            return {
-              q: isEn
-                ? `Given f(x) = ${c}x^2 + ${d}x - 5, what is the first derivative f'(x)?`
-                : `إذا كان f(x) = ${c}x^2 + ${d}x - 5، فما المشتقة الأولى f'(x)؟`,
-              options: sh.options,
-              answerIndex: sh.answerIndex,
-              explanation: isEn
-                ? `Differentiate term by term: d/dx(${c}x^2) = ${2 * c}x, d/dx(${d}x) = ${d}, and derivative of -5 is 0.`
-                : `نشتق كل حد: مشتقة ${c}x^2 هي ${2 * c}x، ومشتقة ${d}x هي ${d}، ومشتقة الثابت (-5) تساوي 0.`
-            };
-          },
-          (k) => {
-            const r1 = 2 + (k % 4);
-            const r2 = r1 + 3;
-            const sum = r1 + r2;
-            const prod = r1 * r2;
-            const sh = shuffleQuestionOptions(
-              isEn
-                ? [`x = ${r1} or x = ${r2}`, `x = -${r1} or x = -${r2}`, `x = ${r1} only`, `x = ${prod}`]
-                : [`x = ${r1} أو x = ${r2}`, `x = -${r1} أو x = -${r2}`, `x = ${r1} فقط`, `x = ${prod}`],
-              0,
-              k * 3 + seedNum
-            );
-            return {
-              q: isEn
-                ? `Find the roots of the quadratic equation: x^2 - ${sum}x + ${prod} = 0`
-                : `ما جذرا المعادلة التربيعية: x^2 - ${sum}x + ${prod} = 0؟`,
-              options: sh.options,
-              answerIndex: sh.answerIndex,
-              explanation: isEn
-                ? `Factor as (x - ${r1})(x - ${r2}) = 0, so x = ${r1} or x = ${r2}.`
-                : `نحلل المعادلة إلى (x - ${r1})(x - ${r2}) = 0، إذن x = ${r1} أو x = ${r2}.`
-            };
-          }
-        ];
-
-        const englishQuestions = [
-          (k) => {
-            const cases = [
-              {
-                q: "Choose the correct tense: By the time the exam started, the students ___ the first unit.",
-                opts: ["had finished", "finish", "are finishing", "will finish"],
-                exp: "Past perfect (had finished) is used for an action completed before another past action."
-              },
-              {
-                q: "Select the correct conditional form: If she studies consistently, she ___ high marks.",
-                opts: ["will get", "got", "had gotten", "would have gotten"],
-                exp: "First conditional uses 'If + present simple, will + base verb' for real likely outcomes."
-              },
-              {
-                q: "Choose the correct passive voice form: The report ___ by the committee yesterday.",
-                opts: ["was reviewed", "is reviewing", "reviews", "has review"],
-                exp: "Past simple passive uses 'was/were + past participle' (was reviewed)."
-              }
-            ];
-            const item = cases[k % cases.length];
-            const sh = shuffleQuestionOptions(item.opts, 0, k + seedNum);
-            return { q: item.q, options: sh.options, answerIndex: sh.answerIndex, explanation: item.exp };
-          }
-        ];
-
-        const arabicQuestions = [
-          (k) => {
-            const cases = [
-              {
-                q: "ما الإعراب الصحيح لكلمة (المجتهدُ) في جملة: (نجحَ المجتهدُ في الامتحانِ)؟",
-                opts: ["فاعل مرفوع وعلامة رفعه الضمة الظاهرة", "مفعول به منصوب وعلامة نصبه الفتحة", "مبتدأ مرفوع وعلامة رفعه الضمة", "خبر مرفوع وعلامة رفعه الضمة"],
-                exp: "الكلمة هي من قام بالفعل (نجح)، لذا تُعرب فاعلاً مرفوعاً."
-              },
-              {
-                q: "ما نوع الخبر في الجملة الاسمية: (الطالبُ يذاكرُ دروسَه بجدٍّ)؟",
-                opts: ["جملة فعلية", "مفرد", "شبه جملة ظرفية", "شبه جملة جار ومجرور"],
-                exp: "الخبر هنا الفعل المضارع مع فاعله (يذاكر دروسه)، وهو خبر جملة فعلية."
-              },
-              {
-                q: "ما المصدر الصريح للفعل (استخرج)؟",
-                opts: ["استخراج", "خروج", "مخرج", "تخريج"],
-                exp: "الفعل سداسي على وزن (استفعل)، ومصدره القياسي (استفعال ← استخراج)."
-              }
-            ];
-            const item = cases[k % cases.length];
-            const sh = shuffleQuestionOptions(item.opts, 0, k * 2 + seedNum);
-            return { q: item.q, options: sh.options, answerIndex: sh.answerIndex, explanation: item.exp };
-          }
-        ];
-
-        const generalQuestions = [
-          (k) => {
-            const sh = shuffleQuestionOptions(
-              isEn
-                ? [
-                    `Identify the core rule and given conditions in ${cleanTopic}`,
-                    "Guessing without reading the problem statement",
-                    "Ignoring numerical constraints or exceptions",
-                    "Skipping verification after solving"
-                  ]
-                : [
-                    `تحديد القاعدة الأساسية والمعطيات بدقة في (${cleanTopic})`,
-                    "التخمين العشوائي دون قراءة نص السؤال",
-                    "إهمال الشروط أو القيود المعطاة في السؤال",
-                    "تجاوز مرحلة التحقق من صحة الناتج"
-                  ],
-              0,
-              k + seedNum
-            );
-            return {
-              q: isEn
-                ? `Question ${k + 1} (${cleanTopic}): What is the most reliable first step when solving a problem in this topic?`
-                : `سؤال ${k + 1} (${cleanTopic}): ما الخطوة الأولى الأكثر دقة عند حل مسألة في هذا الموضوع؟`,
-              options: sh.options,
-              answerIndex: sh.answerIndex,
-              explanation: isEn
-                ? `Identifying given conditions and target requirements prevents formula mismatches in ${cleanTopic}.`
-                : `تحديد المعطيات والمطلوب بدقة يمنع اختيار القاعدة الخاطئة في (${cleanTopic}).`
-            };
-          }
-        ];
-
-        if (tool === "exam") {
-          const questions = [];
-          const pool = subject === "math"
-            ? mathQuestions
-            : subject === "english"
-              ? englishQuestions
-              : subject === "arabic"
-                ? arabicQuestions
-                : generalQuestions;
-
-          for (let i = 0; i < qCount; i++) {
-            const fn = pool[(i + seedNum) % pool.length];
-            questions.push(fn(i * 3 + seedNum));
-          }
-          return { questions };
-        }
-
-        if (tool === "error") {
-          const challenges = [];
-          for (let i = 0; i < errCount; i++) {
-            const wrongIdx = (i + seedNum) % 3;
-            if (subject === "math") {
-              const a = 2 + ((i + seedNum) % 5);
-              const b = 3 + ((i + seedNum) % 6);
-              const x = 4 + ((i + seedNum) % 5);
-              const rhs = a * x - b;
-              const correctSteps = isEn
-                ? [
-                    `Step 1: Add ${b} to both sides to get ${a}x = ${rhs + b}`,
-                    `Step 2: Divide both sides by ${a}`,
-                    `Step 3: State the solution x = ${(rhs + b) / a}`
-                  ]
-                : [
-                    `الخطوة 1: نجمع ${b} إلى الطرفين لنحصل على ${a}x = ${rhs + b}`,
-                    `الخطوة 2: نقسم الطرفين على ${a}`,
-                    `الخطوة 3: نكتب قيمة المتغير x = ${(rhs + b) / a}`
-                  ];
-              const steps = correctSteps.slice();
-              steps[wrongIdx] = isEn
-                ? `Step ${wrongIdx + 1}: Subtract ${b} from ${rhs} instead of adding, giving ${a}x = ${rhs - b}`
-                : `الخطوة ${wrongIdx + 1}: نطرح ${b} من الطرف الأيمن بدل الجمع فتصبح ${a}x = ${rhs - b}`;
-
-              challenges.push({
-                title: isEn ? `Equation Error Check: ${a}x - ${b} = ${rhs}` : `اكتشاف خطأ في المعادلة: ${a}x - ${b} = ${rhs}`,
-                prompt: isEn ? "Click the step that contains a mistake:" : "انقر على الخطوة التي تحتوي على خطأ في الحل:",
-                steps,
-                wrongIndex: wrongIdx,
-                fix: isEn
-                  ? `Mistake in Step ${wrongIdx + 1}: Adding ${b} to both sides gives ${a}x = ${rhs + b}, so x = ${(rhs + b) / a}.`
-                  : `الخطأ في الخطوة ${wrongIdx + 1}: جمع ${b} للطرفين يعطي ${a}x = ${rhs + b}، وبالتالي x = ${(rhs + b) / a}.`
-              });
-            } else if (subject === "english") {
-              const steps = [
-                "Step 1: Identify the time marker and clause structure in the sentence.",
-                "Step 2: Match the verb tense or modal to the context.",
-                "Step 3: Check subject-verb agreement."
-              ];
-              steps[wrongIdx] = `Step ${wrongIdx + 1}: Apply past tense even though the sentence expresses a general present habit.`;
-              challenges.push({
-                title: `Grammar Error Check — ${cleanTopic} (#${i + 1})`,
-                prompt: "Click the step that contains a grammar mistake:",
-                steps,
-                wrongIndex: wrongIdx,
-                fix: `Mistake in Step ${wrongIdx + 1}: General habits and facts require present simple or matching context tense rather than a mismatched tense.`
-              });
-            } else {
-              const steps = isEn
-                ? [
-                    `Step 1: Read the problem statement in ${cleanTopic} carefully.`,
-                    `Step 2: Apply the rule matching the given condition.`,
-                    `Step 3: Verify the final result against the question.`
-                  ]
-                : [
-                    `الخطوة 1: قراءة نص المسألة في (${cleanTopic}) وتحديد المعطيات.`,
-                    `الخطوة 2: تطبيق القاعدة المناسبة لحالة السؤال.`,
-                    `الخطوة 3: مراجعة النتيجة النهائية والتأكد من صحتها.`
-                  ];
-              steps[wrongIdx] = isEn
-                ? `Step ${wrongIdx + 1}: Invert the rule without checking the condition.`
-                : `الخطوة ${wrongIdx + 1}: عكس القاعدة وتطبيقها دون التحقق من الشرط.`;
-
-              challenges.push({
-                title: isEn ? `Error Check in ${cleanTopic} (#${i + 1})` : `تحدي اكتشاف الخطأ في (${cleanTopic}) — ${i + 1}`,
-                prompt: isEn ? "Click the step that contains a mistake:" : "انقر على الخطوة التي تحتوي على خطأ:",
-                steps,
-                wrongIndex: wrongIdx,
-                fix: isEn
-                  ? `Mistake in Step ${wrongIdx + 1}: Follow the exact rule and verify conditions before concluding.`
-                  : `الخطأ في الخطوة ${wrongIdx + 1}: يجب تطبيق القاعدة الصحيحة والتحقق من المعطيات قبل اعتماد الناتج.`
-              });
-            }
-          }
-          return { challenges };
-        }
-
-        if (tool === "tutor") {
-          if (subject === "math") {
-            return {
-              summary: isEn
-                ? `Detailed step-by-step math guide for (${cleanTopic}) using x and y: isolating variables, differentiating polynomials, and checking solutions.`
-                : `شرح تفصيلي خطوة بخطوة لموضوع (${cleanTopic}) باستخدام المتغيرين x و y: حل المعادلات، الاشتقاق، والتحقق من الحل.`,
-              sections: [
-                {
-                  title: isEn ? "1. Solving Equations Step-by-Step (Using x)" : "1. خطوات حل المعادلات بالمتغير x",
-                  points: isEn
-                    ? [
-                        "Example: 3x + 6 = 21 → Subtract 6 from both sides: 3x = 15 → Divide by 3: x = 5.",
-                        "Always substitute x = 5 back into the original equation: 3(5) + 6 = 15 + 6 = 21 (verified)."
-                      ]
-                    : [
-                        "مثال محلول: لحل 3x + 6 = 21 نطرح 6 من الطرفين فتصبح 3x = 15، ثم نقسم على 3 فينتج x = 5.",
-                        "تحقق دائماً بالتعويض: 3(5) + 6 = 21، وهو ما يثبت صحة قيمة x."
-                      ]
-                },
-                {
-                  title: isEn ? "2. Rates of Change & Derivatives (x and y)" : "2. معدل التغير والمشتقات بدلالة x و y",
-                  points: isEn
-                    ? [
-                        "Average rate of change between (x1, y1) and (x2, y2) equals (y2 - y1) / (x2 - x1).",
-                        "For y = 4x^2 + 3x, dy/dx = 8x + 3; substitute x = 2 to get dy/dx = 19."
-                      ]
-                    : [
-                        "معدل التغير بين نقطتين (x1, y1) و (x2, y2) يساوي (y2 - y1) / (x2 - x1).",
-                        "إذا كانت y = 4x^2 + 3x فإن المشتقة dy/dx = 8x + 3، وعند x = 2 تصبح القيمة 19."
-                      ]
-                }
-              ]
-            };
-          }
-
-          return {
-            summary: isEn
-              ? `Comprehensive study breakdown for (${cleanTopic}) with structured concepts, worked examples, and exam traps to avoid.`
-              : `شرح تفصيلي منظم لموضوع (${cleanTopic}) يجمع المفاهيم الأساسية مع أمثلة تطبيقية وتنبيهات لأكثر الأخطاء شيوعاً.`,
-            sections: [
-              {
-                title: isEn ? "1. Core Concepts & Rules" : "1. المفاهيم والقواعد الأساسية",
-                points: isEn
-                  ? [
-                      `Break down (${cleanTopic}) into its core rules and definitions before solving practice questions.`,
-                      "Pay close attention to exceptions, signs, and wording nuances in exam questions."
-                    ]
-                  : [
-                      `قسّم موضوع (${cleanTopic}) إلى قواعده وتعريفاته الأساسية قبل الانتقال إلى حل الأسئلة.`,
-                      "انتبه إلى الشروط الخاصة والاستثناءات وصياغة السؤال لأنها تغيّر الإجابة الدقيقة."
-                    ]
-              },
-              {
-                title: isEn ? "2. Worked Examples & Practice Method" : "2. أمثلة تطبيقية وأسلوب التدريب",
-                points: isEn
-                  ? [
-                      "Solve a worked example slowly, write each step clearly, and verify why distractors are incorrect.",
-                      "Review every mistake right away so you don't repeat the same pattern in the next test."
-                    ]
-                  : [
-                      "ابدأ بمثال محلول خطوة بخطوة، وافهم سبب استبعاد الخيارات الخاطئة وليس فقط سبب صحة الخيار الصحيح.",
-                      "سجّل كل خطأ يظهر أثناء التدريب وراجعه قبل الاختبار لضمان تثبيت المعلومة."
-                    ]
-              }
-            ]
-          };
-        }
-
-        const plan = [];
-        for (let d = 1; d <= days; d++) {
-          plan.push({
-            day: isEn ? `Day ${d}` : `اليوم ${d}`,
-            session1: isEn ? `Study core rules & examples in ${cleanTopic} (Part ${d})` : `شرح القواعد والأمثلة في (${cleanTopic}) — جزء ${d}`,
-            session2: isEn ? `Practice problems & exam drills (${Math.max(1, Math.round(hours * 0.5))}h)` : `حل تمارين وأسئلة تطبيقية (${Math.max(1, Math.round(hours * 0.5))} ساعة)`,
-            review: isEn ? "Review mistakes & key formulas" : "مراجعة الأخطاء وتثبيت القوانين"
-          });
-        }
-        return {
-          overview: isEn
-            ? `Study schedule for ${days} days at ${hours} hours/day focused on ${cleanTopic}.`
-            : `خطة دراسية لمدة ${days} أيام بمعدل ${hours} ساعات يومياً لـ (${cleanTopic}).`,
-          plan
-        };
-      }
-
-      async function generateWithBackend(payload) {
-        const res = await fetch("/api/generate", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
         });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(json?.error || `HTTP ${res.status}`);
-        }
-        if (!json?.data) {
-          throw new Error("Empty response data from API.");
-        }
-        return json.data;
+
+        const payload = await res.json();
+        currentData = payload.data;
+        answeredMap = {};
+        wrongOnlyFilter = false;
+
+        // تحديث الإحصائيات والسجل
+        state.totalRequests += 1;
+        if (!state.currentUser.isPro) state.currentUser.usedToday += 1;
+        state.logs.unshift({
+          time: new Date().toLocaleTimeString(),
+          user: state.currentUser.name,
+          mode: state.mode,
+          topic: currentData.cleanTitle || topic,
+          model: payload.modelUsed || 'Smart-Fallback'
+        });
+        if (state.logs.length > 30) state.logs.pop();
+        saveState();
+
+        renderResult(payload);
+      } catch (err) {
+        alert('تعذر الاتصال بالخادم، تأكد من اتصال الإنترنت وحاول مجدداً.');
+      } finally {
+        loader.classList.remove('show');
+      }
+    }
+
+    function renderResult(payload) {
+      const resultPanel = document.getElementById('resultPanel');
+      const titleEl = document.getElementById('resultTitle');
+      const warnEl = document.getElementById('warningBanner');
+      const scoreBar = document.getElementById('scoreBar');
+      const container = document.getElementById('outputContainer');
+      const filterBtn = document.getElementById('filterWrongBtn');
+
+      resultPanel.style.display = 'block';
+      titleEl.textContent = currentData.cleanTitle || 'النتيجة التعليمية';
+
+      if (payload.warning) {
+        warnEl.style.display = 'block';
+        warnEl.textContent = payload.warning;
+      } else {
+        warnEl.style.display = 'none';
       }
 
-      function renderResult(tool, data, cleanTopic, isFallback, noticeMsg) {
-        const resultCard = document.getElementById("resultCard");
-        const resultTitle = document.getElementById("resultTitle");
-        const resultBody = document.getElementById("resultBody");
-        const isEn = appState.lang === "en";
+      container.innerHTML = '';
 
-        examAnswersState = {};
-        resultCard.classList.add("visible");
-        resultTitle.textContent = cleanTopic;
+      // عرض المعلّم الخصوصي (10 أسطر مجاني / 20 سطراً PRO)
+      if (state.mode === 'tutor') {
+        scoreBar.style.display = 'none';
+        filterBtn.style.display = 'none';
 
-        let html = "";
-        if (isFallback && noticeMsg) {
-          html += `<div class="alert-box visible alert-warning">${escapeHTML(noticeMsg)}</div>`;
-        }
+        let html = `
+          <div class="tutor-section">
+            <h4>📌 ملخص الدرس</h4>
+            <p>${escapeHtml(currentData.summary || '')}</p>
+          </div>
+        `;
 
-        if (tool === "tutor") {
-          html += `<div class="content-block"><h3>${isEn ? "Detailed Overview" : "ملخص الشرح التفصيلي"}</h3><p>${escapeHTML(data.summary || "")}</p></div>`;
-          (data.sections || []).forEach((sec) => {
-            const pts = (sec.points || []).map((p) => `<li>${escapeHTML(p)}</li>`).join("");
-            html += `<div class="content-block"><h3>${escapeHTML(sec.title || "")}</h3><ul>${pts}</ul></div>`;
-          });
-        } else if (tool === "exam") {
-          const questions = data.questions || [];
+        (currentData.sections || []).forEach(sec => {
           html += `
-            <div class="score-banner">
-              <span id="examScoreText">${isEn ? "Score" : "النتيجة"}: 0 / ${questions.length}</span>
-              <span>${escapeHTML(cleanTopic)} (${questions.length} ${isEn ? "Q" : "سؤال"})</span>
+            <div class="tutor-section">
+              <h4>📘 ${escapeHtml(sec.heading)}</h4>
+              <ol class="tutor-list">
+                ${(sec.points || []).map(p => `<li>${escapeHtml(p)}</li>`).join('')}
+              </ol>
             </div>
           `;
-          const letters = isEn ? ["A", "B", "C", "D"] : ["أ", "ب", "ج", "د"];
-          questions.forEach((item, qIdx) => {
-            const optsHtml = (item.options || []).map((opt, oIdx) => {
-              const lbl = letters[oIdx] || String(oIdx + 1);
-              return `<button type="button" class="exam-opt" data-q="${qIdx}" data-o="${oIdx}" data-ans="${item.answerIndex}">${lbl}) ${escapeHTML(opt)}</button>`;
-            }).join("");
+        });
 
-            html += `
-              <div class="exam-item">
-                <div class="exam-q">${isEn ? "Q" : "س"}${qIdx + 1}: ${escapeHTML(item.q || "")}</div>
-                <div class="exam-options">${optsHtml}</div>
-                <div class="exam-explain" id="exp-${qIdx}">💡 ${escapeHTML(item.explanation || "")}</div>
-              </div>
-            `;
-          });
-        } else if (tool === "error") {
-          const challenges = data.challenges || [];
-          challenges.forEach((ch, cIdx) => {
-            const stepsHtml = (ch.steps || []).map((st, sIdx) => {
-              return `
-                <button type="button" class="step-btn" data-c="${cIdx}" data-s="${sIdx}">
-                  <span>${escapeHTML(st)}</span>
-                  <span style="font-size:0.78rem; color:#93c5fd;">${isEn ? "Click to select" : "اضغط للتحديد"}</span>
-                </button>
-              `;
-            }).join("");
-
-            html += `
-              <div class="challenge-card" data-wrong="${ch.wrongIndex}" data-fix="${escapeHTML(ch.fix || "")}">
-                <div class="challenge-header">
-                  <span>${isEn ? "Challenge" : "التحدي"} #${cIdx + 1}: ${escapeHTML(ch.title || "")}</span>
-                </div>
-                <div class="challenge-prompt">${escapeHTML(ch.prompt || "")}</div>
-                <div class="step-list">${stepsHtml}</div>
-                <div class="challenge-controls">
-                  <button type="button" class="btn-verify" data-verify="${cIdx}">${isEn ? "✅ Check My Answer" : "✅ تحقق من اكتشافي للخطأ"}</button>
-                  <button type="button" class="btn-reveal" data-reveal="${cIdx}">${isEn ? "💡 Reveal Fix" : "💡 اكشف التصحيح الصحيح"}</button>
-                </div>
-                <div class="challenge-feedback" id="fb-${cIdx}"></div>
-              </div>
-            `;
-          });
-        } else if (tool === "planner") {
-          const rows = (data.plan || []).map((r) => `
-            <tr>
-              <td><strong>${escapeHTML(r.day || "")}</strong></td>
-              <td>${escapeHTML(r.session1 || "")}</td>
-              <td>${escapeHTML(r.session2 || "")}</td>
-              <td>${escapeHTML(r.review || "")}</td>
-            </tr>
-          `).join("");
-
+        if (currentData.workedExample) {
           html += `
-            <div class="content-block">
-              <h3>${isEn ? "Study Plan Overview" : "نظرة عامة على الخطة الدراسية"}</h3>
-              <p>${escapeHTML(data.overview || "")}</p>
-              <table class="planner-table">
-                <thead>
-                  <tr>
-                    <th>${isEn ? "Day" : "اليوم"}</th>
-                    <th>${isEn ? "Main Study" : "الفترة الأساسية"}</th>
-                    <th>${isEn ? "Practice" : "التطبيق وحل الأسئلة"}</th>
-                    <th>${isEn ? "Review" : "المراجعة"}</th>
-                  </tr>
-                </thead>
-                <tbody>${rows}</tbody>
-              </table>
+            <div class="tutor-section" style="border-color:#3b82f6;">
+              <h4>✍️ مثال تطبيقي محلول خطوة بخطوة</h4>
+              <p style="font-weight:800;margin-bottom:8px;">${escapeHtml(currentData.workedExample.problem || '')}</p>
+              <ul class="tutor-list">
+                ${(currentData.workedExample.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+              </ul>
+              <p style="margin-top:10px;color:#6ee7b7;font-weight:800;">الإجابة النهائية: ${escapeHtml(currentData.workedExample.finalAnswer || '')}</p>
             </div>
           `;
         }
 
-        resultBody.innerHTML = html;
-        bindResultInteractions(tool, (data.questions || []).length);
-        resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (currentData.examTip) {
+          html += `<div class="warning-banner" style="margin-top:10px;">💡 نصيحة الامتحان: ${escapeHtml(currentData.examTip)}</div>`;
+        }
+
+        container.innerHTML = html;
+        return;
       }
 
-      function bindResultInteractions(tool, totalQuestions) {
-        const isEn = appState.lang === "en";
+      // عرض الامتحان أو تحدي اكتشاف الخطأ مع قفل الإجابة
+      const questions = currentData.questions || [];
+      scoreBar.style.display = 'flex';
+      filterBtn.style.display = 'inline-flex';
+      updateScoreUI(questions.length);
+      startExamTimer();
 
-        if (tool === "exam") {
-          document.querySelectorAll(".exam-opt").forEach((btn) => {
-            btn.addEventListener("click", function () {
-              const qIdx = Number(this.getAttribute("data-q"));
-              const oIdx = Number(this.getAttribute("data-o"));
-              const ansIdx = Number(this.getAttribute("data-ans"));
-              const parent = this.parentElement;
-              parent.querySelectorAll(".exam-opt").forEach((b) => b.classList.remove("correct", "wrong"));
+      questions.forEach((q, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.id = `q-card-${qIdx}`;
 
-              if (oIdx === ansIdx) {
-                this.classList.add("correct");
-                examAnswersState[qIdx] = true;
-              } else {
-                this.classList.add("wrong");
-                const rightBtn = parent.querySelector(`.exam-opt[data-o="${ansIdx}"]`);
-                if (rightBtn) rightBtn.classList.add("correct");
-                examAnswersState[qIdx] = false;
-              }
+        const statementHtml = (state.mode === 'error_hunt' && q.statement)
+          ? `<div class="error-statement">🔎 العبارة المطلوب فحصها:<br>${escapeHtml(q.statement)}</div>`
+          : '';
 
-              const expEl = document.getElementById(`exp-${qIdx}`);
-              if (expEl) expEl.classList.add("visible");
+        const optionsHtml = (q.options || []).map((opt, oIdx) => `
+          <button class="opt-btn" id="opt-${qIdx}-${oIdx}" onclick="handleAnswer(${qIdx}, ${oIdx})">
+            <span>${['أ', 'ب', 'ج', 'د'][oIdx] || (oIdx + 1)}) ${escapeHtml(opt)}</span>
+            <span class="opt-icon"></span>
+          </button>
+        `).join('');
 
-              const score = Object.values(examAnswersState).filter(Boolean).length;
-              const scoreText = document.getElementById("examScoreText");
-              if (scoreText) {
-                scoreText.textContent = `${isEn ? "Score" : "النتيجة"}: ${score} / ${totalQuestions}`;
-              }
-            });
-          });
+        card.innerHTML = `
+          ${statementHtml}
+          <div class="q-text">س${qIdx + 1}: ${escapeHtml(q.question)}</div>
+          <div class="options-list">${optionsHtml}</div>
+          <div class="explain-box" id="exp-${qIdx}" style="display:none;"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    /* ==================== قفل الإجابة بعد المحاولة الأولى ==================== */
+    function handleAnswer(qIdx, chosenIdx) {
+      // منع التغيير نهائياً بعد أول ضغطة
+      if (answeredMap[qIdx] !== undefined) return;
+
+      const questions = currentData.questions || [];
+      const q = questions[qIdx];
+      const correctIdx = Number(q.correctIndex);
+      const isCorrect = chosenIdx === correctIdx;
+
+      answeredMap[qIdx] = { chosenIdx, isCorrect };
+
+      const card = document.getElementById(`q-card-${qIdx}`);
+      card.classList.add('locked');
+
+      // قفل جميع الأزرار في هذا السؤال وتلوين الصحيح والخاطئ
+      (q.options || []).forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${qIdx}-${idx}`);
+        btn.disabled = true;
+        if (idx === correctIdx) {
+          btn.classList.add('correct');
+          btn.querySelector('.opt-icon').textContent = '✅ الإجابة الصحيحة';
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.classList.add('wrong');
+          btn.querySelector('.opt-icon').textContent = '❌ اختيارك';
         }
-
-        if (tool === "error") {
-          const selectedStepByChallenge = {};
-
-          document.querySelectorAll(".step-btn").forEach((btn) => {
-            btn.addEventListener("click", function () {
-              const cIdx = Number(this.getAttribute("data-c"));
-              const sIdx = Number(this.getAttribute("data-s"));
-              selectedStepByChallenge[cIdx] = sIdx;
-              const list = this.parentElement;
-              list.querySelectorAll(".step-btn").forEach((b) => {
-                b.classList.remove("selected", "verified-correct", "verified-wrong");
-              });
-              this.classList.add("selected");
-            });
-          });
-
-          document.querySelectorAll("[data-verify]").forEach((btn) => {
-            btn.addEventListener("click", function () {
-              const cIdx = Number(this.getAttribute("data-verify"));
-              const card = this.closest(".challenge-card");
-              const wrongIdx = Number(card.getAttribute("data-wrong"));
-              const fix = card.getAttribute("data-fix") || "";
-              const fb = document.getElementById(`fb-${cIdx}`);
-              const chosen = selectedStepByChallenge[cIdx];
-
-              if (chosen === undefined) {
-                fb.textContent = isEn ? "Select a step first." : "اختر خطوة أولاً ثم اضغط تحقق.";
-                fb.classList.add("visible");
-                return;
-              }
-
-              const stepBtns = card.querySelectorAll(".step-btn");
-              stepBtns.forEach((b) => b.classList.remove("verified-correct", "verified-wrong"));
-
-              if (chosen === wrongIdx) {
-                stepBtns[chosen].classList.add("verified-correct");
-                fb.textContent = (isEn ? "Correct! " : "إجابة صحيحة! ") + fix;
-              } else {
-                stepBtns[chosen].classList.add("verified-wrong");
-                fb.textContent = (isEn ? "Not quite. " : "ليست الخطوة الخاطئة. ") + fix;
-              }
-              fb.classList.add("visible");
-            });
-          });
-
-          document.querySelectorAll("[data-reveal]").forEach((btn) => {
-            btn.addEventListener("click", function () {
-              const cIdx = Number(this.getAttribute("data-reveal"));
-              const card = this.closest(".challenge-card");
-              const wrongIdx = Number(card.getAttribute("data-wrong"));
-              const fix = card.getAttribute("data-fix") || "";
-              const fb = document.getElementById(`fb-${cIdx}`);
-              const stepBtns = card.querySelectorAll(".step-btn");
-              stepBtns.forEach((b) => b.classList.remove("verified-correct", "verified-wrong"));
-              if (stepBtns[wrongIdx]) stepBtns[wrongIdx].classList.add("verified-correct");
-              fb.textContent = fix;
-              fb.classList.add("visible");
-            });
-          });
-        }
-      }
-
-      async function handleGenerate() {
-        hideAlert();
-        const rawText = studyInput.value.trim();
-        const isEn = appState.lang === "en";
-
-        if (!rawText) {
-          showAlert(
-            isEn ? "Please enter a topic, equations, or lesson link first." : "اكتب موضوعك أو معادلاتك أو رابط الدرس أولاً.",
-            "warning"
-          );
-          studyInput.focus();
-          return;
-        }
-
-        const pro = isProActive();
-        if (!pro && appState.attemptsUsed >= FREE_DAILY_LIMIT) {
-          showAlert(
-            isEn ? "You reached the 3 free daily attempts. Upgrade to PRO for unlimited access." : "لقد استنفدت المحاولات المجانية الـ 3 لليوم. فعّل عضوية PRO للمتابعة.",
-            "warning"
-          );
-          openProModal();
-          return;
-        }
-
-        runCounter += 1;
-        const seedNum = runCounter * 7 + (Date.now() % 29);
-
-        const rawQCount = extractRequestedQuestionCount(rawText, questionCountInput.value);
-        const examMax = pro ? PRO_EXAM_MAX : FREE_EXAM_MAX;
-        const qCount = Math.max(1, Math.min(examMax, rawQCount));
-        if (currentTool === "exam") questionCountInput.value = String(qCount);
-
-        const errMax = pro ? PRO_ERROR_MAX : FREE_ERROR_MAX;
-        const errCount = Math.max(1, Math.min(errMax, pro ? 8 : 4));
-
-        const days = Math.max(1, Math.min(30, parseInt(document.getElementById("studyDaysInput").value, 10) || 7));
-        const hours = Math.max(1, Math.min(12, parseInt(document.getElementById("dailyHoursInput").value, 10) || 3));
-        const cleanTopic = extractCleanTitle(rawText, appState.lang);
-        const expandedPrompt = expandUrlAndPrompt(rawText);
-
-        generateBtn.disabled = true;
-        generateBtn.textContent = isEn ? "⏳ Generating..." : "⏳ جاري التوليد...";
-
-        try {
-          let data = null;
-          let isFallback = false;
-          let noticeMsg = "";
-
-          try {
-            data = await generateWithBackend({
-              tool: currentTool,
-              lang: appState.lang,
-              prompt: expandedPrompt,
-              topic: cleanTopic,
-              questionCount: qCount,
-              errorCount: errCount,
-              studyDays: days,
-              dailyHours: hours
-            });
-          } catch (apiErr) {
-            isFallback = true;
-            data = buildFallbackContent(currentTool, rawText, cleanTopic, qCount, errCount, days, hours, seedNum, appState.lang);
-            noticeMsg = isEn
-              ? `Live API notice (${apiErr.message}) — generated tailored local study material.`
-              : `تنبيه من الخادم (${apiErr.message}) — تم توليد محتوى دراسي مباشر حسب موضوعك.`;
-          }
-
-          if (!pro) {
-            appState.today = getTodayKey();
-            appState.attemptsUsed = Math.min(FREE_DAILY_LIMIT, appState.attemptsUsed + 1);
-            saveState(appState);
-            syncSubscriptionUI();
-          }
-
-          renderResult(currentTool, data, cleanTopic, isFallback, noticeMsg);
-        } finally {
-          generateBtn.disabled = false;
-          applyLanguage();
-        }
-      }
-
-      generateBtn.addEventListener("click", handleGenerate);
-      document.getElementById("regenerateBtn").addEventListener("click", handleGenerate);
-
-      document.getElementById("copyResultBtn").addEventListener("click", () => {
-        const bodyText = document.getElementById("resultBody").innerText.trim();
-        if (!bodyText) return;
-        navigator.clipboard?.writeText(bodyText).then(() => {
-          showAlert(appState.lang === "en" ? "Copied to clipboard." : "تم نسخ النتيجة.", "success");
-        });
       });
 
-      applyLanguage();
-    })();
+      const expBox = document.getElementById(`exp-${qIdx}`);
+      expBox.style.display = 'block';
+      expBox.innerHTML = `
+        <strong style="color:${isCorrect ? '#6ee7b7' : '#fca5a5'};">
+          ${isCorrect ? 'أحسنت! إجابة صحيحة ومثبّتة.' : 'إجابة خاطئة — تم قفل السؤال لمنع التغيير.'}
+        </strong>
+        ${q.correction ? `<div style="margin-top:6px;color:#fde68a;"><strong>التصحيح الكامل:</strong> ${escapeHtml(q.correction)}</div>` : ''}
+        <div style="margin-top:6px;color:#cbd5e1;"><strong>التوضيح:</strong> ${escapeHtml(q.explanation || '')}</div>
+      `;
+
+      updateScoreUI(questions.length);
+    }
+
+    function updateScoreUI(total) {
+      const answeredCount = Object.keys(answeredMap).length;
+      const correctCount = Object.values(answeredMap).filter(a => a.isCorrect).length;
+      document.getElementById('scoreText').textContent = `${correctCount} / ${total} (تمت الإجابة على ${answeredCount})`;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function toggleWrongOnly() {
+      wrongOnlyFilter = !wrongOnlyFilter;
+      const questions = currentData?.questions || [];
+      questions.forEach((_, idx) => {
+        const card = document.getElementById(`q-card-${idx}`);
+        if (!card) return;
+        if (!wrongOnlyFilter) {
+          card.style.display = 'block';
+        } else {
+          const ans = answeredMap[idx];
+          card.style.display = (ans && !ans.isCorrect) ? 'block' : 'none';
+        }
+      });
+    }
+
+    function startExamTimer() {
+      clearInterval(timerInterval);
+      let seconds = Number(document.getElementById('timerSelect').value);
+      const display = document.getElementById('timerDisplay');
+      if (!seconds) {
+        display.textContent = '';
+        return;
+      }
+      timerInterval = setInterval(() => {
+        const m = Math.floor(seconds / 60);
+        const s = String(seconds % 60).padStart(2, '0');
+        display.textContent = `⏱️ الوقت المتبقي: ${m}:${s}`;
+        if (seconds <= 0) {
+          clearInterval(timerInterval);
+          display.textContent = '⏰ انتهى وقت الاختبار!';
+          // قفل أي سؤال لم يُحل
+          (currentData?.questions || []).forEach((_, idx) => {
+            if (answeredMap[idx] === undefined) handleAnswer(idx, -1);
+          });
+        }
+        seconds -= 1;
+      }, 1000);
+    }
+
+    function copyResultText() {
+      const text = document.getElementById('resultPanel').innerText;
+      navigator.clipboard.writeText(text);
+      alert('تم نسخ المحتوى بنجاح!');
+    }
+
+    /* ==================== VIP والحساب ==================== */
+    function openVipModal() { document.getElementById('vipModal').classList.add('open'); }
+    function openAccountModal() {
+      document.getElementById('studentNameInput').value = state.currentUser.name || '';
+      document.getElementById('studentEmailInput').value = state.currentUser.email || '';
+      document.getElementById('accountModal').classList.add('open');
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function saveStudentProfile() {
+      state.currentUser.name = document.getElementById('studentNameInput').value.trim() || 'طالب متقن';
+      state.currentUser.email = document.getElementById('studentEmailInput').value.trim() || 'student@mutqin.ai';
+      saveState();
+      closeModal('accountModal');
+      alert('تم حفظ بيانات حسابك بنجاح.');
+    }
+
+    function redeemCode() {
+      const code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+      const found = state.promoCodes.find(c => c.code.toUpperCase() === code && !c.used);
+      if (!found) {
+        alert('الكود غير صحيح أو تم استخدامه مسبقاً.');
+        return;
+      }
+      found.used = true;
+      state.currentUser.isPro = true;
+      const exp = new Date();
+      exp.setDate(exp.getDate() + Number(found.days || 30));
+      state.currentUser.proExpires = exp.toLocaleDateString();
+      saveState();
+      closeModal('vipModal');
+      alert(`مبروك! تم تفعيل عضوية PRO لمدة ${found.days} يوماً.`);
+    }
+
+    /* ==================== لوحة تحكم الأدمن ADMIN PANEL ==================== */
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.add('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+        e.preventDefault();
+        openAdminModal();
+      }
+    });
+
+    async function unlockAdmin() {
+      const entered = document.getElementById('adminSecretInput').value.trim();
+      let isValid = entered === state.adminCode;
+
+      if (!isValid) {
+        try {
+          const res = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mode: 'verify_admin', customAdminKey: entered })
+          });
+          const data = await res.json();
+          isValid = Boolean(data.valid);
+        } catch {}
+      }
+
+      if (!isValid) {
+        alert('كود الإدارة غير صحيح!');
+        return;
+      }
+
+      document.getElementById('adminLoginBox').style.display = 'none';
+      document.getElementById('adminDashboard').style.display = 'block';
+      renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      document.getElementById('statRequests').textContent = state.totalRequests;
+      document.getElementById('statUsers').textContent = state.users.length;
+      document.getElementById('statProCount').textContent = state.users.filter(u => u.isPro).length;
+      document.getElementById('statCodes').textContent = state.promoCodes.filter(c => !c.used).length;
+      document.getElementById('adminFreeLimit').value = state.dailyFreeLimit;
+
+      // جدول الأكواد
+      const codesHtml = `
+        <table>
+          <thead><tr><th>الكود</th><th>المدة (يوم)</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody>
+            ${state.promoCodes.map((c, i) => `
+              <tr>
+                <td><strong>${escapeHtml(c.code)}</strong></td>
+                <td>${c.days}</td>
+                <td>${c.used ? 'مستخدم' : 'نشط'}</td>
+                <td><button class="btn btn-danger" style="padding:3px 8px;" onclick="deleteCode(${i})">حذف</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      document.getElementById('codesTableWrap').innerHTML = codesHtml;
+
+      // جدول المستخدمين
+      const usersHtml = `
+        <table>
+          <thead><tr><th>الاسم</th><th>البريد</th><th>الصلاحية</th><th>الحالة</th><th>تحكم</th></tr></thead>
+          <tbody>
+            ${state.users.map((u, i) => `
+              <tr>
+                <td>${escapeHtml(u.name)}</td>
+                <td>${escapeHtml(u.email)}</td>
+                <td>${u.isPro ? '👑 PRO' : 'مجاني'}</td>
+                <td>${u.banned ? '🚫 محظور' : '✅ نشط'}</td>
+                <td style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn btn-gold" style="padding:3px 8px;" onclick="toggleUserPro(${i})">${u.isPro ? 'إلغاء PRO' : 'منح PRO'}</button>
+                  <button class="btn btn-danger" style="padding:3px 8px;" onclick="toggleUserBan(${i})">${u.banned ? 'فك الحظر' : 'حظر'}</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      document.getElementById('usersTableWrap').innerHTML = usersHtml;
+
+      // سجل العمليات
+      const logsHtml = `
+        <table>
+          <thead><tr><th>الوقت</th><th>المستخدم</th><th>الوضع</th><th>الموضوع</th><th>المحرك</th></tr></thead>
+          <tbody>
+            ${state.logs.map(l => `
+              <tr>
+                <td>${escapeHtml(l.time)}</td>
+                <td>${escapeHtml(l.user)}</td>
+                <td>${escapeHtml(l.mode)}</td>
+                <td>${escapeHtml(l.topic)}</td>
+                <td>${escapeHtml(l.model)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      document.getElementById('logsTableWrap').innerHTML = logsHtml;
+    }
+
+    function saveAdminSettings() {
+      const limit = Number(document.getElementById('adminFreeLimit').value);
+      const newPass = document.getElementById('adminNewPass').value.trim();
+      if (limit >= 1) state.dailyFreeLimit = limit;
+      if (newPass.length >= 4) state.adminCode = newPass;
+      saveState();
+      renderAdminDashboard();
+      alert('تم حفظ إعدادات النظام بنجاح.');
+    }
+
+    function toggleMaintenance() {
+      state.maintenance = !state.maintenance;
+      saveState();
+      alert(state.maintenance ? 'تم تفعيل وضع الصيانة.' : 'تم إيقاف وضع الصيانة وعودة الموقع للعمل.');
+    }
+
+    function createPromoCode() {
+      const code = document.getElementById('newCodeName').value.trim().toUpperCase();
+      const days = Number(document.getElementById('newCodeDays').value) || 30;
+      if (!code) return alert('اكتب اسم الكود أولاً.');
+      state.promoCodes.unshift({ code, days, used: false });
+      document.getElementById('newCodeName').value = '';
+      saveState();
+      renderAdminDashboard();
+    }
+
+    function deleteCode(index) {
+      state.promoCodes.splice(index, 1);
+      saveState();
+      renderAdminDashboard();
+    }
+
+    function toggleUserPro(index) {
+      const u = state.users[index];
+      u.isPro = !u.isPro;
+      if (u.id === state.currentUser.id) state.currentUser.isPro = u.isPro;
+      saveState();
+      renderAdminDashboard();
+    }
+
+    function toggleUserBan(index) {
+      const u = state.users[index];
+      u.banned = !u.banned;
+      if (u.id === state.currentUser.id) state.currentUser.banned = u.banned;
+      saveState();
+      renderAdminDashboard();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // التشغيل الأولي
+    refreshHeaderUI();
   </script>
 </body>
 </html>
